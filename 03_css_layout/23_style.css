@@ -1,0 +1,204 @@
+﻿/* ── CONCEPT: Design Tokens (single source of truth) ─────────────── */
+/* WHY: Central variables make global visual updates fast and safe. */
+:root {
+	--bg: #f6f8fc;
+	--surface: #ffffff;
+	--surface-soft: #f2f6ff;
+	--text: #1f2937;
+	--muted: #5f6b7a;
+	--brand: #1d4ed8;
+	--brand-soft: #dbeafe;
+	--success: #0f766e;
+	--success-soft: #ccfbf1;
+	--warn: #a16207;
+	--warn-soft: #fef3c7;
+	--radius: 14px;
+	--shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+	--space-1: 0.4rem;
+	--space-2: 0.75rem;
+	--space-3: 1rem;
+	--space-4: 1.5rem;
+	--space-5: 2rem;
+	--max: 1000px;
+}
+
+/* ── CONCEPT: Safe global reset ─────────────── */
+/* WHY: Predictable sizing and spacing avoids browser-specific surprises. */
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+	line-height: 1.6;
+	color: var(--text);
+	background: radial-gradient(circle at 10% 10%, #eaf1ff, var(--bg) 40%);
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+/* ── CONCEPT: Reusable layout helpers ─────────────── */
+/* WHY: Helpers reduce repeated CSS when many sections share spacing behavior. */
+.wrapper {
+	width: min(100% - 2rem, var(--max));
+	margin-inline: auto;
+}
+
+.stack-sm > * + * {
+	margin-top: var(--space-2);
+}
+
+.stack-lg > * + * {
+	margin-top: var(--space-5);
+}
+
+.cluster {
+	display: flex;
+	gap: var(--space-2);
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+.text-center {
+	text-align: center;
+}
+
+.muted {
+	color: var(--muted);
+}
+
+/* ── CONCEPT: Header component ─────────────── */
+/* WHY: A visual header sets context quickly for learners. */
+.lesson-hero {
+	margin-top: var(--space-5);
+	padding: var(--space-5);
+	border-radius: var(--radius);
+	background: linear-gradient(135deg, #e9efff, #f8fbff);
+	border: 1px solid #d7e3ff;
+	box-shadow: var(--shadow);
+}
+
+.lesson-hero h1 {
+	font-size: clamp(1.55rem, 1.2rem + 1.2vw, 2.2rem);
+}
+
+.eyebrow {
+	font-size: 0.86rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--brand);
+}
+
+/* ── CONCEPT: Card/panel system ─────────────── */
+/* WHY: Shared containers make examples look unified while content changes. */
+.panel {
+	background: var(--surface);
+	border: 1px solid #e5eaf4;
+	border-radius: var(--radius);
+	padding: var(--space-4);
+	box-shadow: var(--shadow);
+}
+
+.panel--soft {
+	background: var(--surface-soft);
+	border-color: #dbe6ff;
+}
+
+.section-title {
+	font-size: 1.1rem;
+}
+
+.section-grid {
+	display: grid;
+	gap: var(--space-3);
+}
+
+.section-grid--2 {
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+/* ── CONCEPT: Button pattern (base + modifiers) ─────────────── */
+/* WHY: Start from one base class and only override what differs. */
+.btn {
+	display: inline-block;
+	text-decoration: none;
+	font-weight: 700;
+	border-radius: 999px;
+	padding: 0.58rem 1rem;
+	border: 1px solid transparent;
+}
+
+.btn-primary {
+	background: var(--brand);
+	color: #ffffff;
+}
+
+.btn-secondary {
+	background: #0f766e;
+	color: #ffffff;
+}
+
+.btn-outline {
+	border-color: #9db6ff;
+	color: var(--brand);
+	background: #ffffff;
+}
+
+/* ── CONCEPT: Small visual utility components ─────────────── */
+/* WHY: Tiny patterns like tags and notes save time across many pages. */
+.tag-list {
+	display: flex;
+	gap: var(--space-2);
+	flex-wrap: wrap;
+}
+
+.tag {
+	background: var(--brand-soft);
+	color: var(--brand);
+	border: 1px solid #b8ccff;
+	padding: 0.3rem 0.68rem;
+	border-radius: 999px;
+	font-size: 0.9rem;
+}
+
+.alert {
+	border-radius: 10px;
+	padding: 0.7rem 0.9rem;
+	border: 1px solid transparent;
+}
+
+.alert-success {
+	background: var(--success-soft);
+	color: var(--success);
+	border-color: #7dd3c7;
+}
+
+.alert-warn {
+	background: var(--warn-soft);
+	color: var(--warn);
+	border-color: #facc15;
+}
+
+.note {
+	background: #f0f5ff;
+	border-left: 4px solid var(--brand);
+	padding: 0.75rem 0.9rem;
+	border-radius: 8px;
+}
+
+/* ── CONCEPT: Basic responsive adjustment ─────────────── */
+/* WHY: Slight spacing changes improve readability on smaller screens. */
+@media (max-width: 640px) {
+	.lesson-hero,
+	.panel {
+		padding: var(--space-3);
+	}
+}
+

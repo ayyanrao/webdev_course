@@ -1,0 +1,209 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>17 Box Model | CSS Introduction</title>
+	<style>
+		/* ── CONCEPT: Base structure ─────────────── */
+		:root {
+			--bg: #f7fbff;
+			--card: #ffffff;
+			--ink: #1f2d3d;
+			--line: #cfdae7;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			background: var(--bg);
+			font-family: "Segoe UI", sans-serif;
+			color: var(--ink);
+			line-height: 1.5;
+		}
+
+		main {
+			max-width: 1000px;
+			margin: 0 auto;
+			padding: 1rem;
+		}
+
+		section {
+			background: var(--card);
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			padding: 1rem;
+			margin-bottom: 1rem;
+		}
+
+		.row {
+			display: flex;
+			gap: 0.8rem;
+			flex-wrap: wrap;
+		}
+
+		.mini {
+			min-width: 180px;
+			padding: 0.6rem;
+			border-radius: 8px;
+			border: 1px solid #bfd0e2;
+			background: #f8fbff;
+		}
+
+		/* ── CONCEPT: Content, padding, border, and margin ─────────────── */
+		.content-box {
+			width: 180px;
+			height: 90px;
+			background: #dbeafe;
+		}
+
+		.padding-box {
+			background: #fde68a;
+			padding: 16px;
+		}
+
+		.border-box-sample {
+			background: #dcfce7;
+			border: 4px solid #22c55e;
+		}
+
+		.margin-box {
+			background: #fee2e2;
+			margin-top: 18px;
+		}
+
+		/* ── CONCEPT: box-sizing difference ─────────────── */
+		.compare {
+			width: 220px;
+			padding: 20px;
+			border: 8px solid #64748b;
+			background: #f1f5f9;
+			margin-bottom: 0.6rem;
+		}
+
+		.content-sizing {
+			box-sizing: content-box;
+		}
+
+		.border-sizing {
+			box-sizing: border-box;
+		}
+
+		/* ── CONCEPT: margin auto centers block elements ─────────────── */
+		.center-me {
+			width: 65%;
+			margin: 0 auto;
+			border: 2px dashed #0369a1;
+			padding: 0.8rem;
+			background: #e0f2fe;
+		}
+
+		/* ── CONCEPT: vertical margin collapse and negative margins ─────────────── */
+		.collapse-wrap {
+			border: 2px dashed #f59e0b;
+			background: #fff7ed;
+			padding: 0.1rem 0.6rem;
+		}
+
+		.collapse-wrap p {
+			margin: 22px 0;
+			background: #ffedd5;
+			padding: 0.35rem;
+		}
+
+		.negative-a,
+		.negative-b {
+			width: 220px;
+			padding: 0.75rem;
+			border-radius: 8px;
+		}
+
+		.negative-a {
+			background: #dbeafe;
+			border: 1px solid #93c5fd;
+		}
+
+		.negative-b {
+			background: #fecdd3;
+			border: 1px solid #fb7185;
+			margin-top: -18px;
+			margin-left: 30px;
+		}
+	</style>
+</head>
+<body>
+	<!--
+	╔══════════════════════════════════════════════════════════════╗
+	║  FILE    : 17_box_model.html                                 ║
+	║  PHASE   : CSS Introduction                                  ║
+	║  TOPIC   : The CSS Box Model                                 ║
+	║  OPENS   : Open in browser — no server needed                ║
+	║  PREREQS : Colors, spacing, and selector basics              ║
+	╚══════════════════════════════════════════════════════════════╝
+
+		WHAT YOU WILL LEARN:
+		- The four box model layers: content, padding, border, margin
+		- How content-box and border-box affect final element size
+		- How auto, collapsed, and negative margins behave
+
+		KEY CONCEPT:
+		Every element is a box in CSS.
+		The visible size on screen depends on content, padding, border, and margin.
+		The box-sizing setting changes how width and height are calculated.
+		Understanding this model makes layout bugs much easier to fix.
+	-->
+
+	<main>
+		<!-- ── SECTION: Lesson Header ──────────────────────── -->
+		<section>
+			<h1>Lesson 17: Box Model</h1>
+			<p>Use browser dev tools to inspect each box and view its computed dimensions.</p>
+		</section>
+
+		<!-- ── SECTION: Examples 1-4 — Core Box Layers ──────────────────────── -->
+		<section>
+			<h2>Examples 1-4: Content, Padding, Border, Margin</h2>
+			<div class="row">
+				<article class="mini content-box">Content area only</article>
+				<article class="mini padding-box">Padding adds inner space</article>
+				<article class="mini border-box-sample">Border wraps around padding + content</article>
+				<article class="mini margin-box">Margin adds outer space</article>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 5 — content-box vs border-box ──────────────────────── -->
+		<section>
+			<h2>Example 5: content-box vs border-box</h2>
+			<!-- WHY: Same declared width, different real rendered width. -->
+			<div class="compare content-sizing">content-box (actual element becomes wider)</div>
+			<div class="compare border-sizing">border-box (includes padding/border in the 220px)</div>
+		</section>
+
+		<!-- ── SECTION: Example 6 — margin auto centering ──────────────────────── -->
+		<section>
+			<h2>Example 6: Center with margin: 0 auto</h2>
+			<div class="center-me">This block is centered because it has a width plus auto horizontal margins.</div>
+		</section>
+
+		<!-- ── SECTION: Example 7 — Margin Collapse ──────────────────────── -->
+		<section>
+			<h2>Example 7: Vertical Margin Collapse</h2>
+			<div class="collapse-wrap">
+				<p>Paragraph one with top/bottom margin 22px.</p>
+				<p>Paragraph two with the same margin. The touching vertical margins collapse.</p>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 8 — Negative Margin ──────────────────────── -->
+		<section>
+			<h2>Example 8: Negative Margin Overlap</h2>
+			<div class="negative-a">Box A</div>
+			<div class="negative-b">Box B moves upward/left using negative margins</div>
+		</section>
+	</main>
+</body>
+</html>
+

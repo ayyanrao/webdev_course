@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Intermediate - Destructuring, Spread & Rest</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            margin: 20px;
+            background-color: #fff;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #e5e5e5;
+        }
+        h1, h2 {
+            color: #d63384; /* A nice pink/purple */
+            border-bottom: 2px solid #d63384;
+            padding-bottom: 8px;
+        }
+        .feature-section {
+            margin-bottom: 35px;
+        }
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Fira Code', 'Menlo', 'Monaco', 'Courier New', monospace;
+            font-size: 15px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .code-comment { color: #5c6370; font-style: italic; }
+        .code-keyword { color: #c678dd; }
+        .code-variable { color: #e06c75; }
+        .code-string { color: #98c379; }
+        .code-operator { color: #56b6c2; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Destructuring, Spread, and Rest</h1>
+        <p>These ES6 features provide powerful and concise ways to work with arrays and objects.</p>
+
+        <!-- Destructuring Section -->
+        <div class="feature-section">
+            <h2>1. Destructuring Assignment</h2>
+            <p>Destructuring allows you to "unpack" values from arrays or properties from objects into distinct variables.</p>
+            
+            <h3>Object Destructuring</h3>
+            <pre>
+<span class="code-keyword">const</span> <span class="code-variable">user</span> = {
+  id: <span class="code-number">42</span>,
+  displayName: <span class="code-string">'jdoe'</span>,
+  fullName: {
+    firstName: <span class="code-string">'John'</span>,
+    lastName: <span class="code-string">'Doe'</span>
+  }
+};
+
+<span class="code-comment">// Unpack 'displayName' and 'firstName' into variables.</span>
+<span class="code-keyword">const</span> { <span class="code-variable">displayName</span>, fullName: { <span class="code-variable">firstName</span> } } = <span class="code-variable">user</span>;
+
+console.<span class="code-function">log</span>(<span class="code-variable">displayName</span>); <span class="code-comment">// "jdoe"</span>
+console.<span class="code-function">log</span>(<span class="code-variable">firstName</span>);   <span class="code-comment">// "John"</span>
+            </pre>
+
+            <h3>Array Destructuring</h3>
+            <pre>
+<span class="code-keyword">const</span> [<span class="code-variable">first</span>, <span class="code-variable">second</span>, , <span class="code-variable">fourth</span>] = [<span class="code-string">'gold'</span>, <span class="code-string">'silver'</span>, <span class="code-string">'bronze'</span>, <span class="code-string">'participant'</span>];
+
+console.<span class="code-function">log</span>(<span class="code-variable">first</span>);  <span class="code-comment">// "gold"</span>
+console.<span class="code-function">log</span>(<span class="code-variable">second</span>); <span class="code-comment">// "silver"</span>
+console.<span class="code-function">log</span>(<span class="code-variable">fourth</span>); <span class="code-comment">// "participant" (bronze is skipped)</span>
+            </pre>
+        </div>
+
+        <!-- Spread Syntax Section -->
+        <div class="feature-section">
+            <h2>2. Spread Syntax (...)</h2>
+            <p>The spread syntax "expands" an iterable (like an array) or an object's properties. It's great for making shallow copies and combining data structures.</p>
+
+            <h3>With Arrays</h3>
+            <pre>
+<span class="code-keyword">const</span> <span class="code-variable">fruits</span> = [<span class="code-string">'apple'</span>, <span class="code-string">'banana'</span>];
+<span class="code-keyword">const</span> <span class="code-variable">vegetables</span> = [<span class="code-string">'carrot'</span>, <span class="code-string">'broccoli'</span>];
+
+<span class="code-comment">// Combine two arrays</span>
+<span class="code-keyword">const</span> <span class="code-variable">produce</span> = [...<span class="code-variable">fruits</span>, ...<span class="code-variable">vegetables</span>];
+console.<span class="code-function">log</span>(<span class="code-variable">produce</span>); <span class="code-comment">// ['apple', 'banana', 'carrot', 'broccoli']</span>
+
+<span class="code-comment">// Make a shallow copy of an array</span>
+<span class="code-keyword">const</span> <span class="code-variable">fruitsCopy</span> = [...<span class="code-variable">fruits</span>];
+            </pre>
+
+            <h3>With Objects</h3>
+            <pre>
+<span class="code-keyword">const</span> <span class="code-variable">baseConfig</span> = { theme: <span class="code-string">'dark'</span>, fontSize: <span class="code-number">14</span> };
+<span class="code-keyword">const</span> <span class="code-variable">userConfig</span> = { fontSize: <span class="code-number">16</span>, showLineNumbers: <span class="code-keyword">true</span> };
+
+<span class="code-comment">// Merge objects. Properties from later objects overwrite earlier ones.</span>
+<span class="code-keyword">const</span> <span class="code-variable">finalConfig</span> = { ...<span class="code-variable">baseConfig</span>, ...<span class="code-variable">userConfig</span> };
+console.<span class="code-function">log</span>(<span class="code-variable">finalConfig</span>); <span class="code-comment">// { theme: 'dark', fontSize: 16, showLineNumbers: true }</span>
+            </pre>
+        </div>
+
+        <!-- Rest Parameters Section -->
+        <div class="feature-section">
+            <h2>3. Rest Parameters (...)</h2>
+            <p>The rest parameter syntax looks identical to spread but does the opposite. It collects multiple elements and "condenses" them into a single array. It's always the last parameter in a function's definition.</p>
+            <pre>
+<span class="code-comment">// This function can accept any number of arguments.</span>
+<span class="code-keyword">function</span> <span class="code-function">sumAll</span>(<span class="code-variable">...numbers</span>) {
+  <span class="code-comment">// 'numbers' is a real array, so we can use .reduce() on it.</span>
+  <span class="code-keyword">return</span> <span class="code-variable">numbers</span>.<span class="code-function">reduce</span>((<span class="code-variable">total</span>, <span class="code-variable">num</span>) => <span class="code-variable">total</span> + <span class="code-variable">num</span>, <span class="code-number">0</span>);
+}
+
+console.<span class="code-function">log</span>(<span class="code-function">sumAll</span>(<span class="code-number">1</span>, <span class="code-number">2</span>)); <span class="code-comment">// 3</span>
+console.<span class="code-function">log</span>(<span class="code-function">sumAll</span>(<span class="code-number">10</span>, <span class="code-number">20</span>, <span class="code-number">30</span>, <span class="code-number">40</span>)); <span class="code-comment">// 100</span>
+
+<span class="code-comment">// Can be combined with regular parameters.</span>
+<span class="code-keyword">function</span> <span class="code-function">logFamily</span>(<span class="code-variable">parent1</span>, <span class="code-variable">parent2</span>, <span class="code-variable">...children</span>) {
+  console.<span class="code-function">log</span>(<span class="code-string">`Parents: ${<span class="code-variable">parent1</span>}, ${<span class="code-variable">parent2</span>}`</span>);
+  console.<span class="code-function">log</span>(<span class="code-string">'Children:'</span>, <span class="code-variable">children</span>.<span class="code-function">join</span>(<span class="code-string">', '</span>));
+}
+
+<span class="code-function">logFamily</span>(<span class="code-string">'Marge'</span>, <span class="code-string">'Homer'</span>, <span class="code-string">'Bart'</span>, <span class="code-string">'Lisa'</span>, <span class="code-string">'Maggie'</span>);
+            </pre>
+        </div>
+    </div>
+
+    <script>
+        // --- The code examples are self-contained in the <pre> tags for demonstration. ---
+        // --- This script block is for running them so you can see the output in the console. ---
+
+        console.log("--- Destructuring Examples ---");
+        const user = { id: 42, displayName: 'jdoe', fullName: { firstName: 'John', lastName: 'Doe' } };
+        const { displayName, fullName: { firstName } } = user;
+        console.log(displayName);
+        console.log(firstName);
+        const [first, second, , fourth] = ['gold', 'silver', 'bronze', 'participant'];
+        console.log(first);
+        console.log(second);
+        console.log(fourth);
+
+        console.log("\n--- Spread Syntax Examples ---");
+        const fruits = ['apple', 'banana'];
+        const vegetables = ['carrot', 'broccoli'];
+        const produce = [...fruits, ...vegetables];
+        console.log(produce);
+        const baseConfig = { theme: 'dark', fontSize: 14 };
+        const userConfig = { fontSize: 16, showLineNumbers: true };
+        const finalConfig = { ...baseConfig, ...userConfig };
+        console.log(finalConfig);
+
+        console.log("\n--- Rest Parameters Examples ---");
+        function sumAll(...numbers) {
+          return numbers.reduce((total, num) => total + num, 0);
+        }
+        console.log(sumAll(1, 2));
+        console.log(sumAll(10, 20, 30, 40));
+        function logFamily(parent1, parent2, ...children) {
+          console.log(`Parents: ${parent1}, ${parent2}`);
+          console.log('Children:', children.join(', '));
+        }
+        logFamily('Marge', 'Homer', 'Bart', 'Lisa', 'Maggie');
+    </script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,127 @@
+﻿<!--
+    Author: GitHub Copilot
+    Date: 2026-04-19
+    Description: Advanced JavaScript concepts: Regular Expressions (RegEx).
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Advanced: Regular Expressions</title>
+    <style>
+        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; line-height: 1.8; color: #333; max-width: 900px; margin: 20px auto; padding: 0 20px; background-color: #fdfdfd; }
+        h1, h2, h3 { color: #1a253c; border-bottom: 2px solid #e0e0e0; padding-bottom: 10px; }
+        pre { background-color: #2d2d2d; color: #f1f1f1; padding: 20px; border-radius: 8px; white-space: pre-wrap; word-wrap: break-word; font-size: 14px; line-height: 1.5; }
+        code { font-family: 'Fira Code', 'Courier New', Courier, monospace; }
+        .interactive-section { background-color: #f8f9fa; border: 1px solid #e9ecef; padding: 25px; border-radius: 8px; margin-top: 25px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        input[type="text"], textarea { width: calc(100% - 22px); padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; margin-bottom: 10px; }
+        #results { margin-top: 15px; background-color: #e9ecef; padding: 15px; border-radius: 5px; min-height: 50px; white-space: pre-wrap; }
+        .highlight { background-color: #fff3cd; color: #856404; padding: 2px 4px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+
+    <h1>Mastering Regular Expressions (RegEx)</h1>
+    <p>Regular Expressions are patterns used to match character combinations in strings. They are incredibly powerful for validation, searching, extracting, and replacing text.</p>
+
+    <h2>1. Creating a Regular Expression</h2>
+    <p>You can create a RegEx in two ways:</p>
+    <ul>
+        <li><strong>Literal:</strong> `const re = /pattern/flags;` (e.g., `/abc/i`). This is preferred when the pattern is constant.</li>
+        <li><strong>Constructor:</strong> `const re = new RegExp('pattern', 'flags');` (e.g., `new RegExp('abc', 'i')`). Use this when the pattern is dynamic and created from other variables.</li>
+    </ul>
+
+    <h2>2. Common Patterns and Metacharacters</h2>
+    <table border="1" cellpadding="5" cellspacing="0" style="width:100%; border-collapse: collapse;">
+        <thead><tr><th>Character</th><th>Description</th><th>Example</th></tr></thead>
+        <tbody>
+            <tr><td><code>.</code></td><td>Any single character (except newline)</td><td><code>/h.t/</code> matches "hat", "hot"</td></tr>
+            <tr><td><code>\d</code></td><td>Any digit (0-9)</td><td><code>/\d{3}/</code> matches "123"</td></tr>
+            <tr><td><code>\w</code></td><td>Any word character (a-z, A-Z, 0-9, _)</td><td><code>/\w+/</code> matches "hello_world"</td></tr>
+            <tr><td><code>\s</code></td><td>Any whitespace character (space, tab, etc.)</td><td><code>/a\sb/</code> matches "a b"</td></tr>
+            <tr><td><code>^</code></td><td>Start of the string</td><td><code>/^Start/</code> matches "Start of sentence"</td></tr>
+            <tr><td><code>$</code></td><td>End of the string</td><td><code>/end$/</code> matches "This is the end"</td></tr>
+            <tr><td><code>[]</code></td><td>Character set</td><td><code>/[aeiou]/</code> matches any vowel</td></tr>
+            <tr><td><code>+</code></td><td>One or more of the preceding character</td><td><code>/a+/</code> matches "a", "aa", "aaa"</td></tr>
+            <tr><td><code>*</code></td><td>Zero or more of the preceding character</td><td><code>/bo*k/</code> matches "bk", "bok", "book"</td></tr>
+            <tr><td><code>?</code></td><td>Zero or one of the preceding character (optional)</td><td><code>/colou?r/</code> matches "color", "colour"</td></tr>
+            <tr><td><code>()</code></td><td>Grouping</td><td><code>/(ha)+/</code> matches "ha", "haha"</td></tr>
+        </tbody>
+    </table>
+
+    <h2>3. Interactive RegEx Tester</h2>
+    <p>Enter a string and a regular expression to see the matches live. This tool uses the `String.prototype.match()` method with the global (`g`) flag to find all occurrences.</p>
+
+    <div class="interactive-section">
+        <h3>Live Tester</h3>
+        <label for="testString">Text to Search:</label>
+        <textarea id="testString" rows="5">The quick brown fox jumps over the lazy dog. My email is test@example.com or maybe info@domain.co.uk. Call 555-1234 for details. The event is on 2026-04-19.</textarea>
+
+        <label for="regexPattern">RegEx Pattern (without slashes):</label>
+        <input type="text" id="regexPattern" value="\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b">
+        
+        <label for="regexFlags">Flags (e.g., g, i, m):</label>
+        <input type="text" id="regexFlags" value="gi">
+
+        <div id="results">Matches will appear here.</div>
+        <div id="highlightedText" style="margin-top: 15px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; line-height: 1.8;"></div>
+    </div>
+
+    <script>
+        const testStringEl = document.getElementById('testString');
+        const regexPatternEl = document.getElementById('regexPattern');
+        const regexFlagsEl = document.getElementById('regexFlags');
+        const resultsEl = document.getElementById('results');
+        const highlightedTextEl = document.getElementById('highlightedText');
+
+        function runRegexTest() {
+            const str = testStringEl.value;
+            const pattern = regexPatternEl.value;
+            const flags = regexFlagsEl.value;
+
+            if (!pattern) {
+                resultsEl.textContent = 'Please enter a RegEx pattern.';
+                highlightedTextEl.innerHTML = str;
+                return;
+            }
+
+            try {
+                // Create the RegExp object from user input
+                const regex = new RegExp(pattern, flags);
+
+                // Find all matches
+                const matches = str.match(regex);
+
+                if (matches) {
+                    resultsEl.textContent = `Found ${matches.length} match(es):\n\n${JSON.stringify(matches, null, 2)}`;
+                    
+                    // Highlight the matches in the text
+                    // We need the global flag to replace all occurrences
+                    const highlightRegex = new RegExp(pattern, flags.includes('g') ? flags : flags + 'g');
+                    highlightedTextEl.innerHTML = str.replace(highlightRegex, match => `<span class="highlight">${match}</span>`);
+
+                } else {
+                    resultsEl.textContent = 'No matches found.';
+                    highlightedTextEl.innerHTML = str;
+                }
+
+            } catch (e) {
+                resultsEl.textContent = `Error in RegEx: ${e.message}`;
+                highlightedTextEl.innerHTML = str;
+            }
+        }
+
+        // Run the test on initial load and whenever input changes
+        testStringEl.addEventListener('input', runRegexTest);
+        regexPatternEl.addEventListener('input', runRegexTest);
+        regexFlagsEl.addEventListener('input', runRegexTest);
+        
+        // Initial run
+        runRegexTest();
+    </script>
+
+</body>
+</html>
+
+

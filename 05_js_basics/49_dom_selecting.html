@@ -1,0 +1,212 @@
+﻿<!--
+    FILE: 49_dom_selecting.html
+    PROJECT: Web Dev Course
+    AUTHOR: GitHub Copilot
+    DATE: 2026-04-19
+    DESCRIPTION: A guide to selecting DOM elements using various JavaScript methods.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS DOM Selecting</title>
+    <style>
+        /* CSS SECTION */
+        /* WHAT: Styling for the DOM selection tutorial. */
+        /* WHY: To provide clear visual feedback when elements are "selected" by JavaScript. */
+        /* HOW: A consistent theme, plus a special `.selected` class that adds a prominent outline and background color. */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #333;
+            border-bottom: 2px solid #14b8a6;
+            padding-bottom: 10px;
+        }
+        code {
+            background-color: #e2e2e2;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+        button {
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: #fff;
+            background-color: #14b8a6;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0 4px #0f766e;
+            transition: all 0.2s ease-in-out;
+            margin: 5px 2px;
+        }
+        button:hover {
+            background-color: #0d9488;
+        }
+        button:active {
+            box-shadow: 0 2px #0f766e;
+            transform: translateY(2px);
+        }
+        .output {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #f0f0f0;
+            border-left: 5px solid #14b8a6;
+            font-family: "Courier New", Courier, monospace;
+        }
+        .sample-content {
+            border: 2px dashed #ccc;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 8px;
+        }
+        /* This class will be added by JavaScript to highlight selected elements */
+        .selected {
+            background-color: #ccfbf1 !important;
+            outline: 3px solid #14b8a6;
+            box-shadow: 0 0 15px rgba(20, 184, 166, 0.5);
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HTML SECTION -->
+    <div class="container">
+        <h1>49: Selecting Elements in the DOM</h1>
+        <p>To make a webpage interactive, you first need to select the HTML elements you want to work with. Here are the most common methods.</p>
+
+        <!-- WHAT: A block of diverse HTML elements for selection practice. -->
+        <!-- WHY: To provide targets for all the different selection methods. -->
+        <!-- HOW: Elements with IDs, classes, different tags, and nested structures. -->
+        <div class="sample-content">
+            <h2 id="main-title">This is the Main Title</h2>
+            <p>This is a standard paragraph. It won't be selected by class.</p>
+            <p class="highlight">This paragraph has a <strong>highlight</strong> class.</p>
+            <div>
+                <p>This is a paragraph inside a div.</p>
+                <span class="highlight">This span also has the highlight class.</span>
+            </div>
+            <ul id="item-list">
+                <li class="highlight">List Item 1 (highlighted)</li>
+                <li>List Item 2</li>
+            </ul>
+        </div>
+
+        <!-- WHAT: Buttons to trigger each selection method. -->
+        <!-- WHY: To create an interactive demo for each method. -->
+        <!-- HOW: Each button has a unique ID for its JavaScript event listener. -->
+        <h2>Selection Methods</h2>
+        <button id="selectByIdBtn">getElementById('main-title')</button>
+        <button id="selectByClassBtn">getElementsByClassName('highlight')</button>
+        <button id="selectByTagBtn">getElementsByTagName('p')</button>
+        <button id="selectQueryBtn">querySelector('.highlight')</button>
+        <button id="selectQueryAllBtn">querySelectorAll('div p, .highlight')</button>
+        <button id="clearBtn">Clear Highlights</button>
+        <div class="output" id="selectionOutput">Click a button to see which elements get selected.</div>
+    </div>
+
+    <!-- JAVASCRIPT SECTION -->
+    <script>
+        // WHAT: Script to demonstrate various DOM selection methods.
+        // WHY: To teach how to grab different elements from the page for manipulation.
+        // HOW: By adding event listeners to buttons that call the corresponding selection method and apply a visual highlight.
+
+        const selectionOutput = document.getElementById('selectionOutput');
+
+        // --- 1. Helper Functions ---
+        // WHAT: A function to remove the 'selected' class from all elements.
+        // WHY: To reset the visual state before applying a new selection highlight.
+        function clearHighlights() {
+            // `querySelectorAll` is perfect for finding all currently selected elements.
+            const currentlySelected = document.querySelectorAll('.selected');
+            // We loop through the returned NodeList to remove the class from each element.
+            currentlySelected.forEach(element => {
+                element.classList.remove('selected');
+            });
+            selectionOutput.textContent = 'Highlights cleared. Ready to select.';
+        }
+
+        // --- 2. Event Listeners for Selection Buttons ---
+
+        // `getElementById` - The fastest and most direct way to get ONE element.
+        document.getElementById('selectByIdBtn').addEventListener('click', () => {
+            clearHighlights();
+            const title = document.getElementById('main-title');
+            title.classList.add('selected');
+            selectionOutput.textContent = "Selected 1 element with getElementById('main-title'). Returns a single element.";
+            console.log('Selected by ID:', title);
+        });
+
+        // `getElementsByClassName` - Gets ALL elements with a given class.
+        document.getElementById('selectByClassBtn').addEventListener('click', () => {
+            clearHighlights();
+            const highlightedItems = document.getElementsByClassName('highlight'); // Returns a live HTMLCollection
+            // We must loop through the collection to access each element individually.
+            for (let i = 0; i < highlightedItems.length; i++) {
+                highlightedItems[i].classList.add('selected');
+            }
+            selectionOutput.textContent = `Selected ${highlightedItems.length} elements with getElementsByClassName('highlight'). Returns a live HTMLCollection.`;
+            console.log('Selected by ClassName:', highlightedItems);
+        });
+
+        // `getElementsByTagName` - Gets ALL elements with a given HTML tag.
+        document.getElementById('selectByTagBtn').addEventListener('click', () => {
+            clearHighlights();
+            const paragraphs = document.getElementsByTagName('p'); // Returns a live HTMLCollection
+            for (let item of paragraphs) { // Using a for...of loop is a modern way to iterate
+                item.classList.add('selected');
+            }
+            selectionOutput.textContent = `Selected ${paragraphs.length} elements with getElementsByTagName('p'). Returns a live HTMLCollection.`;
+            console.log('Selected by TagName:', paragraphs);
+        });
+
+        // `querySelector` - The modern, versatile way to get the FIRST matching element using a CSS selector.
+        document.getElementById('selectQueryBtn').addEventListener('click', () => {
+            clearHighlights();
+            // It finds the very first element that matches the '.highlight' class.
+            const firstHighlight = document.querySelector('.highlight');
+            if (firstHighlight) {
+                firstHighlight.classList.add('selected');
+                selectionOutput.textContent = "Selected 1 element with querySelector('.highlight'). Returns only the FIRST match.";
+                console.log('Selected with querySelector:', firstHighlight);
+            }
+        });
+
+        // `querySelectorAll` - The modern, versatile way to get ALL matching elements using a CSS selector.
+        document.getElementById('selectQueryAllBtn').addEventListener('click', () => {
+            clearHighlights();
+            // You can use complex CSS selectors, including comma-separated lists.
+            const allMatches = document.querySelectorAll('div p, .highlight'); // Returns a static NodeList
+            // NodeLists have a built-in `forEach` method, which is very convenient.
+            allMatches.forEach(element => {
+                element.classList.add('selected');
+            });
+            selectionOutput.textContent = `Selected ${allMatches.length} elements with querySelectorAll('div p, .highlight'). Returns a static NodeList.`;
+            console.log('Selected with querySelectorAll:', allMatches);
+        });
+
+        // Event listener for the clear button
+        document.getElementById('clearBtn').addEventListener('click', clearHighlights);
+
+        console.log("DOM Selecting script loaded.");
+    </script>
+
+</body>
+</html>
+
+

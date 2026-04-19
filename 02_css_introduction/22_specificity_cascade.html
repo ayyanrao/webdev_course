@@ -1,0 +1,185 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>22 Specificity and Cascade | CSS Introduction</title>
+	<style>
+		/* ── CONCEPT: Global foundation ─────────────── */
+		:root {
+			--bg: #f6f9ff;
+			--paper: #ffffff;
+			--line: #d3deee;
+			--ink: #1f2937;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: "Segoe UI", sans-serif;
+			background: var(--bg);
+			color: var(--ink);
+			line-height: 1.5;
+		}
+
+		main {
+			max-width: 1020px;
+			margin: 0 auto;
+			padding: 1rem;
+		}
+
+		section {
+			background: var(--paper);
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			padding: 1rem;
+			margin-bottom: 1rem;
+		}
+
+		.demo {
+			border: 1px dashed #b8cae2;
+			border-radius: 8px;
+			padding: 0.75rem;
+			background: #fafdff;
+		}
+
+		/* ── CONCEPT: Cascade order (later rule wins when specificity ties) ─────────────── */
+		.order-demo .note {
+			color: #0369a1;
+		}
+
+		.order-demo .note {
+			color: #b91c1c;
+		}
+
+		/* ── CONCEPT: Specificity strength examples ─────────────── */
+		#specificity-demo p {
+			color: #0f766e;
+		}
+
+		.strong-class p {
+			color: #1d4ed8;
+		}
+
+		p {
+			color: #334155;
+		}
+
+		/* ── CONCEPT: !important can override normal specificity ─────────────── */
+		/* WHY: !important is powerful but can make debugging harder. */
+		.important-demo .alert {
+			color: #111827 !important;
+			background: #fef3c7;
+			padding: 0.45rem;
+			border-radius: 6px;
+		}
+
+		.important-demo #urgent {
+			color: #dc2626;
+		}
+
+		/* ── CONCEPT: Inheritance from parent to child ─────────────── */
+		.inherit-parent {
+			color: #7c3aed;
+			font-family: Georgia, serif;
+			border: 1px solid #ddd6fe;
+			background: #f5f3ff;
+			border-radius: 8px;
+			padding: 0.65rem;
+		}
+
+		.inherit-parent .override {
+			color: #0f766e;
+			font-family: "Segoe UI", sans-serif;
+		}
+	</style>
+</head>
+<body>
+	<!--
+	╔══════════════════════════════════════════════════════════════╗
+	║  FILE    : 22_specificity_cascade.html                       ║
+	║  PHASE   : CSS Introduction                                  ║
+	║  TOPIC   : Cascade and Specificity                           ║
+	║  OPENS   : Open in browser — no server needed                ║
+	║  PREREQS : Selector types and internal CSS                   ║
+	╚══════════════════════════════════════════════════════════════╝
+
+		WHAT YOU WILL LEARN:
+		- How the cascade chooses between competing rules
+		- How specificity scores make some selectors stronger
+		- Why !important should be used carefully
+
+		KEY CONCEPT:
+		The cascade resolves style conflicts in a predictable order.
+		Specificity is like a priority score based on selector types.
+		Inline styles and !important can overpower normal rules.
+		Inheritance passes some text styles from parent elements to children.
+	-->
+
+	<main>
+		<!-- ── SECTION: Lesson Header ──────────────────────── -->
+		<section>
+			<h1>Lesson 22: Specificity and Cascade</h1>
+			<p>Read each conflict scenario, then inspect which rule wins and why.</p>
+		</section>
+
+		<!-- ── SECTION: Example 1 — Cascade Order ──────────────────────── -->
+		<section class="order-demo">
+			<h2>Example 1: Later rule wins when specificity is equal</h2>
+			<div class="demo">
+				<p class="note">This note becomes red because the second identical selector appears later.</p>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 2 — Type vs Class vs ID ──────────────────────── -->
+		<section id="specificity-demo" class="strong-class">
+			<h2>Example 2: Specificity strength</h2>
+			<div class="demo">
+				<p>This paragraph matches type, class-descendant, and id-descendant selectors.</p>
+				<p>The id-based selector is strongest in this group.</p>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 3 — Inline Style ──────────────────────── -->
+		<section>
+			<h2>Example 3: Inline style priority</h2>
+			<div class="demo">
+				<p style="color:#be123c; font-weight:700;">Inline styles usually beat regular stylesheet rules.</p>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 4 — !important Caution ──────────────────────── -->
+		<section class="important-demo">
+			<h2>Example 4: !important caution</h2>
+			<div class="demo">
+				<p id="urgent" class="alert">This text stays dark because .alert uses !important.</p>
+				<p>Even though #urgent is an ID selector, !important can still override normal priority.</p>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 5 — Inheritance ──────────────────────── -->
+		<section>
+			<h2>Example 5: Inherited properties</h2>
+			<div class="inherit-parent">
+				Parent sets purple color and serif font.
+				<p>Child paragraph inherits those styles by default.</p>
+				<p class="override">This child overrides inherited color and font.</p>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 6 — Practical Rule of Thumb ──────────────────────── -->
+		<section>
+			<h2>Example 6: Beginner rule of thumb</h2>
+			<p>
+				Prefer simple class selectors for reusable components.
+				Avoid unnecessary IDs and avoid frequent use of !important.
+				This keeps your CSS easier to debug as projects grow.
+			</p>
+		</section>
+	</main>
+</body>
+</html>
+

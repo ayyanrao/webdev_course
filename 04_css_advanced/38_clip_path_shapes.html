@@ -1,0 +1,190 @@
+﻿<!--
+FILE: 38_clip_path_shapes.html
+PHASE: 4
+TOPIC: CSS clip-path & Shapes
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS clip-path & Shapes</title>
+    <style>
+        /* WHAT: Basic styles for the page */
+        body {
+            font-family: 'Avenir', 'Century Gothic', sans-serif;
+            background-color: #f0f7ff;
+            color: #2c3a47;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 84, 168, 0.1);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            color: #0054a8;
+            margin: 0;
+        }
+
+        h2 {
+            color: #0054a8;
+            border-bottom: 2px solid #b3d4fc;
+            padding-bottom: 10px;
+            margin-top: 2rem;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 84, 168, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .example-box {
+            display: flex;
+            gap: 30px;
+            padding: 20px;
+            border: 1px solid #e0eafc;
+            border-radius: 10px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            min-height: 220px;
+        }
+
+        .clipped-item {
+            width: 180px;
+            height: 180px;
+            background-color: #007bff;
+            background-image: url('https://images.unsplash.com/photo-1549372326-41a02743491d?q=80&w=400');
+            background-size: cover;
+            background-position: center;
+            transition: clip-path 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+            cursor: pointer;
+        }
+
+        /* --- EXAMPLES --- */
+
+        /*
+            WHAT: clip-path
+            WHY: To create complex, non-rectangular shapes by clipping an element to a specific region. This allows for creative layouts, reveals, and hover effects that go beyond simple squares and circles.
+            HOW: Use the `clip-path` property with a shape function like `circle()`, `ellipse()`, `polygon()`, or `inset()`. The values inside the function define the shape's coordinates and size.
+        */
+
+        /* Example 1: Circle */
+        /* clip-path: circle(radius at position) */
+        .clip-circle {
+            clip-path: circle(50% at 50% 50%);
+        }
+        .clip-circle:hover {
+            clip-path: circle(75% at 50% 50%); /* Circle grows on hover */
+        }
+
+        /* Example 2: Ellipse */
+        /* clip-path: ellipse(x-radius y-radius at position) */
+        .clip-ellipse {
+            clip-path: ellipse(50% 30% at 50% 50%);
+        }
+        .clip-ellipse:hover {
+            clip-path: ellipse(30% 50% at 50% 50%); /* Shape inverts on hover */
+        }
+
+        /* Example 3: Inset (for rounded rectangles or frames) */
+        /* clip-path: inset(top right bottom left round border-radius) */
+        .clip-inset {
+            clip-path: inset(20px 20px 20px 20px round 10px);
+        }
+        .clip-inset:hover {
+            clip-path: inset(0px 0px 0px 0px round 10px); /* Reveals the full image */
+        }
+
+        /* Example 4: Polygon (Triangle) */
+        /* clip-path: polygon(x1 y1, x2 y2, x3 y3, ...) */
+        .clip-triangle {
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+        .clip-triangle:hover {
+            clip-path: polygon(50% 100%, 0% 0%, 100% 0%); /* Flips upside down */
+        }
+
+        /* Example 5: Polygon (Star) */
+        .clip-star {
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+        .clip-star:hover {
+            clip-path: circle(50% at 50% 50%); /* Turns into a circle */
+        }
+
+        /* Example 6: Polygon (Arrow) */
+        .clip-arrow {
+            clip-path: polygon(40% 0%, 40% 40%, 0% 40%, 50% 100%, 100% 40%, 60% 40%, 60% 0%);
+        }
+        .clip-arrow:hover {
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); /* Becomes a diamond */
+        }
+
+        /* Example 7: Polygon (Message Bubble) */
+        .clip-bubble {
+            clip-path: polygon(0% 0%, 100% 0%, 100% 75%, 75% 75%, 75% 100%, 50% 75%, 0% 75%);
+        }
+        .clip-bubble:hover {
+            clip-path: inset(0 round 50%); /* Becomes an oval */
+        }
+
+        /* Example 8: Animating clip-path for a reveal effect */
+        .clip-reveal {
+            clip-path: circle(0% at 100% 0%); /* Start as a tiny circle at top right */
+        }
+        .clip-reveal:hover {
+            clip-path: circle(150% at 100% 0%); /* Grow to reveal the whole element */
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>CSS <code>clip-path</code> & Shapes</h1>
+        <p>Break out of the box! Create non-rectangular shapes and reveal effects.</p>
+    </header>
+
+    <div class="container">
+        <h2>WHAT/WHY/HOW</h2>
+        <p><strong>WHAT:</strong> The <code>clip-path</code> property creates a clipping region that defines which parts of an element are visible. Anything outside this region is hidden.</p>
+        <p><strong>WHY:</strong> It allows for highly creative and unique designs that aren't possible with standard block elements. It's perfect for interesting image frames, hover effects, and page transitions.</p>
+        <p><strong>HOW:</strong> Use <code>clip-path</code> with a shape function. <code>polygon()</code> is the most powerful, letting you define any shape with a series of X/Y coordinate pairs. You can animate changes to the <code>clip-path</code> for smooth transitions.</p>
+    </div>
+
+    <div class="container">
+        <h2>Shape Examples (Hover to Animate)</h2>
+        <p>You can use pre-defined shapes or create your own with <code>polygon()</code>. For a great visual tool to create complex shapes, search for "Clippy CSS clip-path maker".</p>
+        <div class="example-box">
+            <div class="clipped-item clip-circle" title="circle()"></div>
+            <div class="clipped-item clip-ellipse" title="ellipse()"></div>
+            <div class="clipped-item clip-inset" title="inset()"></div>
+            <div class="clipped-item clip-triangle" title="polygon() triangle"></div>
+            <div class="clipped-item clip-star" title="polygon() star"></div>
+            <div class="clipped-item clip-arrow" title="polygon() arrow"></div>
+            <div class="clipped-item clip-bubble" title="polygon() bubble"></div>
+            <div class="clipped-item clip-reveal" title="Animated reveal"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Animating Shapes</h2>
+        <p>As long as the number of points in a <code>polygon()</code> stays the same, you can smoothly animate between two different shapes on hover or with CSS Animations. If the number of points changes (e.g., animating from a triangle to a square), the transition will be a direct fade rather than a shape morph.</p>
+        <p>In the examples above, hovering over a shape transitions it to another. This is a powerful way to create interactive and engaging UI elements.</p>
+    </div>
+
+</body>
+</html>
+

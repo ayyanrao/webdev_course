@@ -1,0 +1,232 @@
+﻿<!--
+    FILE: 44_control_flow_if_switch.html
+    PROJECT: Web Dev Course
+    AUTHOR: GitHub Copilot
+    DATE: 2026-04-19
+    DESCRIPTION: Demonstrates JavaScript control flow structures like if/else, switch, and the ternary operator.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Control Flow</title>
+    <style>
+        /* CSS SECTION */
+        /* WHAT: Styling for the control flow tutorial. */
+        /* WHY: To provide a clear, structured, and visually appealing learning experience. */
+        /* HOW: Using a consistent theme with distinct sections for each control flow concept, making them easy to distinguish. */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #333;
+            border-bottom: 2px solid #ef4444;
+            padding-bottom: 10px;
+        }
+        code {
+            background-color: #e2e2e2;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: "Courier New", Courier, monospace;
+        }
+        button {
+            padding: 10px 18px;
+            font-size: 1rem;
+            cursor: pointer;
+            color: #fff;
+            background-color: #ef4444;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0 4px #c02626;
+            transition: all 0.2s ease-in-out;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #dc2626;
+        }
+        button:active {
+            box-shadow: 0 2px #b91c1c;
+            transform: translateY(2px);
+        }
+        .output {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #f0f0f0;
+            border-left: 5px solid #ef4444;
+            font-weight: bold;
+            min-height: 24px;
+        }
+        .interactive-section {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        input[type="number"], select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 200px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HTML SECTION -->
+    <div class="container">
+        <h1>44: Control Flow (if, else, switch)</h1>
+        <p>Control flow statements allow you to make decisions in your code, running certain blocks of code only if specific conditions are met.</p>
+
+        <!-- WHAT: Interactive if/else if/else Demo -->
+        <!-- WHY: To show how to handle multiple conditions in a sequence. -->
+        <!-- HOW: A number input for age and a button to trigger the conditional logic. -->
+        <div class="interactive-section">
+            <h2>The <code>if...else if...else</code> Statement</h2>
+            <p>Checks a series of conditions and executes the first block of code where the condition is true.</p>
+            <label for="ageInput">Enter your age:</label>
+            <input type="number" id="ageInput" value="25" min="0">
+            <button id="checkAgeBtn">Check Age Group</button>
+            <div class="output" id="ageOutput">Result will be shown here.</div>
+        </div>
+
+        <!-- WHAT: Interactive switch Statement Demo -->
+        <!-- WHY: To demonstrate an efficient way to handle multiple distinct cases for a single value. -->
+        <!-- HOW: A dropdown (select) menu provides the value for the switch statement. -->
+        <div class="interactive-section">
+            <h2>The <code>switch</code> Statement</h2>
+            <p>Compares an expression's value to a series of <code>case</code> clauses and executes the matching block.</p>
+            <label for="daySelect">Choose a day:</label>
+            <select id="daySelect">
+                <option value="Monday">Monday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+                <option value="Sunday">Sunday</option>
+            </select>
+            <button id="checkDayBtn">Check Day Type</button>
+            <div class="output" id="dayOutput">Result will be shown here.</div>
+        </div>
+
+        <!-- WHAT: Interactive Ternary Operator Demo -->
+        <!-- WHY: To introduce a concise, one-line alternative to a simple if/else statement. -->
+        <!-- HOW: A number input and a button to check if the number is even or odd. -->
+        <div class="interactive-section">
+            <h2>The Ternary Operator (<code>? :</code>)</h2>
+            <p>A shortcut for the <code>if</code> statement. Syntax: <code>condition ? value_if_true : value_if_false</code>.</p>
+            <label for="numberInput">Enter a number:</label>
+            <input type="number" id="numberInput" value="10">
+            <button id="checkEvenOddBtn">Is it Even or Odd?</button>
+            <div class="output" id="ternaryOutput">Result will be shown here.</div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT SECTION -->
+    <script>
+        // WHAT: Script to demonstrate control flow statements.
+        // WHY: To provide the logic for the interactive examples on the page.
+        // HOW: By adding event listeners to buttons that trigger functions containing if/else, switch, and ternary logic.
+
+        // --- 1. if/else if/else Example ---
+        const ageInput = document.getElementById('ageInput');
+        const checkAgeBtn = document.getElementById('checkAgeBtn');
+        const ageOutput = document.getElementById('ageOutput');
+
+        checkAgeBtn.addEventListener('click', function() {
+            // WHAT: Get the value from the input and convert it to an integer.
+            // WHY: Input values are strings by default; we need a number to compare.
+            // HOW: Using `parseInt()`.
+            const age = parseInt(ageInput.value);
+
+            // WHAT: The if/else if/else chain.
+            // WHY: To make a decision based on the value of 'age'.
+            // HOW: The code checks each condition from top to bottom and runs the code for the first one that is true.
+            if (age < 0) {
+                ageOutput.textContent = "Age cannot be negative!";
+            } else if (age >= 0 && age <= 12) {
+                ageOutput.textContent = "You are a child.";
+            } else if (age >= 13 && age <= 19) {
+                ageOutput.textContent = "You are a teenager.";
+            } else if (age >= 20 && age < 65) {
+                ageOutput.textContent = "You are an adult.";
+            } else if (age >= 65) {
+                ageOutput.textContent = "You are a senior citizen.";
+            } else {
+                // The 'else' block is a fallback if none of the other conditions are met.
+                ageOutput.textContent = "Please enter a valid number for your age.";
+            }
+            console.log(`Age check for ${age}:`, ageOutput.textContent);
+        });
+
+        // --- 2. switch Statement Example ---
+        const daySelect = document.getElementById('daySelect');
+        const checkDayBtn = document.getElementById('checkDayBtn');
+        const dayOutput = document.getElementById('dayOutput');
+
+        checkDayBtn.addEventListener('click', function() {
+            const selectedDay = daySelect.value;
+            let message = '';
+
+            // WHAT: The switch statement.
+            // WHY: It's cleaner than a long if/else if chain when checking one value against many possibilities.
+            // HOW: It evaluates `selectedDay`. If the value matches a `case`, it runs that code until it hits a `break`.
+            switch (selectedDay) {
+                case 'Monday':
+                case 'Wednesday':
+                    message = `${selectedDay} is a weekday. Back to work!`;
+                    break; // The 'break' keyword is crucial. It stops execution from "falling through" to the next case.
+                case 'Friday':
+                    message = "It's Friday! The weekend is almost here!";
+                    break;
+                case 'Saturday':
+                case 'Sunday':
+                    message = `It's the weekend! Time to relax.`;
+                    break;
+                default:
+                    // The 'default' case runs if no other case matches.
+                    message = "I'm not sure what kind of day that is.";
+                    break;
+            }
+            dayOutput.textContent = message;
+            console.log(`Switch check for ${selectedDay}:`, message);
+        });
+
+        // --- 3. Ternary Operator Example ---
+        const numberInput = document.getElementById('numberInput');
+        const checkEvenOddBtn = document.getElementById('checkEvenOddBtn');
+        const ternaryOutput = document.getElementById('ternaryOutput');
+
+        checkEvenOddBtn.addEventListener('click', function() {
+            const number = parseInt(numberInput.value);
+            
+            // WHAT: The ternary operator.
+            // WHY: A compact way to write a simple if/else statement.
+            // HOW: (number % 2 === 0) is the condition. If true, it returns 'Even'. If false, it returns 'Odd'.
+            const result = (number % 2 === 0) ? 'Even' : 'Odd';
+            
+            ternaryOutput.textContent = `The number ${number} is ${result}.`;
+            console.log(`Ternary check for ${number}: ${result}`);
+        });
+
+        console.log("Control Flow script loaded.");
+    </script>
+
+</body>
+</html>
+
+

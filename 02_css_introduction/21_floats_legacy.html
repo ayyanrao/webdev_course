@@ -1,0 +1,185 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>21 Floats Legacy | CSS Introduction</title>
+	<style>
+		/* ── CONCEPT: Base page styles ─────────────── */
+		:root {
+			--bg: #f8fbff;
+			--paper: #ffffff;
+			--line: #cfdceb;
+			--ink: #1f2937;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: "Segoe UI", sans-serif;
+			background: var(--bg);
+			color: var(--ink);
+			line-height: 1.55;
+		}
+
+		main {
+			max-width: 1000px;
+			margin: 0 auto;
+			padding: 1rem;
+		}
+
+		section {
+			background: var(--paper);
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			padding: 1rem;
+			margin-bottom: 1rem;
+		}
+
+		.thumb {
+			width: 130px;
+			height: 90px;
+			border-radius: 8px;
+			display: grid;
+			place-items: center;
+			font-weight: 700;
+			color: #fff;
+			background: linear-gradient(135deg, #0ea5e9, #2563eb);
+			margin: 0 0.8rem 0.4rem 0;
+		}
+
+		/* ── CONCEPT: Float directions ─────────────── */
+		.float-left {
+			float: left;
+		}
+
+		.float-right {
+			float: right;
+			margin: 0 0 0.4rem 0.8rem;
+			background: linear-gradient(135deg, #f97316, #ea580c);
+		}
+
+		.float-none {
+			float: none;
+			margin: 0.4rem 0 0;
+			background: linear-gradient(135deg, #10b981, #059669);
+		}
+
+		.clear-both {
+			clear: both;
+			padding-top: 0.45rem;
+			border-top: 1px dashed #93c5fd;
+		}
+
+		/* ── CONCEPT: clearfix to contain floated children ─────────────── */
+		/* WHY: Without clearfix, parent height can collapse around floats. */
+		.clearfix::after {
+			content: "";
+			display: table;
+			clear: both;
+		}
+
+		.col {
+			float: left;
+			width: 48%;
+			padding: 0.65rem;
+			border: 1px solid #bfd3ea;
+			border-radius: 8px;
+			background: #f8fbff;
+		}
+
+		.col + .col {
+			margin-left: 4%;
+		}
+	</style>
+</head>
+<body>
+	<!--
+	╔══════════════════════════════════════════════════════════════╗
+	║  FILE    : 21_floats_legacy.html                             ║
+	║  PHASE   : CSS Introduction                                  ║
+	║  TOPIC   : Floats and Legacy Layout                          ║
+	║  OPENS   : Open in browser — no server needed                ║
+	║  PREREQS : Positioning and display basics                    ║
+	╚══════════════════════════════════════════════════════════════╝
+
+		WHAT YOU WILL LEARN:
+		- How float left/right/none changes text flow
+		- How clear: both prevents overlap issues
+		- Why clearfix was important in older CSS layouts
+
+		KEY CONCEPT:
+		Floats were originally designed for wrapping text around images.
+		Developers later used them for full page layouts before Flexbox and Grid.
+		Legacy code still uses floats, so understanding clear and clearfix is useful.
+		Modern layout work usually prefers Flexbox or Grid for reliability.
+	-->
+
+	<main>
+		<!-- ── SECTION: Lesson Header ──────────────────────── -->
+		<section>
+			<h1>Lesson 21: Floats (Legacy)</h1>
+			<p>These examples show classic float behavior and common fixes from older CSS workflows.</p>
+		</section>
+
+		<!-- ── SECTION: Example 1 — float left ──────────────────────── -->
+		<section>
+			<h2>Example 1: float: left</h2>
+			<div class="thumb float-left">LEFT</div>
+			<p>
+				Text wraps around the floated box on the right side. This is the original purpose of floats.
+				The element moves to the left edge and inline content flows next to it.
+			</p>
+		</section>
+
+		<!-- ── SECTION: Example 2 — float right ──────────────────────── -->
+		<section>
+			<h2>Example 2: float: right</h2>
+			<div class="thumb float-right">RIGHT</div>
+			<p>
+				This box is floated to the right, so text wraps on its left.
+				Margin values are adjusted so the paragraph does not touch the box.
+			</p>
+		</section>
+
+		<!-- ── SECTION: Example 3 — float none ──────────────────────── -->
+		<section>
+			<h2>Example 3: float: none</h2>
+			<div class="thumb float-left">FLOAT</div>
+			<div class="thumb float-none">NONE</div>
+			<p>The second box uses <strong>float: none</strong>, so it returns to normal document flow.</p>
+		</section>
+
+		<!-- ── SECTION: Example 4 — clear both ──────────────────────── -->
+		<section>
+			<h2>Example 4: clear: both</h2>
+			<div class="thumb float-left">A</div>
+			<div class="thumb float-right">B</div>
+			<p class="clear-both">This paragraph starts below both floated boxes because of clear: both.</p>
+		</section>
+
+		<!-- ── SECTION: Example 5 — clearfix ──────────────────────── -->
+		<section class="clearfix">
+			<h2>Example 5: clearfix for float containers</h2>
+			<div class="col">Column 1 (floated left)</div>
+			<div class="col">Column 2 (floated left)</div>
+			<p style="clear:both; margin-top:0.7rem;">
+				The section keeps correct height because clearfix clears internal floats.
+			</p>
+		</section>
+
+		<!-- ── SECTION: Example 6 — Legacy Note ──────────────────────── -->
+		<section>
+			<h2>Example 6: Why this is called legacy</h2>
+			<p>
+				Floats still appear in older projects, but modern layouts are easier with Flexbox and Grid.
+				Learning floats helps you read and refactor legacy code safely.
+			</p>
+		</section>
+	</main>
+</body>
+</html>
+

@@ -1,0 +1,208 @@
+﻿<!--
+FILE: 31_css_custom_properties.html
+PHASE: 3
+TOPIC: CSS Custom Properties (Variables)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Custom Properties (Variables)</title>
+    <style>
+        /*
+            WHAT: CSS Custom Properties (Variables)
+            WHY: To store property values for reuse throughout a stylesheet. This makes code more maintainable (DRY - Don't Repeat Yourself), readable, and flexible. It's especially powerful for theming and responsive design.
+            HOW:
+            1. DECLARE a custom property on a selector (often `:root` for global scope) using the `--property-name: value;` syntax.
+            2. USE the custom property with the `var()` function, like `color: var(--property-name);`.
+            3. You can provide a FALLBACK value: `color: var(--undefined-property, black);`.
+        */
+
+        /* 1. DECLARATION: Global variables available everywhere */
+        :root {
+            --primary-color: #3a86ff;
+            --secondary-color: #ffbe0b;
+            --text-color: #333;
+            --bg-color: #fdfdff;
+            --font-family: 'Helvetica Neue', Arial, sans-serif;
+            --spacing-unit: 1rem;
+            --border-radius: 8px;
+            --main-border: 2px solid var(--primary-color);
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: calc(var(--spacing-unit) * 2);
+        }
+
+        header {
+            background-color: #fff;
+            padding: calc(var(--spacing-unit) * 2);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            text-align: center;
+            margin-bottom: calc(var(--spacing-unit) * 2);
+            border-bottom: 5px solid var(--primary-color);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-top: calc(var(--spacing-unit) * 2);
+        }
+
+        .container {
+            background-color: #fff;
+            padding: calc(var(--spacing-unit) * 1.5);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            margin-bottom: calc(var(--spacing-unit) * 2);
+        }
+
+        /* --- EXAMPLES --- */
+
+        /* Example 1: Basic Usage */
+        .box {
+            background-color: var(--primary-color);
+            color: white;
+            padding: var(--spacing-unit);
+            margin-top: var(--spacing-unit);
+            border-radius: var(--border-radius);
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Example 2: Using a fallback value */
+        .fallback-box {
+            /* --undefined-color is not defined, so it will use the fallback '#c0392b' */
+            background-color: var(--undefined-color, #c0392b);
+            color: white;
+            padding: var(--spacing-unit);
+            margin-top: var(--spacing-unit);
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+
+        /* Example 3: Local Scope / Overriding */
+        .themed-section {
+            /* These variables are only available inside .themed-section and its children */
+            --primary-color: #8338ec; /* New primary color */
+            --text-color: #f8f9fa;
+            --bg-color: #212529;
+
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: var(--spacing-unit);
+            border-radius: var(--border-radius);
+            margin-top: var(--spacing-unit);
+            border: 2px solid var(--primary-color);
+        }
+        .themed-section h3 {
+            /* This h3 will use the local --primary-color from .themed-section */
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color); /* Uses global --secondary-color */
+        }
+
+        /* Example 4: Theming Buttons */
+        .button {
+            display: inline-block;
+            padding: calc(var(--spacing-unit) * 0.75) calc(var(--spacing-unit) * 1.5);
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-right: var(--spacing-unit);
+        }
+        .button-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .button-primary:hover {
+            background-color: #2272f5;
+        }
+        .button-secondary {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+        .button-secondary:hover {
+            background-color: #f0b400;
+        }
+
+        /* Example 5: Using variables in calc() */
+        .calculated-width {
+            background-color: #e9ecef;
+            width: calc(100% - (var(--spacing-unit) * 4));
+            padding: var(--spacing-unit);
+            margin-top: var(--spacing-unit);
+            border-left: 5px solid var(--secondary-color);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>CSS Custom Properties (Variables)</h1>
+        <p>Learn how to make your CSS more maintainable and flexible.</p>
+    </header>
+
+    <div class="container">
+        <h2>WHAT/WHY/HOW</h2>
+        <p><strong>WHAT:</strong> Custom Properties are user-defined values (like <code>--main-color: blue;</code>) that can be reused throughout a CSS document.</p>
+        <p><strong>WHY:</strong> They help keep your code DRY (Don't Repeat Yourself). If you need to change a color, you only change it in one place. This is essential for creating themes (like a dark mode) and managing complex designs.</p>
+        <p><strong>HOW:</strong> Define a property with a <code>--</code> prefix (e.g., <code>--primary-color: #3a86ff;</code>) on a selector. The <code>:root</code> selector is used to make it global. Then, use it with the <code>var()</code> function (e.g., <code>background-color: var(--primary-color);</code>).</p>
+    </div>
+
+    <div class="container">
+        <h2>1. Basic Usage</h2>
+        <p>This box uses the globally defined <code>--primary-color</code> for its background and <code>--border-radius</code>.</p>
+        <div class="box">Primary Color Box</div>
+    </div>
+
+    <div class="container">
+        <h2>2. Fallback Values</h2>
+        <p>The <code>var()</code> function can take a second parameter as a fallback. This box tries to use <code>--undefined-color</code>, fails, and uses the red fallback color instead.</p>
+        <div class="fallback-box">Fallback Color Box</div>
+    </div>
+
+    <div class="container">
+        <h2>3. Local Scope and Overriding</h2>
+        <p>Custom properties defined on a specific element override global ones. This section has its own local theme.</p>
+        <div class="themed-section">
+            <h3>Dark Themed Section</h3>
+            <p>Inside this section, <code>--primary-color</code> is purple and the text/background colors are different. These styles don't affect the rest of the page.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>4. Theming Buttons</h2>
+        <p>Custom properties are perfect for creating consistent UI components. Both buttons use the same base styles but get their colors from variables.</p>
+        <div>
+            <button class="button button-primary">Primary Action</button>
+            <button class="button button-secondary">Secondary Action</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>5. Usage in <code>calc()</code></h2>
+        <p>You can use variables inside CSS functions like <code>calc()</code> to create dynamic layouts based on your defined units.</p>
+        <div class="calculated-width">
+            My width is 100% minus four spacing units.
+        </div>
+    </div>
+
+</body>
+</html>
+

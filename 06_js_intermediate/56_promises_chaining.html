@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Intermediate - Promises and Chaining</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.8;
+            margin: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        #output {
+            margin-top: 25px;
+            padding: 20px;
+            background: #ecf0f1;
+            border-left: 5px solid #3498db;
+            border-radius: 0 8px 8px 0;
+            font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .status-line {
+            padding: 8px 0;
+            border-bottom: 1px solid #bdc3c7;
+        }
+        .status-line.success { color: #27ae60; }
+        .status-line.error { color: #c0392b; font-weight: bold; }
+        .status-line.info { color: #2980b9; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Understanding Promises and Chaining</h1>
+        <p>A Promise is an object representing the eventual completion or failure of an asynchronous operation. We can chain promises together using `.then()` to create a sequence of asynchronous steps.</p>
+        
+        <button id="start-chain-btn">Start Promise Chain</button>
+
+        <h2>Process Log:</h2>
+        <div id="output">Click the button to start...</div>
+    </div>
+
+    <script>
+        // --- DOM Element Selections ---
+        const startBtn = document.getElementById('start-chain-btn');
+        const outputDiv = document.getElementById('output');
+
+        // --- Promise-based Functions ---
+
+        /**
+         * A function that returns a Promise. It simulates a network request.
+         * @param {string} message - The message to process.
+         * @param {number} delay - The time in ms to simulate the async operation.
+         * @param {boolean} shouldSucceed - Whether the promise should resolve or reject.
+         */
+        const createAsyncStep = (message, delay, shouldSucceed = true) => {
+            // The Promise constructor takes a function (the "executor") with two arguments: resolve and reject.
+            return new Promise((resolve, reject) => {
+                logToScreen(`Starting: ${message}`, 'info');
+                
+                setTimeout(() => {
+                    if (shouldSucceed) {
+                        const result = `${message} - Completed Successfully!`;
+                        logToScreen(result, 'success');
+                        // Call resolve() to fulfill the promise with a value.
+                        resolve(result);
+                    } else {
+                        const error = new Error(`Failed: ${message}`);
+                        logToScreen(error.message, 'error');
+                        // Call reject() to fail the promise with a reason (an error object).
+                        reject(error);
+                    }
+                }, delay);
+            });
+        };
+
+        /**
+         * Helper function to log messages to the UI.
+         * @param {string} text - The message to log.
+         * @param {string} type - The type of message (e.g., 'info', 'success', 'error').
+         */
+        function logToScreen(text, type = 'info') {
+            const line = document.createElement('div');
+            line.className = `status-line ${type}`;
+            line.textContent = `[${new Date().toLocaleTimeString()}] ${text}`;
+            outputDiv.appendChild(line);
+            outputDiv.scrollTop = outputDiv.scrollHeight; // Auto-scroll
+        }
+
+        // --- Event Listener to Start the Chain ---
+        startBtn.addEventListener('click', () => {
+            outputDiv.innerHTML = ''; // Clear previous logs
+
+            // This is the Promise Chain
+            createAsyncStep('Step 1: Fetching user data', 1000)
+                .then(resultFromStep1 => {
+                    // The value returned from this .then() block will be passed to the next .then().
+                    // Here, we are starting another async operation.
+                    console.log('Received from Step 1:', resultFromStep1);
+                    return createAsyncStep('Step 2: Processing user data', 1500);
+                })
+                .then(resultFromStep2 => {
+                    // This block receives the resolved value from the promise returned in the previous .then().
+                    console.log('Received from Step 2:', resultFromStep2);
+                    // Let's make this step fail to see the .catch() block in action.
+                    return createAsyncStep('Step 3: Saving data to server', 1200, false); 
+                })
+                .then(resultFromStep3 => {
+                    // IMPORTANT: This .then() block will be SKIPPED because the previous promise was rejected.
+                    console.log('This will not be logged.');
+                    logToScreen('This part of the chain is skipped.', 'info');
+                })
+                .catch(error => {
+                    // The .catch() block handles any rejection from ANY of the preceding promises in the chain.
+                    console.error('An error occurred in the promise chain:', error.message);
+                    logToScreen(`Chain stopped due to an error: ${error.message}`, 'error');
+                })
+                .finally(() => {
+                    // The .finally() block will execute regardless of whether the promise chain was fulfilled or rejected.
+                    // It's useful for cleanup tasks, like hiding a loading spinner.
+                    console.log('Promise chain has concluded (either in success or failure).');
+                    logToScreen('Cleanup: The entire process is now complete.', 'info');
+                });
+        });
+
+        /*
+        PROMISE STATES:
+        - pending: The initial state; not yet fulfilled or rejected.
+        - fulfilled: The operation completed successfully. The promise has a resulting value.
+        - rejected: The operation failed. The promise has a reason for the failure (an error).
+
+        CHAINING EXPLAINED:
+        1.  Each `.then()` returns a new promise. This is what allows us to chain them.
+        2.  If a `.then()` returns a value, the next `.then()` in the chain receives that value.
+        3.  If a `.then()` returns another promise, the next `.then()` waits for that new promise to settle before it executes.
+        4.  If any promise in the chain is rejected, control jumps directly to the nearest `.catch()` block down the chain, skipping any `.then()` blocks in between.
+        */
+    </script>
+
+</body>
+</html>
+
+

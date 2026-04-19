@@ -1,0 +1,195 @@
+﻿<!--
+FILE: 12_html_structure_review.html
+PHASE: 01_html_basics
+TOPIC: Full HTML Structure Review - Coder's Cafe
+OPENS: Browser as a complete semantic mini-site
+PREREQS: Lessons 01 through 11
+
+WHAT YOU WILL LEARN:
+- How to combine semantic layout elements into one complete page.
+- How to include headings, links, lists, tables, forms, images, and media together.
+- How comments and sectioning improve readability for future maintenance.
+- How to build a beginner-friendly but realistic HTML-only page.
+
+KEY CONCEPT:
+This review page combines all foundational HTML skills into one cohesive document.
+Strong structure, meaningful tags, and accessible attributes make the page robust.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- ── SECTION: core metadata ──────────────────────── -->
+	<!-- WHAT: head stores metadata, not visible page body content. -->
+	<!-- WHY: Browsers and search tools rely on metadata for context. -->
+	<!-- HOW: Include charset, viewport, and a descriptive title. -->
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>HTML Basics 12 - Coder's Cafe Structure Review</title>
+</head>
+<body>
+	<!-- ── SECTION: site header and primary navigation ──────────────────────── -->
+	<!-- WHAT: header introduces the site and nav provides global links. -->
+	<!-- WHY: Visitors should understand page purpose within seconds. -->
+	<!-- HOW: Pair a clear heading with a concise navigation list. -->
+	<header>
+		<h1>Coder's Cafe</h1>
+		<p>Where clean code meets great coffee.</p>
+		<nav aria-label="Coder's Cafe sections">
+			<ul>
+				<li><a href="#about">About</a></li>
+				<li><a href="#menu">Menu Table</a></li>
+				<li><a href="#media">Cafe Media</a></li>
+				<li><a href="#reservation">Reservation Form</a></li>
+				<li><a href="#contact">Contact</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<!-- ── SECTION: main content wrapper ──────────────────────── -->
+	<main>
+		<!-- ── SECTION: example 1 semantic introduction article ──────────────────────── -->
+		<section id="about">
+			<h2>Example 1: About Coder's Cafe</h2>
+			<article>
+				<h3>Our Story</h3>
+				<p>Coder's Cafe started as a late-night study group with one coffee machine.</p>
+				<p>Today we host beginner web workshops and friendly code review meetups.</p>
+				<figure>
+					<img src="https://picsum.photos/seed/coders-cafe-hero/640/320" alt="Warm cafe interior with laptops on wooden tables" width="640" height="320">
+					<figcaption>A calm workspace designed for focused learning and collaboration.</figcaption>
+				</figure>
+			</article>
+		</section>
+
+		<!-- ── SECTION: example 2 featured highlights list ──────────────────────── -->
+		<section>
+			<h2>Example 2: Weekly Highlights</h2>
+			<ul>
+				<li>Monday: HTML Fundamentals</li>
+				<li>Wednesday: CSS Layout Clinic</li>
+				<li>Friday: JavaScript Practice Jam</li>
+			</ul>
+			<ol>
+				<li>Order at the counter</li>
+				<li>Pick a quiet table</li>
+				<li>Join the open study sprint</li>
+			</ol>
+		</section>
+
+		<!-- ── SECTION: example 3 menu table ──────────────────────── -->
+		<!-- WHAT: table organizes menu data with clear row and column meaning. -->
+		<!-- WHY: Visitors can compare items and prices quickly. -->
+		<!-- HOW: Use caption and table headers with scope attributes. -->
+		<section id="menu">
+			<h2>Example 3: Cafe Menu Table</h2>
+			<table>
+				<caption>Coder's Cafe Menu</caption>
+				<thead>
+					<tr>
+						<th scope="col">Category</th>
+						<th scope="col">Item</th>
+						<th scope="col">Price</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row">Coffee</th>
+						<td>Espresso</td>
+						<td>$3.00</td>
+					</tr>
+					<tr>
+						<th scope="row">Coffee</th>
+						<td>Latte</td>
+						<td>$4.50</td>
+					</tr>
+					<tr>
+						<th scope="row">Snack</th>
+						<td>Blueberry Muffin</td>
+						<td>$3.75</td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+
+		<!-- ── SECTION: example 4 responsive picture and fallback image ──────────────────────── -->
+		<section>
+			<h2>Example 4: Responsive Cafe Photo</h2>
+			<picture>
+				<source media="(min-width: 900px)" srcset="https://picsum.photos/seed/cafe-large/900/320">
+				<source media="(min-width: 600px)" srcset="https://picsum.photos/seed/cafe-medium/640/320">
+				<img src="https://picsum.photos/seed/cafe-small/420/280" alt="Barista preparing latte art at the coffee bar" width="420" height="280" loading="lazy">
+			</picture>
+		</section>
+
+		<!-- ── SECTION: example 5 audio and video media ──────────────────────── -->
+		<section id="media">
+			<h2>Example 5: Cafe Media Corner</h2>
+			<h3>Ambient Audio</h3>
+			<audio controls="controls">
+				<source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+				Audio preview is not available in this browser.
+			</audio>
+
+			<h3>Latte Art Video</h3>
+			<video controls="controls" width="480" height="270" poster="https://picsum.photos/seed/cafe-video-poster/480/270">
+				<source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+				Video preview is not available in this browser.
+			</video>
+		</section>
+
+		<!-- ── SECTION: example 6 reservation form ──────────────────────── -->
+		<!-- WHAT: form collects booking details in structured fields. -->
+		<!-- WHY: Labels and grouped controls reduce user errors. -->
+		<!-- HOW: Connect each label to its input using for and id. -->
+		<section id="reservation">
+			<h2>Example 6: Reserve a Study Table</h2>
+			<form action="#" method="post">
+				<fieldset>
+					<legend>Reservation Details</legend>
+					<p>
+						<label for="guest-name">Name</label>
+						<input id="guest-name" name="guestName" type="text" required="required">
+					</p>
+					<p>
+						<label for="guest-email">Email</label>
+						<input id="guest-email" name="guestEmail" type="email" required="required">
+					</p>
+					<p>
+						<label for="visit-date">Visit Date</label>
+						<input id="visit-date" name="visitDate" type="date" required="required">
+					</p>
+					<p>
+						<label for="party-size">Party Size</label>
+						<input id="party-size" name="partySize" type="number" min="1" max="10" value="1">
+					</p>
+					<p>
+						<label for="special-notes">Special Notes</label><br>
+						<textarea id="special-notes" name="specialNotes" rows="4" cols="40" placeholder="Need a power outlet near the table"></textarea>
+					</p>
+					<p>
+						<button type="submit">Submit Reservation</button>
+					</p>
+				</fieldset>
+			</form>
+		</section>
+	</main>
+
+	<!-- ── SECTION: sidebar style supporting info ──────────────────────── -->
+	<aside>
+		<h2>Study Tip</h2>
+		<p><strong>Focus sprint:</strong> 25 minutes coding, 5 minutes break, repeat.</p>
+	</aside>
+
+	<!-- ── SECTION: site footer and contact details ──────────────────────── -->
+	<footer id="contact">
+		<p>&copy; 2026 Coder's Cafe. All rights reserved.</p>
+		<address>
+			404 Stack Trace Avenue<br>
+			Dev City, Webland<br>
+			<a href="mailto:hello@coderscafe.example">hello@coderscafe.example</a><br>
+			<a href="tel:+15550101010">+1 555 010 1010</a>
+		</address>
+	</footer>
+</body>
+</html>
+

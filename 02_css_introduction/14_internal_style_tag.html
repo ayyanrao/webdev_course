@@ -1,0 +1,241 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>14 Internal Style Tag | CSS Introduction</title>
+	<style>
+		/* ── CONCEPT: Internal CSS lives in the same HTML file ─────────────── */
+		/* WHY: This is perfect for small pages, demos, and lessons. */
+		:root {
+			--bg: #f5efe6;
+			--paper: #fffdf8;
+			--ink: #2e2a24;
+			--accent: #8a4b2a;
+			--accent-soft: #f5d2bf;
+			--line: #dfd3c6;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+			background: linear-gradient(180deg, #efe4d6, #f8f3eb 35%, #f5efe6);
+			color: var(--ink);
+		}
+
+		.page {
+			max-width: 980px;
+			margin: 0 auto;
+			padding: 1rem;
+		}
+
+		.card {
+			background: var(--paper);
+			border: 1px solid var(--line);
+			border-radius: 14px;
+			padding: 1rem;
+			margin-bottom: 1rem;
+		}
+
+		nav ul {
+			list-style: none;
+			display: flex;
+			gap: 0.8rem;
+			padding: 0;
+			margin: 0;
+			flex-wrap: wrap;
+		}
+
+		nav a {
+			text-decoration: none;
+			color: #4f2d1a;
+			background: #fde8d8;
+			border: 1px solid #efc8ab;
+			padding: 0.45rem 0.75rem;
+			border-radius: 999px;
+		}
+
+		.hero {
+			background: radial-gradient(circle at top right, #ffd8bf, #f6b58b 45%, #d78658);
+			color: #2a1106;
+		}
+
+		.hero h1 {
+			margin: 0;
+			font-size: clamp(1.7rem, 4vw, 2.4rem);
+		}
+
+		.menu-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+			gap: 0.8rem;
+		}
+
+		.menu-item {
+			border: 1px solid #e7d7c7;
+			background: #fffbf6;
+			border-radius: 10px;
+			padding: 0.75rem;
+		}
+
+		.badge {
+			display: inline-block;
+			padding: 0.25rem 0.65rem;
+			border-radius: 999px;
+			font-size: 0.8rem;
+			background: var(--accent);
+			color: #fff;
+			letter-spacing: 0.03em;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+		}
+
+		th,
+		td {
+			border: 1px solid #dfd3c6;
+			padding: 0.55rem;
+			text-align: left;
+		}
+
+		tr:nth-child(even) {
+			background: #fff8f1;
+		}
+
+		.cta {
+			display: inline-block;
+			text-decoration: none;
+			background: #7c4020;
+			color: #fff;
+			padding: 0.6rem 1rem;
+			border-radius: 9px;
+			border: 1px solid #643117;
+		}
+
+		.cta:hover {
+			background: #633015;
+		}
+	</style>
+</head>
+<body>
+	<!--
+	╔══════════════════════════════════════════════════════════════╗
+	║  FILE    : 14_internal_style_tag.html                        ║
+	║  PHASE   : CSS Introduction                                  ║
+	║  TOPIC   : Internal Style Tag in the Head                    ║
+	║  OPENS   : Open in browser — no server needed                ║
+	║  PREREQS : Basic HTML layout and Lesson 13                   ║
+	╚══════════════════════════════════════════════════════════════╝
+
+		WHAT YOU WILL LEARN:
+		- How to place CSS inside a style tag in the head
+		- How one CSS block can style a whole page
+		- Why internal CSS is cleaner than repeating inline styles
+
+		KEY CONCEPT:
+		Internal CSS means your style rules sit in one place inside the same HTML file.
+		This makes page-wide updates much easier than editing many inline attributes.
+		It is a great next step before moving to external stylesheets.
+		You still keep the page fully standalone and easy to share.
+	-->
+
+	<div class="page">
+		<!-- ── SECTION: Example 1 — Navigation Restyle ──────────────────────── -->
+		<header class="card">
+			<nav aria-label="Main navigation">
+				<ul>
+					<li><a href="#menu">Menu</a></li>
+					<li><a href="#hours">Hours</a></li>
+					<li><a href="#reviews">Reviews</a></li>
+					<li><a href="#visit">Visit Us</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<!-- ── SECTION: Example 2 — Hero Banner ──────────────────────── -->
+		<section class="card hero">
+			<!-- WHY: A hero area gives instant visual identity to a small site. -->
+			<h1>Coder's Cafe</h1>
+			<p>Fresh coffee, calm lighting, and solid Wi-Fi for focused coding sessions.</p>
+			<span class="badge">Today: 2-for-1 Espresso 4-6 PM</span>
+		</section>
+
+		<!-- ── SECTION: Example 3 — Menu Cards ──────────────────────── -->
+		<section id="menu" class="card">
+			<h2>Popular Menu</h2>
+			<div class="menu-grid">
+				<article class="menu-item">
+					<h3>Vanilla Latte</h3>
+					<p>Steamed milk + espresso + vanilla syrup.</p>
+					<p><strong>$4.80</strong></p>
+				</article>
+				<article class="menu-item">
+					<h3>Mocha Brew</h3>
+					<p>Chocolate notes with a smooth espresso base.</p>
+					<p><strong>$5.20</strong></p>
+				</article>
+				<article class="menu-item">
+					<h3>Blueberry Muffin</h3>
+					<p>Soft center, crunchy sugar top.</p>
+					<p><strong>$3.10</strong></p>
+				</article>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 4 — Styled Hours Table ──────────────────────── -->
+		<section id="hours" class="card">
+			<h2>Opening Hours</h2>
+			<table>
+				<thead>
+					<tr>
+						<th>Day</th>
+						<th>Open</th>
+						<th>Close</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>Monday - Friday</td>
+						<td>07:00</td>
+						<td>21:00</td>
+					</tr>
+					<tr>
+						<td>Saturday</td>
+						<td>08:00</td>
+						<td>22:00</td>
+					</tr>
+					<tr>
+						<td>Sunday</td>
+						<td>08:00</td>
+						<td>18:00</td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+
+		<!-- ── SECTION: Example 5 — Call To Action ──────────────────────── -->
+		<section id="visit" class="card">
+			<h2>Visit This Week</h2>
+			<p>
+				Internal CSS in this file controls colors, spacing, cards, table styles, and hover states.
+				One style block changed the whole mini site.
+			</p>
+			<a class="cta" href="#">Reserve a Quiet Corner</a>
+		</section>
+
+		<!-- ── SECTION: Example 6 — Review Notes ──────────────────────── -->
+		<section id="reviews" class="card">
+			<h2>Student Reviews</h2>
+			<p>"I finished two chapters because this place is so peaceful."</p>
+			<p>"Great sockets, fast internet, and warm cappuccino foam."</p>
+		</section>
+	</div>
+</body>
+</html>
+

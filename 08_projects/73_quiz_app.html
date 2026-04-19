@@ -1,0 +1,301 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App</title>
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #9b59b6;
+            --correct-color: #2ecc71;
+            --incorrect-color: #e74c3c;
+            --background-color: #ecf0f1;
+            --card-background: #ffffff;
+            --font-color: #34495e;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--background-color);
+            color: var(--font-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .quiz-container {
+            background: var(--card-background);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 600px;
+            overflow: hidden;
+        }
+
+        .quiz-header {
+            padding: 2rem;
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        #question-text {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .quiz-body {
+            padding: 2rem;
+        }
+
+        #answer-buttons {
+            display: grid;
+            gap: 10px;
+        }
+
+        .btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 1rem;
+            font-size: 1.1rem;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .btn:hover:not([disabled]) {
+            background-color: #7b4594;
+        }
+        
+        .btn:active:not([disabled]) {
+            transform: scale(0.98);
+        }
+
+        .btn.correct {
+            background-color: var(--correct-color);
+        }
+
+        .btn.incorrect {
+            background-color: var(--incorrect-color);
+        }
+        
+        .btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .quiz-footer {
+            display: flex;
+            justify-content: center;
+            padding: 2rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        #next-btn, #restart-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: none; /* Hidden by default */
+        }
+
+        #next-btn:hover, #restart-btn:hover {
+            background-color: #7b4594;
+        }
+
+        #score-container {
+            text-align: center;
+            padding: 2rem;
+            display: none; /* Hidden by default */
+        }
+
+        #score-text {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 480px) {
+            .quiz-header, .quiz-body, .quiz-footer {
+                padding: 1.5rem;
+            }
+            #question-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <div id="quiz-view">
+            <div class="quiz-header">
+                <h2 id="question-text">Question Text</h2>
+            </div>
+            <div class="quiz-body">
+                <div id="answer-buttons" class="btn-grid">
+                    <!-- Buttons will be inserted here by JS -->
+                </div>
+            </div>
+            <div class="quiz-footer">
+                <button id="next-btn">Next</button>
+            </div>
+        </div>
+        <div id="score-container">
+            <p id="score-text">Your score will be displayed here.</p>
+            <button id="restart-btn">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const questions = [
+            {
+                question: "What does HTML stand for?",
+                answers: [
+                    { text: "Hyper Trainer Marking Language", correct: false },
+                    { text: "Hyper Text Markup Language", correct: true },
+                    { text: "Hyperlinks and Text Markup Language", correct: false },
+                    { text: "Home Tool Markup Language", correct: false }
+                ]
+            },
+            {
+                question: "Which CSS property is used to change the text color of an element?",
+                answers: [
+                    { text: "fgcolor", correct: false },
+                    { text: "text-color", correct: false },
+                    { text: "color", correct: true },
+                    { text: "font-color", correct: false }
+                ]
+            },
+            {
+                question: "Which of the following is NOT a JavaScript data type?",
+                answers: [
+                    { text: "String", correct: false },
+                    { text: "Boolean", correct: false },
+                    { text: "Number", correct: false },
+                    { text: "Float", correct: true } // In JS, there's only Number
+                ]
+            },
+            {
+                question: "What is the correct way to write a JavaScript array?",
+                answers: [
+                    { text: "var colors = (1:'red', 2:'green', 3:'blue')", correct: false },
+                    { text: "var colors = ['red', 'green', 'blue']", correct: true },
+                    { text: "var colors = 'red', 'green', 'blue'", correct: false },
+                    { text: "var colors = {red, green, blue}", correct: false }
+                ]
+            },
+            {
+                question: "How do you call a function named 'myFunction'?",
+                answers: [
+                    { text: "call myFunction()", correct: false },
+                    { text: "myFunction", correct: false },
+                    { text: "call function myFunction", correct: false },
+                    { text: "myFunction()", correct: true }
+                ]
+            }
+        ];
+
+        const questionTextElement = document.getElementById('question-text');
+        const answerButtonsElement = document.getElementById('answer-buttons');
+        const nextButton = document.getElementById('next-btn');
+        const restartButton = document.getElementById('restart-btn');
+        const quizView = document.getElementById('quiz-view');
+        const scoreContainer = document.getElementById('score-container');
+        const scoreTextElement = document.getElementById('score-text');
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const startQuiz = () => {
+            currentQuestionIndex = 0;
+            score = 0;
+            quizView.style.display = 'block';
+            scoreContainer.style.display = 'none';
+            nextButton.style.display = 'none';
+            restartButton.style.display = 'none';
+            showQuestion();
+        };
+
+        const showQuestion = () => {
+            resetState();
+            const currentQuestion = questions[currentQuestionIndex];
+            questionTextElement.innerText = currentQuestion.question;
+
+            currentQuestion.answers.forEach(answer => {
+                const button = document.createElement('button');
+                button.innerText = answer.text;
+                button.classList.add('btn');
+                if (answer.correct) {
+                    button.dataset.correct = answer.correct;
+                }
+                button.addEventListener('click', selectAnswer);
+                answerButtonsElement.appendChild(button);
+            });
+        };
+
+        const resetState = () => {
+            nextButton.style.display = 'none';
+            while (answerButtonsElement.firstChild) {
+                answerButtonsElement.removeChild(answerButtonsElement.firstChild);
+            }
+        };
+
+        const selectAnswer = (e) => {
+            const selectedButton = e.target;
+            const isCorrect = selectedButton.dataset.correct === 'true';
+
+            if (isCorrect) {
+                score++;
+                selectedButton.classList.add('correct');
+            } else {
+                selectedButton.classList.add('incorrect');
+            }
+
+            Array.from(answerButtonsElement.children).forEach(button => {
+                if (button.dataset.correct === 'true') {
+                    button.classList.add('correct');
+                }
+                button.disabled = true;
+            });
+
+            if (questions.length > currentQuestionIndex + 1) {
+                nextButton.style.display = 'block';
+            } else {
+                showScore();
+            }
+        };
+
+        const showScore = () => {
+            quizView.style.display = 'none';
+            scoreContainer.style.display = 'block';
+            scoreTextElement.innerText = `You scored ${score} out of ${questions.length}!`;
+            restartButton.style.display = 'block';
+        };
+
+        const handleNextButton = () => {
+            currentQuestionIndex++;
+            showQuestion();
+        };
+
+        nextButton.addEventListener('click', handleNextButton);
+        restartButton.addEventListener('click', startQuiz);
+
+        startQuiz();
+    });
+    </script>
+
+</body>
+</html>
+
+

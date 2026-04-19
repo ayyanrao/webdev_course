@@ -1,0 +1,249 @@
+﻿<!--
+    FILE: 47_arrays.html
+    PROJECT: Web Dev Course
+    AUTHOR: GitHub Copilot
+    DATE: 2026-04-19
+    DESCRIPTION: An introduction to JavaScript arrays, including creation, manipulation, and iteration.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Arrays</title>
+    <style>
+        /* CSS SECTION */
+        /* WHAT: Styling for the arrays tutorial. */
+        /* WHY: To visually represent arrays and make the manipulation examples intuitive. */
+        /* HOW: A consistent theme, plus specific styles for the array container and its items to make it look like a list. */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #333;
+            border-bottom: 2px solid #f97316;
+            padding-bottom: 10px;
+        }
+        code {
+            background-color: #e2e2e2;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: "Courier New", Courier, monospace;
+        }
+        button {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: #fff;
+            background-color: #f97316;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0 4px #c2410c;
+            transition: all 0.2s ease-in-out;
+            margin: 5px 2px;
+        }
+        button:hover {
+            background-color: #ea580c;
+        }
+        button:active {
+            box-shadow: 0 2px #9a3412;
+            transform: translateY(2px);
+        }
+        .output {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #f0f0f0;
+            border-left: 5px solid #f97316;
+            min-height: 24px;
+        }
+        .interactive-section {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        input[type="text"], input[type="number"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        .array-container {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 10px;
+            background: #f3f4f6;
+            border-radius: 5px;
+            min-height: 40px;
+        }
+        .array-item {
+            background: #fb923c;
+            color: white;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 5px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .array-index {
+            font-size: 0.7em;
+            color: #fde68a;
+            display: block;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HTML SECTION -->
+    <div class="container">
+        <h1>47: Arrays</h1>
+        <p>An array is a special variable that can hold more than one value at a time. It's an ordered list of items.</p>
+
+        <!-- WHAT: Interactive Array Manipulation Demo -->
+        <!-- WHY: To provide a hands-on way to understand how basic array methods modify the array. -->
+        <!-- HOW: An input for new items and buttons for push, pop, shift, and unshift. A dedicated function will redraw the array after each change. -->
+        <div class="interactive-section">
+            <h2>Array Manipulation</h2>
+            <p>Use the buttons to add or remove items from our fruit basket!</p>
+            <input type="text" id="itemInput" placeholder="e.g., Mango">
+            <button id="pushBtn">push() (Add to End)</button>
+            <button id="unshiftBtn">unshift() (Add to Start)</button>
+            <hr style="border:0; border-top: 1px solid #fed7aa; margin: 15px 0;">
+            <button id="popBtn">pop() (Remove from End)</button>
+            <button id="shiftBtn">shift() (Remove from Start)</button>
+            
+            <h3>Current Array:</h3>
+            <div id="arrayDisplay" class="array-container"></div>
+            <div class="output" id="arrayInfo"></div>
+        </div>
+
+        <!-- WHAT: Accessing Elements by Index -->
+        <!-- WHY: To explain the concept of zero-based indexing. -->
+        <!-- HOW: An input for the index number and a button to retrieve and display the element at that position. -->
+        <div class="interactive-section">
+            <h2>Accessing Elements by Index</h2>
+            <p>Array elements are accessed using a zero-based index (the first element is at index 0).</p>
+            <label for="indexInput">Get element at index:</label>
+            <input type="number" id="indexInput" value="0" min="0">
+            <button id="getAtIndexBtn">Get Element</button>
+            <div class="output" id="indexOutput">Element will be shown here.</div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT SECTION -->
+    <script>
+        // WHAT: Script to demonstrate JavaScript array functionality.
+        // WHY: To power the interactive examples for array manipulation and access.
+        // HOW: By creating a sample array, adding event listeners to buttons, and updating the DOM to reflect changes to the array.
+
+        // --- 1. Initial Setup ---
+        // WHAT: Our starting array.
+        let fruits = ['Apple', 'Banana', 'Cherry'];
+
+        // WHAT: Getting references to all our HTML elements.
+        const itemInput = document.getElementById('itemInput');
+        const arrayDisplay = document.getElementById('arrayDisplay');
+        const arrayInfo = document.getElementById('arrayInfo');
+        const indexInput = document.getElementById('indexInput');
+        const indexOutput = document.getElementById('indexOutput');
+
+        // --- 2. The Render Function ---
+        // WHAT: A function to display the current state of the `fruits` array.
+        // WHY: To keep the UI in sync with our data. We call this function every time the array changes.
+        // HOW: It clears the current display, then loops through the array and creates a new visual element for each item.
+        function renderArray() {
+            // Clear the previous display
+            arrayDisplay.innerHTML = '';
+
+            // Loop through the `fruits` array
+            for (let i = 0; i < fruits.length; i++) {
+                const item = fruits[i];
+                const itemElement = document.createElement('div');
+                itemElement.classList.add('array-item');
+                itemElement.innerHTML = `${item} <span class="array-index">[${i}]</span>`;
+                arrayDisplay.appendChild(itemElement);
+            }
+            
+            // Update array information
+            arrayInfo.textContent = `Array Length: ${fruits.length}. Current items: [${fruits.join(', ')}]`;
+            console.log('Rendered array:', fruits);
+        }
+
+        // --- 3. Event Listeners for Manipulation ---
+        document.getElementById('pushBtn').addEventListener('click', () => {
+            const newItem = itemInput.value;
+            if (newItem) { // Only add if the input is not empty
+                fruits.push(newItem); // Adds to the END of the array
+                renderArray();
+                itemInput.value = ''; // Clear the input
+            }
+        });
+
+        document.getElementById('unshiftBtn').addEventListener('click', () => {
+            const newItem = itemInput.value;
+            if (newItem) {
+                fruits.unshift(newItem); // Adds to the START of the array
+                renderArray();
+                itemInput.value = '';
+            }
+        });
+
+        document.getElementById('popBtn').addEventListener('click', () => {
+            if (fruits.length > 0) {
+                const removedItem = fruits.pop(); // Removes from the END and returns the item
+                alert(`Popped "${removedItem}" from the end.`);
+                renderArray();
+            } else {
+                alert("Array is empty!");
+            }
+        });
+
+        document.getElementById('shiftBtn').addEventListener('click', () => {
+            if (fruits.length > 0) {
+                const removedItem = fruits.shift(); // Removes from the START and returns the item
+                alert(`Shifted "${removedItem}" from the start.`);
+                renderArray();
+            } else {
+                alert("Array is empty!");
+            }
+        });
+
+        // --- 4. Event Listener for Accessing by Index ---
+        document.getElementById('getAtIndexBtn').addEventListener('click', () => {
+            const index = parseInt(indexInput.value);
+            
+            if (index >= 0 && index < fruits.length) {
+                const element = fruits[index];
+                indexOutput.textContent = `Element at index ${index} is "${element}".`;
+            } else {
+                indexOutput.textContent = `Error: Index ${index} is out of bounds. The last index is ${fruits.length - 1}.`;
+            }
+        });
+
+        // --- 5. Initial Render ---
+        // WHAT: Call the render function once on page load.
+        // WHY: To show the initial state of the array when the page first appears.
+        renderArray();
+
+        console.log("Arrays script loaded.");
+    </script>
+
+</body>
+</html>
+
+

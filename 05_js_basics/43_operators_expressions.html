@@ -1,0 +1,276 @@
+﻿<!--
+    FILE: 43_operators_expressions.html
+    PROJECT: Web Dev Course
+    AUTHOR: GitHub Copilot
+    DATE: 2026-04-19
+    DESCRIPTION: A guide to JavaScript operators (arithmetic, comparison, logical) and expressions with interactive examples.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Operators & Expressions</title>
+    <style>
+        /* CSS SECTION */
+        /* WHAT: Styling for the operators and expressions tutorial. */
+        /* WHY: To create a clean, organized, and interactive learning environment. */
+        /* HOW: Consistent theme, plus specific styles for input groups and live demo sections to make them user-friendly. */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 {
+            color: #333;
+            border-bottom: 2px solid #10b981;
+            padding-bottom: 10px;
+        }
+        code {
+            background-color: #e2e2e2;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: "Courier New", Courier, monospace;
+        }
+        button {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: #fff;
+            background-color: #10b981;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0 4px #059669;
+            transition: all 0.2s ease-in-out;
+            margin: 5px 2px;
+        }
+        button:hover {
+            background-color: #059669;
+        }
+        button:active {
+            box-shadow: 0 2px #047857;
+            transform: translateY(2px);
+        }
+        .output {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #f0f0f0;
+            border-left: 5px solid #10b981;
+            font-family: "Courier New", Courier, monospace;
+            font-weight: bold;
+        }
+        .interactive-section {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+        .input-group {
+            margin-bottom: 1rem;
+        }
+        .input-group label {
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="number"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100px;
+        }
+        input[type="checkbox"] {
+            margin-left: 15px;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HTML SECTION -->
+    <div class="container">
+        <h1>43: Operators and Expressions</h1>
+        <p>Operators are symbols that perform operations on values (operands). An expression is a combination of values, variables, and operators that computes to a value.</p>
+
+        <!-- WHAT: Interactive Arithmetic Operators Demo -->
+        <!-- WHY: To let users perform calculations and see the results instantly. -->
+        <!-- HOW: Two number inputs and buttons for each arithmetic operation. -->
+        <div class="interactive-section">
+            <h2>Arithmetic Operators</h2>
+            <p>Used for mathematical calculations.</p>
+            <div class="input-group">
+                <label for="arithmeticA">A:</label>
+                <input type="number" id="arithmeticA" value="20">
+                <label for="arithmeticB">B:</label>
+                <input type="number" id="arithmeticB" value="4">
+            </div>
+            <button id="addBtn">+</button>
+            <button id="subtractBtn">-</button>
+            <button id="multiplyBtn">*</button>
+            <button id="divideBtn">/</button>
+            <button id="modulusBtn">% (Modulus)</button>
+            <div class="output" id="arithmeticOutput">Result will be shown here.</div>
+        </div>
+
+        <!-- WHAT: Interactive Comparison Operators Demo -->
+        <!-- WHY: To demonstrate how JavaScript compares values, highlighting the crucial difference between == and ===. -->
+        <!-- HOW: Two text inputs to allow for different types (e.g., '5' vs 5) and buttons for each comparison. -->
+        <div class="interactive-section">
+            <h2>Comparison Operators</h2>
+            <p>Used to compare two values. The result is always a boolean (<code>true</code> or <code>false</code>).</p>
+            <p>Try comparing <code>5</code> and <code>"5"</code> to see the difference between <code>==</code> and <code>===</code>!</p>
+            <div class="input-group">
+                <label for="compareA">Value A:</label>
+                <input type="text" id="compareA" value="5">
+                <label for="compareB">Value B:</label>
+                <input type="text" id="compareB" value="5">
+            </div>
+            <button id="strictEqualBtn">=== (Strict Equality)</button>
+            <button id="looseEqualBtn">== (Loose Equality)</button>
+            <button id="notEqualBtn">!== (Strict Not Equal)</button>
+            <button id="greaterThanBtn">&gt;</button>
+            <button id="lessThanBtn">&lt;</button>
+            <div class="output" id="comparisonOutput">Result will be shown here.</div>
+        </div>
+
+        <!-- WHAT: Interactive Logical Operators Demo -->
+        <!-- WHY: To show how boolean logic works in real-time. -->
+        <!-- HOW: Checkboxes that immediately trigger an update function to show the results of AND, OR, and NOT. -->
+        <div class="interactive-section">
+            <h2>Logical Operators</h2>
+            <p>Used to combine or invert boolean values.</p>
+            <div class="input-group">
+                <label>Condition A</label>
+                <input type="checkbox" id="logicalA" checked>
+                <label>Condition B</label>
+                <input type="checkbox" id="logicalB">
+            </div>
+            <div class="output" id="logicalOutput">Logical results will update live.</div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT SECTION -->
+    <script>
+        // WHAT: Script for demonstrating JS operators.
+        // WHY: To provide the logic for the interactive examples.
+        // HOW: By getting references to DOM elements and adding event listeners to handle user input and actions.
+
+        // --- 1. Arithmetic Operators Setup ---
+        const arithmeticA = document.getElementById('arithmeticA');
+        const arithmeticB = document.getElementById('arithmeticB');
+        const arithmeticOutput = document.getElementById('arithmeticOutput');
+
+        // Helper function to get numbers and perform an operation
+        function performArithmetic(operator) {
+            const numA = parseFloat(arithmeticA.value); // Use parseFloat to handle decimals
+            const numB = parseFloat(arithmeticB.value);
+            let result;
+            
+            if (isNaN(numA) || isNaN(numB)) {
+                arithmeticOutput.textContent = "Please enter valid numbers.";
+                return;
+            }
+
+            switch (operator) {
+                case '+': result = numA + numB; break;
+                case '-': result = numA - numB; break;
+                case '*': result = numA * numB; break;
+                case '/': result = numA / numB; break;
+                case '%': result = numA % numB; break;
+            }
+            arithmeticOutput.textContent = `${numA} ${operator} ${numB} = ${result}`;
+            console.log(`Arithmetic: ${numA} ${operator} ${numB} = ${result}`);
+        }
+
+        document.getElementById('addBtn').addEventListener('click', () => performArithmetic('+'));
+        document.getElementById('subtractBtn').addEventListener('click', () => performArithmetic('-'));
+        document.getElementById('multiplyBtn').addEventListener('click', () => performArithmetic('*'));
+        document.getElementById('divideBtn').addEventListener('click', () => performArithmetic('/'));
+        document.getElementById('modulusBtn').addEventListener('click', () => performArithmetic('%'));
+
+        // --- 2. Comparison Operators Setup ---
+        const compareA = document.getElementById('compareA');
+        const compareB = document.getElementById('compareB');
+        const comparisonOutput = document.getElementById('comparisonOutput');
+
+        function performComparison(operator) {
+            const valA = compareA.value;
+            const valB = compareB.value;
+            let result;
+            let explanation = '';
+
+            // For strict comparisons, we use the values as they are.
+            // For loose comparisons, we might need to show the converted values.
+            const numA = parseFloat(valA);
+            const numB = parseFloat(valB);
+
+            switch (operator) {
+                case '===': 
+                    result = valA === valB; 
+                    explanation = "Strict equality (===) checks for equal value AND equal type.";
+                    break;
+                case '==': 
+                    result = valA == valB; 
+                    explanation = "Loose equality (==) converts types before comparing values.";
+                    break;
+                case '!==': result = valA !== valB; break;
+                case '>': result = numA > numB; break;
+                case '<': result = numA < numB; break;
+            }
+            comparisonOutput.innerHTML = `Expression: <code>'${valA}' ${operator} '${valB}'</code><br>Result: <strong>${result}</strong><br><small>${explanation}</small>`;
+            console.log(`Comparison: '${valA}' ${operator} '${valB}' -> ${result}`);
+        }
+
+        document.getElementById('strictEqualBtn').addEventListener('click', () => performComparison('==='));
+        document.getElementById('looseEqualBtn').addEventListener('click', () => performComparison('=='));
+        document.getElementById('notEqualBtn').addEventListener('click', () => performComparison('!=='));
+        document.getElementById('greaterThanBtn').addEventListener('click', () => performComparison('>'));
+        document.getElementById('lessThanBtn').addEventListener('click', () => performComparison('<'));
+
+        // --- 3. Logical Operators Setup ---
+        const logicalA = document.getElementById('logicalA');
+        const logicalB = document.getElementById('logicalB');
+        const logicalOutput = document.getElementById('logicalOutput');
+
+        function updateLogicalOutput() {
+            const boolA = logicalA.checked;
+            const boolB = logicalB.checked;
+
+            const andResult = boolA && boolB; // AND: true only if both are true
+            const orResult = boolA || boolB;  // OR: true if at least one is true
+            const notAResult = !boolA;         // NOT: inverts the value
+
+            logicalOutput.innerHTML = `A is ${boolA}, B is ${boolB}<br><br>` +
+                                      `A && B (AND): <strong>${andResult}</strong><br>` +
+                                      `A || B (OR): <strong>${orResult}</strong><br>` +
+                                      `!A (NOT A): <strong>${notAResult}</strong>`;
+            console.log(`Logical Update: A=${boolA}, B=${boolB} -> AND:${andResult}, OR:${orResult}, !A:${notAResult}`);
+        }
+
+        logicalA.addEventListener('change', updateLogicalOutput);
+        logicalB.addEventListener('change', updateLogicalOutput);
+
+        // Initial calls to populate the outputs on page load
+        performArithmetic('+');
+        performComparison('===');
+        updateLogicalOutput();
+        
+        console.log("Operators and Expressions script loaded.");
+
+    </script>
+
+</body>
+</html>
+
+

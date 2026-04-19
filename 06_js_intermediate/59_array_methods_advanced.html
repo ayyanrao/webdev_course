@@ -1,0 +1,182 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Intermediate - Advanced Array Methods</title>
+    <style>
+        body {
+            font-family: 'SF Pro Text', 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.7;
+            margin: 20px;
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        h1, h2 {
+            color: #0071e3;
+            border-bottom: 2px solid #0071e3;
+            padding-bottom: 8px;
+        }
+        .method-section {
+            margin-bottom: 30px;
+        }
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Fira Code', 'Menlo', 'Monaco', 'Courier New', monospace;
+            font-size: 15px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .code-comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+        .code-keyword { color: #c678dd; }
+        .code-string { color: #98c379; }
+        .code-number { color: #d19a66; }
+        .code-function { color: #61afef; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Advanced Array Methods: map, filter, reduce</h1>
+        <p>These "higher-order functions" are essential tools for modern JavaScript. They allow you to write more declarative and readable code by abstracting away loops.</p>
+
+        <!-- .map() Section -->
+        <div class="method-section">
+            <h2>1. Array.prototype.map()</h2>
+            <p><code>.map()</code> creates a <strong>new array</strong> by calling a provided function on every element in the original array. It's used for transforming data.</p>
+            <pre>
+<span class="code-comment">// Our initial data</span>
+<span class="code-keyword">const</span> numbers = [<span class="code-number">1</span>, <span class="code-number">4</span>, <span class="code-number">9</span>, <span class="code-number">16</span>, <span class="code-number">25</span>];
+
+<span class="code-comment">// Use .map() to create a new array with the square root of each number.</span>
+<span class="code-keyword">const</span> roots = numbers.<span class="code-function">map</span>(num => Math.<span class="code-function">sqrt</span>(num));
+
+<span class="code-comment">// The original array is unchanged.</span>
+console.<span class="code-function">log</span>(<span class="code-string">'Original Numbers:'</span>, numbers); <span class="code-comment">// [1, 4, 9, 16, 25]</span>
+console.<span class="code-function">log</span>(<span class="code-string">'Mapped to Roots:'</span>, roots);     <span class="code-comment">// [1, 2, 3, 4, 5]</span>
+            </pre>
+        </div>
+
+        <!-- .filter() Section -->
+        <div class="method-section">
+            <h2>2. Array.prototype.filter()</h2>
+            <p><code>.filter()</code> creates a <strong>new array</strong> with all elements that pass the test implemented by the provided function. It's used for selecting a subset of data.</p>
+            <pre>
+<span class="code-comment">// Our initial data</span>
+<span class="code-keyword">const</span> products = [
+  { name: <span class="code-string">'Laptop'</span>, price: <span class="code-number">1200</span>, inStock: <span class="code-keyword">true</span> },
+  { name: <span class="code-string">'Mouse'</span>, price: <span class="code-number">50</span>, inStock: <span class="code-keyword">false</span> },
+  { name: <span class="code-string">'Keyboard'</span>, price: <span class="code-number">100</span>, inStock: <span class="code-keyword">true</span> },
+  { name: <span class="code-string">'Monitor'</span>, price: <span class="code-number">400</span>, inStock: <span class="code-keyword">true</span> }
+];
+
+<span class="code-comment">// Use .filter() to get only the products that are in stock.</span>
+<span class="code-keyword">const</span> availableProducts = products.<span class="code-function">filter</span>(product => product.inStock);
+
+console.<span class="code-function">log</span>(availableProducts);
+<span class="code-comment">// Output will be an array containing the Laptop, Keyboard, and Monitor objects.</span>
+            </pre>
+        </div>
+
+        <!-- .reduce() Section -->
+        <div class="method-section">
+            <h2>3. Array.prototype.reduce()</h2>
+            <p><code>.reduce()</code> executes a "reducer" function on each element of the array, resulting in a <strong>single output value</strong>. It's the most versatile of the three.</p>
+            <pre>
+<span class="code-comment">// The reducer function takes two main arguments:</span>
+<span class="code-comment">// 1. accumulator: The value resulting from the previous iteration.</span>
+<span class="code-comment">// 2. currentValue: The current element being processed in the array.</span>
+<span class="code-comment">// .reduce() also takes an optional second argument: the initialValue of the accumulator.</span>
+
+<span class="code-keyword">const</span> cartItemPrices = [<span class="code-number">19.99</span>, <span class="code-number">25.50</span>, <span class="code-number">10.00</span>, <span class="code-number">125.00</span>];
+
+<span class="code-comment">// Use .reduce() to calculate the total price.</span>
+<span class="code-keyword">const</span> totalPrice = cartItemPrices.<span class="code-function">reduce</span>(
+  (accumulator, currentValue) => accumulator + currentValue,
+  <span class="code-number">0</span> <span class="code-comment">// initialValue for the accumulator</span>
+);
+
+console.<span class="code-function">log</span>(<span class="code-string">`Total cart price: $`</span> + totalPrice.<span class="code-function">toFixed</span>(<span class="code-number">2</span>)); <span class="code-comment">// Total cart price: $180.49</span>
+            </pre>
+        </div>
+
+        <h2>Chaining Methods</h2>
+        <p>The real power comes from chaining these methods together to perform complex data manipulations in a clean, readable way.</p>
+        <pre>
+<span class="code-comment">// Let's use the 'products' array from the filter example.</span>
+<span class="code-comment">// GOAL: Get the names of all available products that cost more than $200, and format them as a string.</span>
+
+<span class="code-keyword">const</span> result = products
+  .<span class="code-function">filter</span>(p => p.inStock && p.price > <span class="code-number">200</span>) <span class="code-comment">// 1. Filter for available products > $200</span>
+  .<span class="code-function">map</span>(p => p.name)                       <span class="code-comment">// 2. Map the result to get just the names</span>
+  .<span class="code-function">join</span>(<span class="code-string">', '</span>);                        <span class="code-comment">// 3. Join the names into a single string</span>
+
+console.<span class="code-function">log</span>(result); <span class="code-comment">// "Laptop, Monitor"</span>
+        </pre>
+    </div>
+
+    <script>
+        // --- The code examples are self-contained in the <pre> tags for demonstration. ---
+        // --- This script block is for running them so you can see the output in the console. ---
+
+        console.log("--- .map() example ---");
+        const numbers = [1, 4, 9, 16, 25];
+        const roots = numbers.map(num => Math.sqrt(num));
+        console.log('Original Numbers:', numbers);
+        console.log('Mapped to Roots:', roots);
+
+        console.log("\n--- .filter() example ---");
+        const products = [
+          { name: 'Laptop', price: 1200, inStock: true },
+          { name: 'Mouse', price: 50, inStock: false },
+          { name: 'Keyboard', price: 100, inStock: true },
+          { name: 'Monitor', price: 400, inStock: true }
+        ];
+        const availableProducts = products.filter(product => product.inStock);
+        console.log(availableProducts);
+
+        console.log("\n--- .reduce() example ---");
+        const cartItemPrices = [19.99, 25.50, 10.00, 125.00];
+        const totalPrice = cartItemPrices.reduce(
+          (accumulator, currentValue) => accumulator + currentValue,
+          0
+        );
+        console.log(`Total cart price: $` + totalPrice.toFixed(2));
+
+        console.log("\n--- Chaining example ---");
+        const result = products
+          .filter(p => p.inStock && p.price > 200)
+          .map(p => p.name)
+          .join(', ');
+        console.log(result);
+
+        /*
+        OTHER USEFUL ARRAY METHODS:
+        - .forEach(callback): Executes a function for each element. Doesn't return a new array. Good for side effects.
+        - .find(callback): Returns the first element that satisfies the provided testing function.
+        - .findIndex(callback): Returns the index of the first element that satisfies the test.
+        - .some(callback): Checks if at least one element in the array passes the test. Returns true/false.
+        - .every(callback): Checks if all elements in the array pass the test. Returns true/false.
+        - .sort(compareFunction): Sorts the array. Can be tricky with objects!
+        - .flat(depth): Creates a new array with all sub-array elements concatenated into it recursively up to the specified depth.
+        */
+    </script>
+
+</body>
+</html>
+
+

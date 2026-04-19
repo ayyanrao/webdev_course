@@ -1,0 +1,195 @@
+﻿<!--
+    Author: GitHub Copilot
+    Date: 2026-04-19
+    Description: Advanced JavaScript concepts: Common Design Patterns.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Advanced: Design Patterns</title>
+    <style>
+        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; line-height: 1.8; color: #333; max-width: 900px; margin: 20px auto; padding: 0 20px; background-color: #fdfdfd; }
+        h1, h2 { color: #1a253c; border-bottom: 2px solid #e0e0e0; padding-bottom: 10px; }
+        .pattern-section { background-color: #f8f9fa; border: 1px solid #e9ecef; padding: 25px; border-radius: 8px; margin-top: 25px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        pre { background-color: #2d2d2d; color: #f1f1f1; padding: 20px; border-radius: 8px; white-space: pre-wrap; word-wrap: break-word; font-size: 14px; line-height: 1.5; }
+        code { font-family: 'Fira Code', 'Courier New', Courier, monospace; }
+        button { background-color: #17a2b8; color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; transition: background-color 0.3s ease; }
+        button:hover { background-color: #138496; }
+        .output { margin-top: 15px; font-family: 'Fira Code', monospace; background-color: #e9ecef; padding: 15px; border-radius: 5px; white-space: pre-wrap; word-wrap: break-word; }
+    </style>
+</head>
+<body>
+
+    <h1>JavaScript Design Patterns</h1>
+    <p>Design patterns are reusable solutions to commonly occurring problems within a given context in software design. They are not finished designs that can be transformed directly into code, but rather templates for how to solve a problem.</p>
+
+    <!-- Module Pattern -->
+    <section class="pattern-section">
+        <h2>1. The Module Pattern</h2>
+        <p>The Module Pattern is used to create encapsulation and private state. It uses closures to create private variables and functions that can only be accessed by a public API returned by the module.</p>
+        <button id="moduleBtn">Test Bank Account Module</button>
+        <div id="moduleOutput" class="output">Module output will appear here.</div>
+        <pre><code>
+const BankAccount = (function() {
+  // Private variable
+  let balance = 1000;
+
+  // Private function
+  function logTransaction(type, amount) {
+    console.log(`Transaction: ${type} of ${amount}. New Balance: ${balance}`);
+  }
+
+  // Public API (returned object)
+  return {
+    deposit: function(amount) {
+      balance += amount;
+      logTransaction('Deposit', amount);
+    },
+    withdraw: function(amount) {
+      if (balance >= amount) {
+        balance -= amount;
+        logTransaction('Withdrawal', amount);
+      } else {
+        console.log('Insufficient funds');
+      }
+    },
+    getBalance: function() {
+      return balance;
+    }
+  };
+})();
+        </code></pre>
+    </section>
+
+    <!-- Singleton Pattern -->
+    <section class="pattern-section">
+        <h2>2. The Singleton Pattern</h2>
+        <p>The Singleton Pattern ensures that a class has only one instance and provides a global point of access to it. This is useful for managing a shared resource, like a database connection or a configuration manager.</p>
+        <button id="singletonBtn">Get Singleton Instances</button>
+        <div id="singletonOutput" class="output">Singleton output will appear here.</div>
+        <pre><code>
+const AppSettings = (function() {
+  let instance;
+
+  function createInstance() {
+    // Private settings object
+    const settings = { theme: 'dark', language: 'en' };
+    return {
+      getSetting: key => settings[key],
+      setSetting: (key, value) => { settings[key] = value; }
+    };
+  }
+
+  return {
+    getInstance: function() {
+      if (!instance) {
+        instance = createInstance();
+      }
+      return instance;
+    }
+  };
+})();
+        </code></pre>
+    </section>
+
+    <!-- Observer Pattern -->
+    <section class="pattern-section">
+        <h2>3. The Observer Pattern (Pub/Sub)</h2>
+        <p>The Observer Pattern defines a one-to-many dependency between objects so that when one object (the subject) changes state, all its dependents (observers) are notified and updated automatically. It's great for decoupling different parts of an application.</p>
+        <button id="observerBtn">Notify Observers</button>
+        <div id="observerOutput" class="output">Observer output will appear here.</div>
+        <pre><code>
+function NewsAgency() {
+  this.observers = []; // List of subscribers
+}
+
+NewsAgency.prototype = {
+  subscribe: function(fn) { this.observers.push(fn); },
+  unsubscribe: function(fnToRemove) {
+    this.observers = this.observers.filter(fn => fn !== fnToRemove);
+  },
+  publish: function(news) {
+    this.observers.forEach(fn => fn(news));
+  }
+};
+        </code></pre>
+    </section>
+
+    <script>
+        // --- 1. MODULE PATTERN SCRIPT ---
+        const moduleBtn = document.getElementById('moduleBtn');
+        const moduleOutput = document.getElementById('moduleOutput');
+        moduleBtn.addEventListener('click', () => {
+            const BankAccount = (function() {
+                let balance = 1000;
+                let output = [];
+                function log(message) { output.push(message); }
+                return {
+                    deposit: function(amount) { balance += amount; log(`Deposited ${amount}.`); },
+                    withdraw: function(amount) {
+                        if (balance >= amount) { balance -= amount; log(`Withdrew ${amount}.`); } 
+                        else { log('Insufficient funds.'); }
+                    },
+                    getResult: function() { log(`Final Balance: ${balance}`); return output.join('\n'); }
+                };
+            })();
+            BankAccount.deposit(500);
+            BankAccount.withdraw(200);
+            BankAccount.withdraw(2000);
+            moduleOutput.textContent = BankAccount.getResult();
+        });
+
+        // --- 2. SINGLETON PATTERN SCRIPT ---
+        const singletonBtn = document.getElementById('singletonBtn');
+        const singletonOutput = document.getElementById('singletonOutput');
+        singletonBtn.addEventListener('click', () => {
+            const AppSettings = (function() {
+                let instance;
+                function createInstance() {
+                    const settings = { theme: 'dark', language: 'en' };
+                    return {
+                        getSetting: key => settings[key],
+                        setSetting: (key, value) => { settings[key] = value; }
+                    };
+                }
+                return { getInstance: () => { if (!instance) instance = createInstance(); return instance; } };
+            })();
+
+            const settings1 = AppSettings.getInstance();
+            const settings2 = AppSettings.getInstance();
+            let output = `settings1.getSetting('theme'): ${settings1.getSetting('theme')}\n`;
+            output += `Are settings1 and settings2 the same instance? ${settings1 === settings2}\n`;
+            settings1.setSetting('theme', 'light');
+            output += `Changed theme via settings1.\n`;
+            output += `settings2.getSetting('theme'): ${settings2.getSetting('theme')}`;
+            singletonOutput.textContent = output;
+        });
+
+        // --- 3. OBSERVER PATTERN SCRIPT ---
+        const observerBtn = document.getElementById('observerBtn');
+        const observerOutput = document.getElementById('observerOutput');
+        observerBtn.addEventListener('click', () => {
+            function NewsAgency() { this.observers = []; }
+            NewsAgency.prototype = {
+                subscribe: function(fn) { this.observers.push(fn); },
+                publish: function(news) { this.observers.forEach(fn => fn(news)); }
+            };
+            const agency = new NewsAgency();
+            let output = [];
+
+            const cnn = (news) => output.push(`CNN received breaking news: ${news}`);
+            const bbc = (news) => output.push(`BBC is reporting: ${news}`);
+
+            agency.subscribe(cnn);
+            agency.subscribe(bbc);
+            agency.publish("A major storm is approaching!");
+            observerOutput.textContent = output.join('\n');
+        });
+    </script>
+
+</body>
+</html>
+
+

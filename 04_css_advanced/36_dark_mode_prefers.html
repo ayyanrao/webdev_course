@@ -1,0 +1,199 @@
+﻿<!--
+FILE: 36_dark_mode_prefers.html
+PHASE: 4
+TOPIC: Dark Mode with prefers-color-scheme
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Mode with prefers-color-scheme</title>
+    <style>
+        /*
+            WHAT: prefers-color-scheme
+            WHY: To automatically adapt your site's theme (e.g., to a light or dark mode) based on the user's operating system or browser preference. This provides a more comfortable and integrated user experience without requiring the user to manually toggle a theme.
+            HOW:
+            1. Define your base (default) theme using CSS Custom Properties. This is often the light theme.
+            2. Create a `@media (prefers-color-scheme: dark)` media query.
+            3. Inside the media query, redefine the values of your custom properties for the dark theme. The browser will automatically apply these when the user's preference is set to dark.
+        */
+
+        /* 1. Define base theme (Light Mode) using Custom Properties */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #222222;
+            --header-bg: #f0f0f0;
+            --primary-color: #007acc;
+            --secondary-color: #5c5c5c;
+            --border-color: #dddddd;
+            --card-bg: #f9f9f9;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --toggle-bg: #ddd;
+            --toggle-fg: white;
+            --toggle-icon: '☀️';
+        }
+
+        /* 2. Redefine properties for Dark Mode */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #1e1e1e;
+                --text-color: #e0e0e0;
+                --header-bg: #2a2a2a;
+                --primary-color: #3399ff;
+                --secondary-color: #aaaaaa;
+                --border-color: #444444;
+                --card-bg: #252525;
+                --shadow-color: rgba(0, 0, 0, 0.4);
+                --toggle-bg: #555;
+                --toggle-fg: #1e1e1e;
+                --toggle-icon: '🌙';
+            }
+        }
+
+        /* Apply the variables to the whole page */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px var(--shadow-color);
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 4px solid var(--primary-color);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin: 0;
+            transition: color 0.3s;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 2rem;
+            transition: color 0.3s, border-color 0.3s;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px var(--shadow-color);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        p {
+            color: var(--secondary-color);
+            transition: color 0.3s;
+        }
+
+        .button {
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Pure CSS Toggle for demonstration */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 80px;
+            height: 40px;
+            background-color: var(--toggle-bg);
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .theme-toggle::before {
+            content: var(--toggle-icon);
+            position: absolute;
+            left: 5px;
+            top: 5px;
+            width: 30px;
+            height: 30px;
+            background-color: var(--toggle-fg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        /* This is a trick to simulate a toggle without JS.
+           It's not a real toggle, just a visual representation
+           that respects the user's OS setting. */
+        @media (prefers-color-scheme: dark) {
+            .theme-toggle::before {
+                transform: translateX(40px);
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="theme-toggle" title="This toggle reflects your OS setting"></div>
+
+    <header>
+        <h1>Auto Dark Mode</h1>
+        <p>This page automatically adapts to your system's color scheme.</p>
+    </header>
+
+    <div class="container">
+        <h2>WHAT/WHY/HOW</h2>
+        <p><strong>WHAT:</strong> The <code>prefers-color-scheme</code> media feature detects if the user has requested a light or dark color theme in their operating system (e.g., Windows, macOS, iOS, Android).</p>
+        <p><strong>WHY:</strong> Respecting a user's system-wide preference creates a more comfortable and less jarring experience. It makes your website feel like a native part of their environment. It's also an important accessibility feature for users with light sensitivity.</p>
+        <p><strong>HOW:</strong> By defining CSS Custom Properties for your colors and then overriding them inside a <code>@media (prefers-color-scheme: dark) { ... }</code> block. The browser does the rest!</p>
+    </div>
+
+    <div class="container">
+        <h2>Try It Out!</h2>
+        <p>To see this in action, change your operating system's theme between light and dark mode.
+            <br>
+            - <strong>On Windows:</strong> Settings > Personalization > Colors > Choose your color.
+            <br>
+            - <strong>On macOS:</strong> System Settings > Appearance.
+            <br>
+            You should see the page instantly change its theme to match, no reload required.
+        </p>
+    </div>
+
+    <div class="container">
+        <h2>Themed Components</h2>
+        <p>Because we used custom properties, all components on the page will adapt correctly. This button, the headers, and the cards all use the same theme variables.</p>
+        <button class="button">Themed Button</button>
+    </div>
+
+    <div class="container">
+        <h2>Image Example</h2>
+        <p>You can even switch out images based on the theme. (This requires more advanced techniques not shown here, but is possible!)</p>
+        <!-- This is a placeholder to illustrate the point -->
+        <div style="border: 2px dashed var(--border-color); padding: 20px; text-align: center; border-radius: 5px;">
+            Imagine a light logo here, and a dark logo in dark mode.
+        </div>
+    </div>
+
+</body>
+</html>
+

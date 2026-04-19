@@ -1,0 +1,213 @@
+﻿<!--
+    FILE: 42_variables_datatypes.html
+    PROJECT: Web Dev Course
+    AUTHOR: GitHub Copilot
+    DATE: 2026-04-19
+    DESCRIPTION: An introduction to JavaScript variables (let, const, var) and fundamental data types.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Variables & Data Types</title>
+    <style>
+        /* CSS SECTION */
+        /* WHAT: Consistent styling for a clean, readable educational format. */
+        /* WHY: A good visual presentation helps learners focus on the code and concepts without distraction. */
+        /* HOW: Using a base style for the body, a container for content, and specific styles for interactive elements like buttons and output boxes. */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #333;
+            border-bottom: 2px solid #d946ef;
+            padding-bottom: 10px;
+        }
+        code {
+            background-color: #e2e2e2;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: "Courier New", Courier, monospace;
+        }
+        button {
+            display: inline-block;
+            padding: 10px 18px;
+            font-size: 1rem;
+            cursor: pointer;
+            color: #fff;
+            background-color: #d946ef;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0 4px #9d34aa;
+            transition: all 0.2s ease-in-out;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #c026d3;
+        }
+        button:active {
+            box-shadow: 0 2px #9d34aa;
+            transform: translateY(2px);
+        }
+        .output, .example-box {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #f0f0f0;
+            border-left: 5px solid #d946ef;
+            font-family: "Courier New", Courier, monospace;
+            white-space: pre-wrap; /* Allows text to wrap */
+        }
+        input[type="text"] {
+            padding: 8px;
+            margin-right: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HTML SECTION -->
+    <div class="container">
+        <h1>42: Variables and Data Types</h1>
+
+        <!-- WHAT: Explanation of JavaScript variables. -->
+        <!-- WHY: This is a fundamental concept in any programming language. -->
+        <!-- HOW: Using paragraphs and code tags to explain `let`, `const`, and the older `var`. -->
+        <h2>Variables: Storing Information</h2>
+        <p>Variables are like containers for storing data values. Think of them as labeled jars where you can keep information to use later. In modern JavaScript, we primarily use <code>let</code> and <code>const</code> to declare variables.</p>
+        <ul>
+            <li><code>let</code>: Declares a variable whose value can be changed later.</li>
+            <li><code>const</code>: Declares a constant variable whose value cannot be changed once assigned. It's good practice to use <code>const</code> by default unless you know the value will need to change.</li>
+            <li><code>var</code>: The old way of declaring variables. It has some quirky behavior (related to scope) and is generally avoided in modern code.</li>
+        </ul>
+
+        <!-- WHAT: Interactive example for data types. -->
+        <!-- WHY: To allow the user to see the different data types in action. -->
+        <!-- HOW: Buttons trigger JavaScript functions that declare variables of different types and display their value and type. -->
+        <h2>Data Types</h2>
+        <p>JavaScript variables can hold different types of data. Click the buttons to see examples of each primitive type.</p>
+        
+        <button id="showString">String</button>
+        <button id="showNumber">Number</button>
+        <button id="showBoolean">Boolean</button>
+        <button id="showNull">Null</button>
+        <button id="showUndefined">Undefined</button>
+        <button id="showObject">Object</button>
+        
+        <div class="output" id="dataTypeOutput">Click a button to see a data type example.</div>
+
+        <!-- WHAT: An interactive example to check the type of user input. -->
+        <!-- WHY: To demonstrate the dynamic nature of JavaScript types and the `typeof` operator. -->
+        <!-- HOW: An input field captures user text, and a button triggers a function to evaluate it and show its type. -->
+        <h2>Live Type Checker</h2>
+        <p>Enter a value below and see what data type JavaScript thinks it is. (Note: all input from a text box is initially a string!)</p>
+        <input type="text" id="typeCheckerInput" placeholder="e.g., Hello, 123, true">
+        <button id="checkTypeBtn">Check Type</button>
+        <div class="output" id="typeCheckerOutput">Type will be shown here.</div>
+    </div>
+
+    <!-- JAVASCRIPT SECTION -->
+    <script>
+        // WHAT: This script demonstrates variables and data types.
+        // WHY: To provide interactive examples for core JavaScript concepts.
+        // HOW: By selecting HTML elements and adding event listeners to trigger functions that manipulate the DOM.
+
+        // --- 1. Selecting Elements ---
+        // WHAT: We are getting references to all the interactive HTML elements we need.
+        // WHY: To connect our script logic to the buttons and output areas on the page.
+        // HOW: Using `document.getElementById()` for each element we want to control.
+        const showStringBtn = document.getElementById('showString');
+        const showNumberBtn = document.getElementById('showNumber');
+        const showBooleanBtn = document.getElementById('showBoolean');
+        const showNullBtn = document.getElementById('showNull');
+        const showUndefinedBtn = document.getElementById('showUndefined');
+        const showObjectBtn = document.getElementById('showObject');
+        const dataTypeOutput = document.getElementById('dataTypeOutput');
+
+        const typeCheckerInput = document.getElementById('typeCheckerInput');
+        const checkTypeBtn = document.getElementById('checkTypeBtn');
+        const typeCheckerOutput = document.getElementById('typeCheckerOutput');
+
+        // --- 2. Event Listeners for Data Types ---
+        // WHAT: Attaching 'click' event listeners to each data type button.
+        // WHY: To execute a specific block of code when a user clicks a button.
+        // HOW: Using the `.addEventListener('click', function() { ... })` pattern.
+
+        showStringBtn.addEventListener('click', function() {
+            // A string is a sequence of characters, enclosed in quotes.
+            const myString = "Hello, World!";
+            dataTypeOutput.textContent = `Value: "${myString}"\nType: ${typeof myString}`;
+            console.log(`String example:`, myString);
+        });
+
+        showNumberBtn.addEventListener('click', function() {
+            // A number can be an integer or a floating-point (decimal) value.
+            const myNumber = 42.5;
+            dataTypeOutput.textContent = `Value: ${myNumber}\nType: ${typeof myNumber}`;
+            console.log(`Number example:`, myNumber);
+        });
+
+        showBooleanBtn.addEventListener('click', function() {
+            // A boolean represents a logical entity and can have two values: true or false.
+            const myBoolean = true;
+            dataTypeOutput.textContent = `Value: ${myBoolean}\nType: ${typeof myBoolean}`;
+            console.log(`Boolean example:`, myBoolean);
+        });
+
+        showNullBtn.addEventListener('click', function() {
+            // Null represents the intentional absence of any object value. It's a "nothing" value you set on purpose.
+            // Note: typeof null is "object", which is a famous, long-standing bug in JS.
+            const myNull = null;
+            dataTypeOutput.textContent = `Value: ${myNull}\nType: ${typeof myNull} (Note: this is a known JS quirk!)`;
+            console.log(`Null example:`, myNull);
+        });
+
+        showUndefinedBtn.addEventListener('click', function() {
+            // A variable that has been declared but not assigned a value has the value undefined.
+            let myUndefined;
+            dataTypeOutput.textContent = `Value: ${myUndefined}\nType: ${typeof myUndefined}`;
+            console.log(`Undefined example:`, myUndefined);
+        });
+        
+        showObjectBtn.addEventListener('click', function() {
+            // An object is a collection of key-value pairs. It's a more complex data type.
+            const myObject = { name: "Alice", age: 30 };
+            // We use JSON.stringify to display the object content nicely.
+            dataTypeOutput.textContent = `Value: ${JSON.stringify(myObject)}\nType: ${typeof myObject}`;
+            console.log(`Object example:`, myObject);
+        });
+
+        // --- 3. Event Listener for Live Type Checker ---
+        // WHAT: An event listener for the "Check Type" button.
+        // WHY: To make the type checker tool interactive.
+        // HOW: It reads the value from the input field and displays its type in the output area.
+        checkTypeBtn.addEventListener('click', function() {
+            const inputValue = typeCheckerInput.value;
+            const inputType = typeof inputValue;
+            typeCheckerOutput.textContent = `You entered: "${inputValue}"\nJavaScript sees its type as: ${inputType}`;
+            console.log(`Type checker input: "${inputValue}", type: ${inputType}`);
+        });
+
+        console.log('Variables and Data Types script loaded.');
+    </script>
+
+</body>
+</html>
+
+

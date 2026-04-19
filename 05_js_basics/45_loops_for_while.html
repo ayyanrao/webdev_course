@@ -1,0 +1,226 @@
+﻿<!--
+    FILE: 45_loops_for_while.html
+    PROJECT: Web Dev Course
+    AUTHOR: GitHub Copilot
+    DATE: 2026-04-19
+    DESCRIPTION: An introduction to JavaScript loops (for, while, do...while) with interactive examples.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Loops</title>
+    <style>
+        /* CSS SECTION */
+        /* WHAT: Styling for the loops tutorial. */
+        /* WHY: To present the concepts in a clean, engaging, and interactive manner. */
+        /* HOW: A consistent theme with distinct interactive sections for each loop type. */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #333;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+        code {
+            background-color: #e2e2e2;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: "Courier New", Courier, monospace;
+        }
+        button {
+            padding: 10px 18px;
+            font-size: 1rem;
+            cursor: pointer;
+            color: #fff;
+            background-color: #3b82f6;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0 4px #1d4ed8;
+            transition: all 0.2s ease-in-out;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #2563eb;
+        }
+        button:active {
+            box-shadow: 0 2px #1e40af;
+            transform: translateY(2px);
+        }
+        .output {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #f0f0f0;
+            border-left: 5px solid #3b82f6;
+            min-height: 24px;
+        }
+        .interactive-section {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        input[type="number"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 120px;
+            margin-top: 5px;
+        }
+        ul {
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HTML SECTION -->
+    <div class="container">
+        <h1>45: Loops (for, while)</h1>
+        <p>Loops are used to execute a block of code repeatedly. They are essential for automating repetitive tasks.</p>
+
+        <!-- WHAT: Interactive `for` loop demo -->
+        <!-- WHY: To show how a `for` loop can execute a task a specific number of times. -->
+        <!-- HOW: An input for the number of iterations and a button to generate a list. -->
+        <div class="interactive-section">
+            <h2>The <code>for</code> Loop</h2>
+            <p>The <code>for</code> loop is great when you know exactly how many times you want to repeat an action.</p>
+            <label for="forLoopCount">Number of items to generate:</label>
+            <input type="number" id="forLoopCount" value="5" min="1" max="50">
+            <button id="runForLoopBtn">Generate List</button>
+            <div class="output">
+                <ul id="forLoopOutput"></ul>
+            </div>
+        </div>
+
+        <!-- WHAT: Interactive `while` loop demo (a guessing game) -->
+        <!-- WHY: To demonstrate a `while` loop, which runs as long as a condition is true. -->
+        <!-- HOW: A simple number guessing game where the "loop" continues until the user guesses correctly. -->
+        <div class="interactive-section">
+            <h2>The <code>while</code> Loop</h2>
+            <p>The <code>while</code> loop repeats as long as a condition is true. Let's play a game! I'm thinking of a number between 1 and 100.</p>
+            <label for="guessInput">Your guess:</label>
+            <input type="number" id="guessInput" min="1" max="100">
+            <button id="submitGuessBtn">Submit Guess</button>
+            <div class="output" id="guessOutput">Good luck!</div>
+        </div>
+
+        <!-- WHAT: `do...while` loop demo -->
+        <!-- WHY: To explain the difference from a `while` loop: the block always executes at least once. -->
+        <!-- HOW: A button that triggers a simple counter to show the first execution, even if the condition is false. -->
+        <div class="interactive-section">
+            <h2>The <code>do...while</code> Loop</h2>
+            <p>Similar to a <code>while</code> loop, but the code block is executed at least once before the condition is checked.</p>
+            <button id="runDoWhileBtn">Run Demo</button>
+            <div class="output" id="doWhileOutput">Click the button. This loop will run once, even though its condition (counter < 0) is false from the start.</div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT SECTION -->
+    <script>
+        // WHAT: Script to demonstrate JavaScript loops.
+        // WHY: To power the interactive examples for `for`, `while`, and `do...while` loops.
+        // HOW: By adding event listeners to buttons that execute functions containing loop logic.
+
+        // --- 1. `for` Loop Example ---
+        const forLoopCount = document.getElementById('forLoopCount');
+        const runForLoopBtn = document.getElementById('runForLoopBtn');
+        const forLoopOutput = document.getElementById('forLoopOutput');
+
+        runForLoopBtn.addEventListener('click', function() {
+            // WHAT: Get the number of iterations from the input.
+            const count = parseInt(forLoopCount.value);
+            
+            // Clear previous list items
+            forLoopOutput.innerHTML = '';
+
+            // WHAT: The `for` loop.
+            // SYNTAX: for (initialization; condition; final-expression)
+            // WHY: To repeat the block of code `count` times.
+            // HOW: 
+            // 1. `let i = 1`: A counter `i` is initialized to 1.
+            // 2. `i <= count`: The loop continues as long as `i` is less than or equal to `count`.
+            // 3. `i++`: `i` is incremented by 1 after each iteration.
+            for (let i = 1; i <= count; i++) {
+                const listItem = document.createElement('li'); // Create a new <li> element
+                listItem.textContent = `Item number ${i}`;    // Set its text
+                forLoopOutput.appendChild(listItem);           // Add it to the <ul>
+            }
+            console.log(`Generated a list with ${count} items using a for loop.`);
+        });
+
+        // --- 2. `while` Loop Example (Guessing Game) ---
+        const guessInput = document.getElementById('guessInput');
+        const submitGuessBtn = document.getElementById('submitGuessBtn');
+        const guessOutput = document.getElementById('guessOutput');
+        
+        let magicNumber = Math.floor(Math.random() * 100) + 1;
+        let guessCount = 0;
+        console.log(`The magic number is: ${magicNumber}`); // Secret hint for testing!
+
+        submitGuessBtn.addEventListener('click', function() {
+            const userGuess = parseInt(guessInput.value);
+            guessCount++;
+
+            // The logic here simulates a `while` loop's condition. The game "continues" while the guess is not correct.
+            if (isNaN(userGuess)) {
+                guessOutput.textContent = "Please enter a valid number.";
+            } else if (userGuess < magicNumber) {
+                guessOutput.textContent = `Guess #${guessCount}: ${userGuess} is too low. Guess higher!`;
+            } else if (userGuess > magicNumber) {
+                guessOutput.textContent = `Guess #${guessCount}: ${userGuess} is too high. Guess lower!`;
+            } else {
+                guessOutput.textContent = `Correct! The number was ${magicNumber}. You got it in ${guessCount} guesses!`;
+                // Disable the button and input after winning
+                submitGuessBtn.disabled = true;
+                guessInput.disabled = true;
+            }
+            console.log(`User guessed ${userGuess}. Guess count: ${guessCount}`);
+        });
+
+        // --- 3. `do...while` Loop Example ---
+        const runDoWhileBtn = document.getElementById('runDoWhileBtn');
+        const doWhileOutput = document.getElementById('doWhileOutput');
+
+        runDoWhileBtn.addEventListener('click', function() {
+            let counter = 0;
+            let output = 'Loop started...<br>';
+
+            // WHAT: The `do...while` loop.
+            // WHY: To ensure a block of code runs at least once.
+            // HOW: The `do` block runs first. Then, the `while` condition is checked.
+            // In this case, `counter` is 0, so `counter < 0` is false, and the loop stops after one run.
+            do {
+                output += `Counter is ${counter}. This runs once.<br>`;
+                counter++;
+            } while (counter < 0);
+
+            output += 'Loop finished.';
+            doWhileOutput.innerHTML = output;
+            console.log('do...while loop executed.');
+            runDoWhileBtn.disabled = true; // Disable after one run to make the point
+        });
+
+        console.log("Loops script loaded.");
+    </script>
+
+</body>
+</html>
+
+

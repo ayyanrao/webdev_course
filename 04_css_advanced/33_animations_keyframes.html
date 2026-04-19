@@ -1,0 +1,223 @@
+﻿<!--
+FILE: 33_animations_keyframes.html
+PHASE: 4
+TOPIC: CSS Animations & @keyframes
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Animations & @keyframes</title>
+    <style>
+        /* WHAT: Basic styles for the page */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        header {
+            background-color: #2c2c2c;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-align: center;
+            margin-bottom: 2rem;
+            border-left: 5px solid #00aaff;
+        }
+
+        h1 {
+            color: #00aaff;
+            margin: 0;
+        }
+
+        h2 {
+            color: #00aaff;
+            border-bottom: 2px solid #444;
+            padding-bottom: 10px;
+            margin-top: 2rem;
+        }
+
+        .container {
+            background-color: #2c2c2c;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            margin-bottom: 2rem;
+        }
+
+        .example-box {
+            display: flex;
+            padding: 30px;
+            border: 1px solid #444;
+            border-radius: 10px;
+            min-height: 150px;
+            align-items: center;
+            justify-content: center;
+            background-color: #222;
+            overflow: hidden;
+        }
+
+        .anim-base {
+            width: 80px;
+            height: 80px;
+            background-color: #00aaff;
+            border-radius: 8px;
+        }
+
+        /* --- EXAMPLES --- */
+
+        /*
+            WHAT: CSS Animations & @keyframes
+            WHY: To create complex, multi-step animations that are not tied to a state change like :hover. Animations can loop, reverse, and have fine-grained control over their execution, allowing for much richer visual effects than transitions.
+            HOW:
+            1. DEFINE an animation using the `@keyframes` at-rule. You give it a name and define CSS properties at different points (e.g., 0%, 50%, 100% or `from`/`to`).
+            2. APPLY the animation to an element using the `animation` shorthand property or individual properties like `animation-name`, `animation-duration`, etc.
+        */
+
+        /* Example 1: Simple Fade In/Out Animation */
+        @keyframes fadeInOut {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        .anim-fade {
+            animation-name: fadeInOut;
+            animation-duration: 4s;
+            animation-iteration-count: infinite; /* Loop forever */
+        }
+
+        /* Example 2: Move and Rotate Animation */
+        @keyframes moveAndRotate {
+            from { transform: translateX(-100px) rotate(0deg); }
+            to { transform: translateX(100px) rotate(360deg); }
+        }
+        .anim-move {
+            animation-name: moveAndRotate;
+            animation-duration: 3s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate; /* Go back and forth */
+            animation-timing-function: ease-in-out;
+        }
+
+        /* Example 3: Pulsing/Glowing Effect */
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 5px #ffcc00; }
+            50% { transform: scale(1.1); box-shadow: 0 0 25px #ffcc00; }
+            100% { transform: scale(1); box-shadow: 0 0 5px #ffcc00; }
+        }
+        .anim-pulse {
+            background-color: #ffcc00;
+            animation: pulse 2s infinite; /* Shorthand: name duration count */
+        }
+
+        /* Example 4: Loading Spinner */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .anim-spinner {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 5px solid #555;
+            border-top-color: #ff4444;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Example 5: Animation with Delay and Fill Mode */
+        @keyframes slideIn {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .anim-delayed {
+            background-color: #00ddc6;
+            /* shorthand: name duration timing-function delay count direction fill-mode */
+            animation: slideIn 1s ease-out 0.5s 1 normal forwards;
+            /* `forwards` makes the element retain the styles from the final keyframe */
+        }
+
+        /* Example 6: Text Color Change Animation */
+        @keyframes colorChange {
+            0% { color: #ff5733; }
+            25% { color: #33ff57; }
+            50% { color: #3357ff; }
+            75% { color: #ff33a1; }
+            100% { color: #ff5733; }
+        }
+        .anim-text {
+            font-size: 2rem;
+            font-weight: bold;
+            animation: colorChange 5s linear infinite;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>CSS Animations & <code>@keyframes</code></h1>
+        <p>Create complex, multi-step animations for dynamic user interfaces.</p>
+    </header>
+
+    <div class="container">
+        <h2>WHAT/WHY/HOW</h2>
+        <p><strong>WHAT:</strong> CSS Animations allow you to change an element's style over time through a series of steps defined in a <code>@keyframes</code> rule.</p>
+        <p><strong>WHY:</strong> Unlike transitions, which are simple A-to-B changes, animations can have multiple stages, loop indefinitely, reverse direction, and be controlled with more precision. They are perfect for loading indicators, attention-grabbing effects, and storytelling.</p>
+        <p><strong>HOW:</strong> First, create a named animation sequence with <code>@keyframes my-animation { ... }</code>, defining styles at percentage markers (0% to 100%). Then, apply it to an element using the <code>animation</code> property, specifying the name, duration, and other parameters.</p>
+    </div>
+
+    <div class="container">
+        <h2>1. Simple Fade In/Out</h2>
+        <p>This box uses a 3-step keyframe (0%, 50%, 100%) to fade in and out continuously.</p>
+        <div class="example-box">
+            <div class="anim-base anim-fade"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>2. Move, Rotate, and Alternate</h2>
+        <p>This animation uses <code>from</code>/<code>to</code> keyframes and has an <code>animation-direction</code> of <code>alternate</code> to play forwards and then backwards.</p>
+        <div class="example-box">
+            <div class="anim-base anim-move"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>3. Pulsing/Glowing Effect</h2>
+        <p>A common effect for notifications or interactive elements. This animation changes <code>transform: scale</code> and <code>box-shadow</code>.</p>
+        <div class="example-box">
+            <div class="anim-base anim-pulse"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>4. Loading Spinner</h2>
+        <p>A classic use case. A simple border and a <code>spin</code> animation create a lightweight loading indicator.</p>
+        <div class="example-box">
+            <div class="anim-spinner"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>5. Delayed Animation with Fill Mode</h2>
+        <p>This animation waits 0.5s, slides in, and then stops. <code>animation-fill-mode: forwards;</code> ensures it stays at its final state (100% keyframe).</p>
+        <div class="example-box">
+            <div class="anim-base anim-delayed"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>6. Animated Text Color</h2>
+        <p>Animations aren't just for boxes. Here, we animate the color of text through multiple steps.</p>
+        <div class="example-box">
+            <div class="anim-text">Colorful Text</div>
+        </div>
+    </div>
+
+</body>
+</html>
+

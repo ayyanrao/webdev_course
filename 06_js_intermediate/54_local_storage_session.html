@@ -1,0 +1,216 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Intermediate - Local & Session Storage</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            margin: 20px;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #0056b3;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 5px;
+        }
+        .storage-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+        }
+        input[type="text"], button {
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+            border-color: #28a745;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        button.clear {
+            background-color: #dc3545;
+            border-color: #dc3545;
+        }
+        button.clear:hover {
+            background-color: #c82333;
+        }
+        .output {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e9ecef;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .info {
+            font-style: italic;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Local & Session Storage</h1>
+        <p class="info">Web storage allows websites to store data in a user's browser. It's great for saving preferences, user data, or application state.</p>
+
+        <!-- Local Storage Section -->
+        <div class="storage-section">
+            <h2>localStorage</h2>
+            <p>Data in `localStorage` persists even after the browser is closed and reopened. It has no expiration date.</p>
+            <input type="text" id="local-key-input" placeholder="Enter Key">
+            <input type="text" id="local-value-input" placeholder="Enter Value">
+            <button id="local-save-btn">Save to localStorage</button>
+            <button id="local-clear-btn" class="clear">Clear localStorage</button>
+            <div id="local-output" class="output">localStorage is currently empty.</div>
+        </div>
+
+        <!-- Session Storage Section -->
+        <div class="storage-section">
+            <h2>sessionStorage</h2>
+            <p>Data in `sessionStorage` is only available for the duration of the page session. It's cleared when the tab or browser is closed.</p>
+            <input type="text" id="session-key-input" placeholder="Enter Key">
+            <input type="text" id="session-value-input" placeholder="Enter Value">
+            <button id="session-save-btn">Save to sessionStorage</button>
+            <button id="session-clear-btn" class="clear">Clear sessionStorage</button>
+            <div id="session-output" class="output">sessionStorage is currently empty.</div>
+        </div>
+    </div>
+
+    <script>
+        // --- DOM Element Selections ---
+        const localKeyInput = document.getElementById('local-key-input');
+        const localValueInput = document.getElementById('local-value-input');
+        const localSaveBtn = document.getElementById('local-save-btn');
+        const localClearBtn = document.getElementById('local-clear-btn');
+        const localOutput = document.getElementById('local-output');
+
+        const sessionKeyInput = document.getElementById('session-key-input');
+        const sessionValueInput = document.getElementById('session-value-input');
+        const sessionSaveBtn = document.getElementById('session-save-btn');
+        const sessionClearBtn = document.getElementById('session-clear-btn');
+        const sessionOutput = document.getElementById('session-output');
+
+        // --- Core Functions for Web Storage ---
+
+        /**
+         * Updates the display area for a given storage type.
+         * @param {Storage} storage - The storage object (localStorage or sessionStorage).
+         * @param {HTMLElement} outputElement - The element to display the content in.
+         */
+        function updateStorageDisplay(storage, outputElement) {
+            outputElement.textContent = ''; // Clear previous content
+            if (storage.length === 0) {
+                outputElement.textContent = `${storage === localStorage ? 'localStorage' : 'sessionStorage'} is currently empty.`;
+                return;
+            }
+            // Loop through all keys and display them
+            for (let i = 0; i < storage.length; i++) {
+                const key = storage.key(i);
+                const value = storage.getItem(key);
+                outputElement.textContent += `Key: "${key}", Value: "${value}"\n`;
+            }
+        }
+
+        /**
+         * Saves a key-value pair to storage and updates the display.
+         * @param {Storage} storage - The storage object.
+         * @param {HTMLInputElement} keyInput - The input for the key.
+         * @param {HTMLInputElement} valueInput - The input for the value.
+         * @param {HTMLElement} outputElement - The display element.
+         */
+        function saveData(storage, keyInput, valueInput, outputElement) {
+            const key = keyInput.value.trim();
+            const value = valueInput.value.trim();
+
+            if (!key || !value) {
+                alert('Both key and value are required.');
+                return;
+            }
+
+            // Use a try-catch block for robustness, e.g., if storage is full.
+            try {
+                // The main API methods: setItem, getItem, removeItem, clear, key
+                storage.setItem(key, value);
+                console.log(`Saved to ${storage === localStorage ? 'localStorage' : 'sessionStorage'}: {${key}: ${value}}`);
+                
+                // Clear input fields after saving
+                keyInput.value = '';
+                valueInput.value = '';
+
+                updateStorageDisplay(storage, outputElement);
+            } catch (e) {
+                console.error("Failed to save to storage:", e);
+                alert("Error: Could not save data. Storage might be full.");
+            }
+        }
+
+        // --- Event Listeners ---
+
+        // Load initial data on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStorageDisplay(localStorage, localOutput);
+            updateStorageDisplay(sessionStorage, sessionOutput);
+        });
+
+        // localStorage listeners
+        localSaveBtn.addEventListener('click', () => {
+            saveData(localStorage, localKeyInput, localValueInput, localOutput);
+        });
+
+        localClearBtn.addEventListener('click', () => {
+            if (confirm('Are you sure you want to clear all localStorage data?')) {
+                localStorage.clear();
+                updateStorageDisplay(localStorage, localOutput);
+            }
+        });
+
+        // sessionStorage listeners
+        sessionSaveBtn.addEventListener('click', () => {
+            saveData(sessionStorage, sessionKeyInput, sessionValueInput, sessionOutput);
+        });
+
+        sessionClearBtn.addEventListener('click', () => {
+            if (confirm('Are you sure you want to clear all sessionStorage data?')) {
+                sessionStorage.clear();
+                updateStorageDisplay(sessionStorage, sessionOutput);
+            }
+        });
+
+        /*
+        IMPORTANT NOTES:
+        1.  Storage Limit: Web storage is limited (usually 5-10MB per domain). It's not for large databases.
+        2.  String Data Only: Web storage can only store strings. To store objects or arrays, you must first convert them to a JSON string and parse them back when retrieving.
+            -   Save: `localStorage.setItem('user', JSON.stringify({ name: 'Alex', id: 123 }));`
+            -   Retrieve: `const user = JSON.parse(localStorage.getItem('user'));`
+        3.  Security: Data in web storage is NOT secure. It's accessible via JavaScript on the same domain, so never store sensitive information like passwords or tokens here.
+        */
+    </script>
+
+</body>
+</html>
+
+

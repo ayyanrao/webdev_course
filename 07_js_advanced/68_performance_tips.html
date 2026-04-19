@@ -1,0 +1,144 @@
+﻿<!--
+    Author: GitHub Copilot
+    Date: 2026-04-19
+    Description: Advanced JavaScript concepts: Performance tips, featuring Debounce and Throttle.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Advanced: Performance - Debounce vs. Throttle</title>
+    <style>
+        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; line-height: 1.8; color: #333; max-width: 1200px; margin: 20px auto; padding: 0 20px; background-color: #fdfdfd; }
+        h1, h2 { text-align: center; color: #1a253c; border-bottom: 2px solid #e0e0e0; padding-bottom: 10px; }
+        .container { display: flex; justify-content: space-around; gap: 20px; margin-top: 30px; flex-wrap: wrap; }
+        .demo-box { flex: 1; min-width: 350px; background-color: #f8f9fa; border: 1px solid #e9ecef; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        h3 { text-align: center; margin-top: 0; }
+        .input-area { width: 100%; height: 80px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; margin-bottom: 15px; box-sizing: border-box; }
+        .output-area { width: 100%; height: 150px; background-color: #e9ecef; border-radius: 5px; padding: 10px; overflow-y: auto; font-family: 'Fira Code', monospace; font-size: 14px; box-sizing: border-box; }
+        .count { font-weight: bold; color: #007bff; }
+        p { text-align: justify; }
+    </style>
+</head>
+<body>
+
+    <h1>Performance Optimization: Debounce vs. Throttle</h1>
+    <p>In web development, certain events like resizing, scrolling, or key presses can fire very rapidly. Attaching heavy computations to these events can severely degrade performance. <strong>Debounce</strong> and <strong>Throttle</strong> are two techniques to control how often these event handlers are executed.</p>
+
+    <div class="container">
+        <!-- DEFAULT DEMO -->
+        <div class="demo-box">
+            <h3>Default (No Control)</h3>
+            <p>The event fires as fast as possible. Notice how many times the "API call" is made.</p>
+            <input type="text" class="input-area" id="defaultInput" placeholder="Type here...">
+            <div class="output-area" id="defaultOutput">API Calls: <span class="count" id="defaultCount">0</span><br></div>
+        </div>
+
+        <!-- DEBOUNCE DEMO -->
+        <div class="demo-box">
+            <h3>Debounce (300ms)</h3>
+            <p><strong>Concept:</strong> The function is only executed after a certain period of inactivity. It's like waiting for someone to finish talking before you reply. Useful for search bars where you only want to search after the user stops typing.</p>
+            <input type="text" class="input-area" id="debounceInput" placeholder="Type here...">
+            <div class="output-area" id="debounceOutput">API Calls: <span class="count" id="debounceCount">0</span><br></div>
+        </div>
+
+        <!-- THROTTLE DEMO -->
+        <div class="demo-box">
+            <h3>Throttle (300ms)</h3>
+            <p><strong>Concept:</strong> The function is executed at most once every specified interval. It's like a rate limiter. Useful for scroll or resize events where you want updates, but not too frequently.</p>
+            <input type="text" class="input-area" id="throttleInput" placeholder="Type here...">
+            <div class="output-area" id="throttleOutput">API Calls: <span class="count" id="throttleCount">0</span><br></div>
+        </div>
+    </div>
+
+    <script>
+        // --- GETTING DOM ELEMENTS ---
+        const defaultInput = document.getElementById('defaultInput');
+        const defaultOutput = document.getElementById('defaultOutput');
+        const defaultCount = document.getElementById('defaultCount');
+        let defaultCounter = 0;
+
+        const debounceInput = document.getElementById('debounceInput');
+        const debounceOutput = document.getElementById('debounceOutput');
+        const debounceCount = document.getElementById('debounceCount');
+        let debounceCounter = 0;
+
+        const throttleInput = document.getElementById('throttleInput');
+        const throttleOutput = document.getElementById('throttleOutput');
+        const throttleCount = document.getElementById('throttleCount');
+        let throttleCounter = 0;
+
+        // --- THE "EXPENSIVE" FUNCTION TO BE CALLED ---
+        function makeApiCall(inputElement, outputElement, counterElement, counter) {
+            const timestamp = new Date().toLocaleTimeString();
+            outputElement.innerHTML += `[${timestamp}] Faking API call for value: "${inputElement.value}"\n`;
+            outputElement.scrollTop = outputElement.scrollHeight;
+            counterElement.textContent = counter;
+        }
+
+        // --- IMPLEMENTATIONS ---
+
+        /**
+         * Debounce Function
+         * @param {Function} func The function to debounce.
+         * @param {number} delay The delay in milliseconds.
+         * @returns {Function} The debounced function.
+         */
+        function debounce(func, delay) {
+            let timeoutId;
+            return function(...args) {
+                // Clear the previous timeout if a new event comes in
+                clearTimeout(timeoutId);
+                // Set a new timeout
+                timeoutId = setTimeout(() => {
+                    func.apply(this, args);
+                }, delay);
+            };
+        }
+
+        /**
+         * Throttle Function
+         * @param {Function} func The function to throttle.
+         * @param {number} limit The time limit in milliseconds.
+         * @returns {Function} The throttled function.
+         */
+        function throttle(func, limit) {
+            let inThrottle;
+            return function(...args) {
+                if (!inThrottle) {
+                    func.apply(this, args);
+                    inThrottle = true;
+                    setTimeout(() => inThrottle = false, limit);
+                }
+            };
+        }
+
+        // --- EVENT LISTENERS ---
+
+        // 1. Default behavior
+        defaultInput.addEventListener('keyup', () => {
+            defaultCounter++;
+            makeApiCall(defaultInput, defaultOutput, defaultCount, defaultCounter);
+        });
+
+        // 2. Debounced behavior
+        const debouncedApiCall = debounce(() => {
+            debounceCounter++;
+            makeApiCall(debounceInput, debounceOutput, debounceCount, debounceCounter);
+        }, 300);
+        debounceInput.addEventListener('keyup', debouncedApiCall);
+
+        // 3. Throttled behavior
+        const throttledApiCall = throttle(() => {
+            throttleCounter++;
+            makeApiCall(throttleInput, throttleOutput, throttleCount, throttleCounter);
+        }, 300);
+        throttleInput.addEventListener('keyup', throttledApiCall);
+
+    </script>
+
+</body>
+</html>
+
+

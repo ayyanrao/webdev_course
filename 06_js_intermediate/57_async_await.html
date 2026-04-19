@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Intermediate - Async/Await</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f0f2f5;
+            color: #1c1e21;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #0056b3;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+        .status.loading {
+            background-color: #e9ecef;
+            color: #495057;
+        }
+        .status.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        #user-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+        #user-list li {
+            background: #f8f9fa;
+            padding: 15px;
+            border: 1px solid #dee2e6;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        #user-list li strong {
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Async/Await: Modern Asynchronous JavaScript</h1>
+        <p>Async/await is "syntactic sugar" built on top of Promises. It allows you to write asynchronous code that looks and behaves more like synchronous code, making it easier to read and reason about.</p>
+        <p>This example refactors the `fetch` logic from file 55 to use async/await.</p>
+        
+        <button id="fetch-users-btn">Fetch Users (with Async/Await)</button>
+
+        <div id="status-container"></div>
+        
+        <ul id="user-list"></ul>
+    </div>
+
+    <script>
+        // --- DOM Element Selections ---
+        const fetchBtn = document.getElementById('fetch-users-btn');
+        const userList = document.getElementById('user-list');
+        const statusContainer = document.getElementById('status-container');
+
+        // --- API Endpoint ---
+        const API_URL = 'https://jsonplaceholder.typicode.com/users';
+
+        // --- UI Update Functions (reused from previous example) ---
+        const showLoadingState = () => {
+            statusContainer.innerHTML = `<div class="status loading">⏳ Loading data...</div>`;
+            userList.innerHTML = '';
+        };
+        const showErrorState = (message) => {
+            statusContainer.innerHTML = `<div class="status error">❌ Error: ${message}</div>`;
+        };
+        const clearStatus = () => {
+            statusContainer.innerHTML = '';
+        };
+        const renderUsers = (users) => {
+            userList.innerHTML = '';
+            users.forEach(user => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <strong>${user.name}</strong> (@${user.username})<br>
+                    Email: ${user.email}<br>
+                    Website: <a href="http://${user.website}" target="_blank">${user.website}</a>
+                `;
+                userList.appendChild(li);
+            });
+        };
+
+        // --- The Async/Await Fetch Logic ---
+
+        // The 'async' keyword before a function declaration turns it into an async function.
+        // An async function always returns a Promise.
+        const fetchUsers = async () => {
+            showLoadingState();
+
+            // The 'try...catch' block is the standard way to handle errors in async/await.
+            try {
+                // The 'await' keyword pauses the function execution until the Promise is settled (resolved or rejected).
+                // It "unwraps" the value from the Promise, so 'response' is the actual Response object, not a Promise.
+                const response = await fetch(API_URL);
+
+                // We can check the response status just like in synchronous code.
+                if (!response.ok) {
+                    // If we throw an error inside an async function, it will be caught by the 'catch' block.
+                    throw new Error(`Network response was not ok. Status: ${response.status}`);
+                }
+
+                // 'await' is used again to wait for the .json() Promise to resolve.
+                // 'data' will be the parsed JavaScript object.
+                const data = await response.json();
+
+                console.log('Successfully fetched data with async/await:', data);
+                clearStatus();
+                renderUsers(data);
+
+            } catch (error) {
+                // This block catches errors from the network (e.g., fetch fails) or from the 'throw' statement above.
+                console.error('Async/await fetch error:', error);
+                showErrorState(error.message);
+            } finally {
+                // The 'finally' block runs after 'try' or 'catch', perfect for cleanup.
+                console.log('Fetch attempt finished.');
+            }
+        };
+
+        // The event listener calls our new async function.
+        fetchBtn.addEventListener('click', fetchUsers);
+
+        /*
+        KEY CONCEPTS:
+        1.  `async` function:
+            -   A function declared with the `async` keyword.
+            -   It automatically returns a Promise. If the function returns a value, the Promise will be resolved with that value. If it throws an error, the Promise will be rejected with that error.
+
+        2.  `await` operator:
+            -   Can only be used inside an `async` function.
+            -   It pauses the execution of the async function and waits for the Promise to resolve.
+            -   It then resumes the function execution and returns the resolved value.
+            -   It makes the code look sequential and synchronous, which is much easier to follow than long `.then()` chains.
+
+        3.  Error Handling:
+            -   `try...catch` is the natural and idiomatic way to handle errors with async/await. The `catch` block will grab any rejected promise that was `await`ed in the `try` block.
+
+        WHY USE ASYNC/AWAIT?
+        -   Readability: The code is much cleaner and looks like standard synchronous code.
+        -   Simpler Debugging: It's easier to set breakpoints and step through code that doesn't have multiple nested `.then()` callbacks.
+        -   Error Handling: `try...catch` is a familiar and powerful error handling mechanism.
+        */
+    </script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,187 @@
+﻿<!--
+╔══════════════════════════════════════════════════════════════╗
+║  FILE    : 28_pseudo_elements.html                          ║
+║  PHASE   : CSS Layout                                       ║
+║  TOPIC   : Pseudo-elements (::before, ::after, ::selection) ║
+║  OPENS   : Open in browser — no server needed               ║
+║  PREREQS : 27_pseudo_classes.html                           ║
+╚══════════════════════════════════════════════════════════════╝
+
+	WHAT YOU WILL LEARN:
+	- How pseudo-elements create decorative content in CSS
+	- How ::selection and ::marker improve reading cues
+	- How to style first letters and first lines for emphasis
+
+	KEY CONCEPT:
+	Pseudo-elements target virtual parts of an element, such as generated content or selected text.
+	They let you add decoration without extra HTML wrappers.
+	Use them for visual polish while keeping semantic markup clean.
+	They work best for non-essential content, not critical information.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>28 - Pseudo-elements</title>
+	<style>
+		/* ── CONCEPT: Base lesson shell ─────────────── */
+		/* WHY: Consistent spacing and contrast make text effects easier to compare. */
+		:root {
+			--bg: #f8fafc;
+			--surface: #ffffff;
+			--ink: #1f2937;
+			--line: #d9e1ec;
+			--accent: #4338ca;
+		}
+
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			font-family: "Segoe UI", sans-serif;
+			background: linear-gradient(180deg, #eef2ff, var(--bg));
+			color: var(--ink);
+			line-height: 1.6;
+		}
+
+		main {
+			width: min(100% - 2rem, 960px);
+			margin: 2rem auto;
+			display: grid;
+			gap: 1rem;
+		}
+
+		.example {
+			background: var(--surface);
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			padding: 1rem;
+		}
+
+		/* ── CONCEPT: ::before and ::after decoration ─────────────── */
+		/* WHY: decorative badges can be generated without extra spans. */
+		.decor-title {
+			position: relative;
+			display: inline-block;
+			padding-left: 1.4rem;
+		}
+
+		.decor-title::before {
+			content: "★";
+			position: absolute;
+			left: 0;
+			top: 0;
+			color: #2563eb;
+		}
+
+		.external-link::after {
+			content: " ↗";
+			color: #2563eb;
+			font-weight: 700;
+		}
+
+		/* ── CONCEPT: ::first-letter and ::first-line ─────────────── */
+		/* WHY: opening emphasis can improve visual hierarchy in long text. */
+		.story::first-letter {
+			font-size: 2.2rem;
+			font-weight: 700;
+			color: #1d4ed8;
+			float: left;
+			line-height: 1;
+			margin-right: 0.4rem;
+		}
+
+		.story::first-line {
+			font-weight: 600;
+			color: #374151;
+		}
+
+		/* ── CONCEPT: ::selection ─────────────── */
+		/* WHY: custom selection color can improve contrast and brand feel. */
+		.select-me::selection {
+			background: #fde68a;
+			color: #1f2937;
+		}
+
+		/* ── CONCEPT: ::marker ─────────────── */
+		/* WHY: list markers can communicate tone without custom list HTML. */
+		.marker-list li::marker {
+			color: #7c3aed;
+			font-size: 1.1rem;
+		}
+
+		/* ── CONCEPT: Ribbon made with pseudo-elements ─────────────── */
+		/* WHY: corners and tabs can be drawn via pseudo-elements, reducing markup. */
+		.ribbon {
+			position: relative;
+			display: inline-block;
+			background: #1d4ed8;
+			color: #ffffff;
+			padding: 0.5rem 0.9rem;
+			border-radius: 6px 6px 6px 0;
+		}
+
+		.ribbon::after {
+			content: "";
+			position: absolute;
+			left: 0;
+			bottom: -10px;
+			border-width: 10px 10px 0 0;
+			border-style: solid;
+			border-color: #1e3a8a transparent transparent transparent;
+		}
+	</style>
+</head>
+<body>
+	<!-- ── SECTION: Lesson Intro ──────────────────────── -->
+	<main>
+		<section class="example">
+			<h1>Pseudo-elements for Visual Detail</h1>
+			<p>These examples show decorative and typographic effects while keeping HTML simple.</p>
+		</section>
+
+		<!-- ── SECTION: Example 1 ──────────────────────── -->
+		<section class="example">
+			<h2 class="decor-title">Example 1: Generated icons</h2>
+			<p>WHY: ::before and ::after create visual hints without extra inline elements.</p>
+			<p><a class="external-link" href="#">Read the full reference</a></p>
+		</section>
+
+		<!-- ── SECTION: Example 2 ──────────────────────── -->
+		<section class="example">
+			<h2>Example 2: First letter and first line</h2>
+			<p class="story">
+				Pseudo-elements can emphasize the beginning of content so readers naturally know where to start.
+				This pattern is common in editorial layouts where typography carries structure.
+			</p>
+		</section>
+
+		<!-- ── SECTION: Example 3 ──────────────────────── -->
+		<section class="example">
+			<h2>Example 3: Custom text selection</h2>
+			<p class="select-me">
+				WHY: select this sentence with your mouse to see a custom highlight from ::selection.
+			</p>
+		</section>
+
+		<!-- ── SECTION: Example 4 ──────────────────────── -->
+		<section class="example">
+			<h2>Example 4: Styled list markers</h2>
+			<p>WHY: ::marker changes bullets while preserving semantic list markup.</p>
+			<ul class="marker-list">
+				<li>Readable defaults</li>
+				<li>Decorative marker color</li>
+				<li>No extra span wrappers</li>
+			</ul>
+		</section>
+
+		<!-- ── SECTION: Example 5 ──────────────────────── -->
+		<section class="example">
+			<h2>Example 5: Ribbon badge</h2>
+			<p>WHY: pseudo-elements can create geometric parts of a component.</p>
+			<span class="ribbon">New Lesson</span>
+		</section>
+	</main>
+</body>
+</html>
+

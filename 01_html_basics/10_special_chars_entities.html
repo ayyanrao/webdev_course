@@ -1,0 +1,92 @@
+﻿<!--
+FILE: 10_special_chars_entities.html
+PHASE: 01_html_basics
+TOPIC: Special Characters and HTML Entities
+OPENS: Browser as an entity rendering reference page
+PREREQS: 09_text_formatting.html
+
+WHAT YOU WILL LEARN:
+- Why certain characters need entities in HTML.
+- How to render reserved symbols like <, >, and &.
+- How to add non-breaking spaces and common symbols.
+- How numeric entities can represent Unicode characters.
+
+KEY CONCEPT:
+Entities let you display characters that would otherwise be interpreted as markup
+or are difficult to type directly. They improve clarity and prevent parsing issues.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- ── SECTION: core metadata ──────────────────────── -->
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>HTML Basics 10 - Special Characters and Entities</title>
+</head>
+<body>
+	<!-- ── SECTION: lesson intro ──────────────────────── -->
+	<header>
+		<h1>Lesson 10: Special Characters and Entities</h1>
+		<p>Use these examples to understand how HTML entities are written and rendered.</p>
+	</header>
+
+	<!-- ── SECTION: example 1 reserved characters ──────────────────────── -->
+	<!-- WHAT: &lt; and &gt; display angle brackets without creating tags. -->
+	<!-- WHY: Raw brackets can be parsed as markup and break content. -->
+	<!-- HOW: Replace reserved symbols with named entities. -->
+	<section>
+		<h2>Example 1: Reserved character entities</h2>
+		<p>Use &amp;lt;div&amp;gt; to display &lt;div&gt; literally.</p>
+		<p>Use &amp;amp; to display the ampersand: &amp;</p>
+		<p>Use &amp;quot; to display double quotes: &quot;quoted text&quot;</p>
+	</section>
+
+	<!-- ── SECTION: example 2 non-breaking spaces ──────────────────────── -->
+	<section>
+		<h2>Example 2: Non-breaking spaces</h2>
+		<p>Version&nbsp;1.0 keeps the words together on one line.</p>
+		<p>Phone:&nbsp;+1&nbsp;555&nbsp;123&nbsp;4567</p>
+	</section>
+
+	<!-- ── SECTION: example 3 currency symbols ──────────────────────── -->
+	<section>
+		<h2>Example 3: Currency entities</h2>
+		<ul>
+			<li>Dollar: &dollar;25</li>
+			<li>Euro: &euro;25</li>
+			<li>Pound: &pound;25</li>
+			<li>Yen: &yen;25</li>
+		</ul>
+	</section>
+
+	<!-- ── SECTION: example 4 legal and publishing symbols ──────────────────────── -->
+	<section>
+		<h2>Example 4: Copyright and trademark</h2>
+		<p>&copy; 2026 Web Dev Course</p>
+		<p>Coder's Cafe&trade; Beginner Menu</p>
+		<p>Registered mark example: LearnHTML&reg;</p>
+	</section>
+
+	<!-- ── SECTION: example 5 math and arrows ──────────────────────── -->
+	<section>
+		<h2>Example 5: Math and directional symbols</h2>
+		<p>Less than: &lt; | Greater than: &gt; | Plus-minus: &plusmn;</p>
+		<p>Arrows: &larr; &uarr; &rarr; &darr;</p>
+		<p>Infinity: &infin; | Not equal: &ne;</p>
+	</section>
+
+	<!-- ── SECTION: example 6 numeric entities ──────────────────────── -->
+	<section>
+		<h2>Example 6: Numeric Unicode entities</h2>
+		<p>Smiley: &#128512;</p>
+		<p>Rocket: &#128640;</p>
+		<p>Coffee: &#9749;</p>
+	</section>
+
+	<!-- ── SECTION: quick reference list ──────────────────────── -->
+	<footer>
+		<p>Tip: Keep a small entity cheat sheet while writing raw HTML by hand.</p>
+	</footer>
+</body>
+</html>
+

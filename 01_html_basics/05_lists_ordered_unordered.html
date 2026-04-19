@@ -1,0 +1,113 @@
+﻿<!--
+FILE: 05_lists_ordered_unordered.html
+PHASE: 01_html_basics
+TOPIC: Ordered and Unordered Lists
+OPENS: Browser as a list-structure demonstration page
+PREREQS: 01_bare_minimum.html, 02_headings_paragraphs.html
+
+WHAT YOU WILL LEARN:
+- When to use unordered lists versus ordered lists.
+- How list items are structured with li.
+- How to build nested lists for grouped information.
+- Useful ordered-list attributes like start and reversed.
+
+KEY CONCEPT:
+Lists turn scattered text into clear structure. Choose unordered lists for collections
+and ordered lists for steps, rankings, or sequences.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- ── SECTION: core metadata ──────────────────────── -->
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>HTML Basics 05 - Ordered and Unordered Lists</title>
+</head>
+<body>
+	<!-- ── SECTION: lesson intro ──────────────────────── -->
+	<header>
+		<h1>Lesson 05: Ordered and Unordered Lists</h1>
+		<p>These examples show practical list patterns used in everyday web pages.</p>
+	</header>
+
+	<!-- ── SECTION: example 1 basic unordered list ──────────────────────── -->
+	<!-- WHAT: ul creates a bullet list where order is not important. -->
+	<!-- WHY: Good for features, ingredients, and collections of items. -->
+	<!-- HOW: Put each item inside an li child. -->
+	<section>
+		<h2>Example 1: Unordered list</h2>
+		<ul>
+			<li>Laptop</li>
+			<li>Notebook</li>
+			<li>Water bottle</li>
+			<li>Pen</li>
+		</ul>
+	</section>
+
+	<!-- ── SECTION: example 2 basic ordered list ──────────────────────── -->
+	<section>
+		<h2>Example 2: Ordered list for a sequence</h2>
+		<ol>
+			<li>Open the code editor</li>
+			<li>Create an HTML file</li>
+			<li>Write the document skeleton</li>
+			<li>Save and open in browser</li>
+		</ol>
+	</section>
+
+	<!-- ── SECTION: example 3 ordered list attributes ──────────────────────── -->
+	<section>
+		<h2>Example 3: Ordered list with start and reversed</h2>
+		<ol start="5" reversed="reversed">
+			<li>Review final output</li>
+			<li>Validate markup</li>
+			<li>Fix accessibility issues</li>
+			<li>Commit lesson update</li>
+		</ol>
+	</section>
+
+	<!-- ── SECTION: example 4 nested lists ──────────────────────── -->
+	<section>
+		<h2>Example 4: Nested list structure</h2>
+		<ul>
+			<li>Frontend
+				<ul>
+					<li>HTML</li>
+					<li>CSS</li>
+					<li>JavaScript</li>
+				</ul>
+			</li>
+			<li>Backend
+				<ul>
+					<li>Databases</li>
+					<li>APIs</li>
+				</ul>
+			</li>
+		</ul>
+	</section>
+
+	<!-- ── SECTION: example 5 navigation style list ──────────────────────── -->
+	<section>
+		<h2>Example 5: Menu links built with a list</h2>
+		<ul>
+			<li><a href="01_bare_minimum.html">Lesson 01</a></li>
+			<li><a href="02_headings_paragraphs.html">Lesson 02</a></li>
+			<li><a href="03_links_navigation.html">Lesson 03</a></li>
+		</ul>
+	</section>
+
+	<!-- ── SECTION: example 6 description list related concept ──────────────────────── -->
+	<section>
+		<h2>Example 6: Description list</h2>
+		<dl>
+			<dt>Unordered list</dt>
+			<dd>Use when sequence does not matter.</dd>
+			<dt>Ordered list</dt>
+			<dd>Use when sequence or rank matters.</dd>
+			<dt>List item</dt>
+			<dd>The individual entry inside ul or ol.</dd>
+		</dl>
+	</section>
+</body>
+</html>
+

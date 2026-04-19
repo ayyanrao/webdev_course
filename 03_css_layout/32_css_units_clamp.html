@@ -1,0 +1,190 @@
+﻿<!--
+FILE: 32_css_units_clamp.html
+PHASE: 3
+TOPIC: CSS Units & The clamp() Function
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Units & clamp()</title>
+    <style>
+        /* WHAT: Basic styles for the page */
+        body {
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #2c3e50;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        header {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        h2 {
+            color: #16a085;
+            border-bottom: 2px solid #1abc9c;
+            padding-bottom: 10px;
+            margin-top: 2rem;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            margin-bottom: 2rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .box {
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* --- EXAMPLES --- */
+
+        /*
+            WHAT: CSS Units & clamp()
+            WHY: To control the size of elements and text in a flexible and responsive way. `clamp()` is particularly powerful for creating "fluid" typography and layouts that adapt smoothly to different screen sizes without media queries.
+            HOW:
+            - Absolute Units (px, pt): Fixed size, not scalable. Good for things that must be exact, like borders.
+            - Relative Units (em, rem, %, vw, vh): Size is relative to another value (font-size of parent, root element, or viewport). Excellent for responsive design.
+            - clamp(MIN, PREFERRED, MAX): A function that "clamps" a value between a minimum and maximum. The preferred value (often using viewport units) is used as long as it's between the min and max.
+        */
+
+        /* Example 1: Absolute vs. Relative Units */
+        .absolute-px {
+            font-size: 16px; /* Always 16 pixels */
+            background-color: #c0392b;
+        }
+        .relative-rem {
+            font-size: 1rem; /* 1x the root font size (usually 16px by default) */
+            background-color: #2980b9;
+        }
+        .relative-em {
+            font-size: 1.2em; /* 1.2x the parent's font size */
+            background-color: #27ae60;
+        }
+        .parent-for-em {
+            font-size: 20px; /* The .relative-em inside will be 1.2 * 20px = 24px */
+        }
+
+        /* Example 2: Viewport Units (vw/vh) */
+        .viewport-width {
+            width: 50vw; /* 50% of the viewport's width */
+            background-color: #8e44ad;
+        }
+        .viewport-height {
+            height: 10vh; /* 10% of the viewport's height */
+            background-color: #f39c12;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Example 3: Basic clamp() for Font Size */
+        .clamped-text {
+            /*
+             * MIN: 1rem (16px) - The font size will not go below this.
+             * PREFERRED: 4vw - The font size will try to be 4% of the viewport width.
+             * MAX: 2.5rem (40px) - The font size will not go above this.
+            */
+            font-size: clamp(1rem, 4vw, 2.5rem);
+            font-weight: bold;
+            color: #d35400;
+        }
+
+        /* Example 4: clamp() for Width */
+        .clamped-width {
+            /*
+             * MIN: 200px - The box will not get narrower than this.
+             * PREFERRED: 80% - It will try to be 80% of its container's width.
+             * MAX: 900px - The box will not get wider than this.
+            */
+            width: clamp(200px, 80%, 900px);
+            margin-left: auto;
+            margin-right: auto; /* Center it */
+            background-color: #34495e;
+        }
+
+        /* Example 5: clamp() for Padding */
+        .clamped-padding {
+            background-color: #7f8c8d;
+            /* Fluid padding that grows with the screen but has limits */
+            padding: clamp(1rem, 5vw, 3rem);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>CSS Units & The <code>clamp()</code> Function</h1>
+        <p>Mastering responsive sizing with absolute, relative, and fluid units.</p>
+    </header>
+
+    <div class="container">
+        <h2>WHAT/WHY/HOW</h2>
+        <p><strong>WHAT:</strong> CSS provides various units to define lengths and sizes. The <code>clamp()</code> function allows you to set a size that grows with the viewport but is constrained between a minimum and maximum value.</p>
+        <p><strong>WHY:</strong> Using the right units is crucial for responsive design. Absolute units are rigid, while relative units adapt. <code>clamp()</code> offers the best of both worlds, creating "fluid" designs that look good on any screen size without complex media queries.</p>
+        <p><strong>HOW:</strong> Use <code>px</code> for fixed sizes. Use <code>rem</code> for scalability with user preferences and <code>vw</code>/<code>vh</code> for sizing relative to the screen. Use <code>clamp(MIN, PREFERRED, MAX)</code> to define a flexible size with hard limits.</p>
+    </div>
+
+    <div class="container">
+        <h2>1. Absolute (px) vs. Relative (rem, em) Units</h2>
+        <p><code>px</code> is fixed. <code>rem</code> is relative to the root font size. <code>em</code> is relative to the parent's font size. Try changing the browser's base font size setting to see <code>rem</code> scale.</p>
+        <div class="box absolute-px">16px font size</div>
+        <div class="box relative-rem">1rem font size</div>
+        <div class="parent-for-em">
+            <div class="box relative-em">1.2em font size (inside a 20px parent)</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>2. Viewport Units (vw/vh)</h2>
+        <p>These units are based on the browser window's dimensions. Resize your browser to see them change.</p>
+        <div class="box viewport-width">50vw width</div>
+        <div class="box viewport-height">10vh height</div>
+    </div>
+
+    <div class="container">
+        <h2>3. Fluid Typography with <code>clamp()</code></h2>
+        <p class="clamped-text">This text is fluid! Its size is based on the viewport width, but it will never be smaller than 1rem or larger than 2.5rem. Resize your browser to see it in action.</p>
+    </div>
+
+    <div class="container">
+        <h2>4. Fluid Width with <code>clamp()</code></h2>
+        <p>This box tries to be 80% wide, but won't go below 200px or above 900px. This is perfect for main content areas.</p>
+        <div class="box clamped-width">Clamped Width</div>
+    </div>
+
+    <div class="container">
+        <h2>5. Fluid Padding with <code>clamp()</code></h2>
+        <p>Even spacing can be fluid. The padding inside this box grows with the screen, ensuring comfortable spacing on all devices.</p>
+        <div class="box clamped-padding">Clamped Padding</div>
+    </div>
+
+</body>
+</html>
+

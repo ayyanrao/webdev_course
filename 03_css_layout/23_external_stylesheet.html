@@ -1,0 +1,118 @@
+﻿<!--
+╔══════════════════════════════════════════════════════════════╗
+║  FILE    : 23_external_stylesheet.html                      ║
+║  PHASE   : CSS Layout                                       ║
+║  TOPIC   : External Stylesheet + DRY + Caching              ║
+║  OPENS   : Open in browser — no server needed               ║
+║  PREREQS : 22_specificity_cascade.html                      ║
+╚══════════════════════════════════════════════════════════════╝
+
+	WHAT YOU WILL LEARN:
+	- Why linking one CSS file keeps pages consistent
+	- How shared classes reduce repeated code (DRY)
+	- Why browser caching can make repeat visits faster
+
+	KEY CONCEPT:
+	An external stylesheet lets multiple HTML pages use one source of truth for visual rules.
+	This avoids repeating the same styles in many files, which is the DRY principle.
+	Browsers can cache the CSS file after the first load, so future pages can reuse it quickly.
+	In real projects, this keeps maintenance easier because one edit updates many places.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>23 - External Stylesheet</title>
+	<link rel="stylesheet" href="23_style.css">
+</head>
+<body>
+	<!-- ── SECTION: Lesson Header ──────────────────────── -->
+	<header class="lesson-hero wrapper stack-sm">
+		<p class="eyebrow">Lesson 23 • CSS Layout</p>
+		<h1>External Stylesheets Keep CSS Reusable</h1>
+		<p>
+			This page is styled entirely from one external file: <strong>23_style.css</strong>.
+			The goal is to show why reusable classes are better than rewriting style rules each time.
+		</p>
+	</header>
+
+	<main class="wrapper stack-lg">
+		<!-- ── SECTION: Example 1 ──────────────────────── -->
+		<section class="panel stack-sm">
+			<h2>Example 1: Shared Typography Classes</h2>
+			<p>
+				WHY: a shared heading and text scale makes every section feel related, even as content changes.
+			</p>
+			<div class="section-grid section-grid--2">
+				<article class="panel panel--soft stack-sm">
+					<h3 class="section-title">Card A</h3>
+					<p class="muted">Same classes, different text. No duplicate CSS rules needed.</p>
+				</article>
+				<article class="panel panel--soft stack-sm">
+					<h3 class="section-title">Card B</h3>
+					<p class="muted">Consistent spacing and fonts because both cards share reusable classes.</p>
+				</article>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 2 ──────────────────────── -->
+		<section class="panel stack-sm">
+			<h2>Example 2: Reusable Button Variants</h2>
+			<p>
+				WHY: one base button class plus small modifier classes is easier to maintain than one-off styles.
+			</p>
+			<div class="cluster">
+				<a class="btn btn-primary" href="#">Primary Action</a>
+				<a class="btn btn-secondary" href="#">Secondary Action</a>
+				<a class="btn btn-outline" href="#">Outline Action</a>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 3 ──────────────────────── -->
+		<section class="panel stack-sm">
+			<h2>Example 3: Shared Utility Classes</h2>
+			<p>
+				WHY: utility classes like spacing and alignment are quick building blocks for many layouts.
+			</p>
+			<div class="tag-list text-center">
+				<span class="tag">.stack-sm</span>
+				<span class="tag">.stack-lg</span>
+				<span class="tag">.cluster</span>
+				<span class="tag">.text-center</span>
+			</div>
+			<p class="note">
+				Notice how these utilities do not care about component type, so they stay reusable.
+			</p>
+		</section>
+
+		<!-- ── SECTION: Example 4 ──────────────────────── -->
+		<section class="panel stack-sm">
+			<h2>Example 4: Alert and Note Patterns</h2>
+			<p>
+				WHY: repeating common message patterns as classes helps teams keep UI feedback consistent.
+			</p>
+			<p class="alert alert-success"><strong>Success:</strong> Shared class styling from one CSS file.</p>
+			<p class="alert alert-warn"><strong>Reminder:</strong> Keep visual language predictable for learners.</p>
+		</section>
+
+		<!-- ── SECTION: Example 5 ──────────────────────── -->
+		<section class="panel stack-sm">
+			<h2>Example 5: DRY + Caching in Plain English</h2>
+			<p>
+				DRY means “Do Not Repeat Yourself.” Instead of repeating styles in every HTML file,
+				we define them once in <strong>23_style.css</strong> and reuse class names.
+			</p>
+			<p>
+				Browsers can cache this stylesheet after the first visit. That means if you opened a second page
+				that also linked the same CSS file, styles would load faster because the file may already be stored.
+			</p>
+			<p class="note">
+				Mini reuse note: imagine a future page named “pricing.html” that links this same stylesheet.
+				It would immediately get the same buttons, cards, and spacing helpers without new CSS.
+			</p>
+		</section>
+	</main>
+</body>
+</html>
+

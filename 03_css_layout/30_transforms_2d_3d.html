@@ -1,0 +1,221 @@
+﻿<!--
+FILE: 30_transforms_2d_3d.html
+PHASE: 3
+TOPIC: 2D & 3D CSS Transforms
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D & 3D CSS Transforms</title>
+    <style>
+        /* WHAT: Basic styles for the page */
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: #f0f4f8;
+            color: #1e293b;
+            line-height: 1.7;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+            text-align: center;
+            margin-bottom: 2rem;
+            border-left: 5px solid #4f46e5;
+        }
+
+        h1 {
+            color: #4f46e5;
+            margin: 0;
+        }
+
+        h2 {
+            color: #4f46e5;
+            border-bottom: 2px solid #c7d2fe;
+            padding-bottom: 10px;
+            margin-top: 2rem;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .example-box {
+            display: flex;
+            gap: 30px;
+            padding: 30px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            min-height: 150px;
+            align-items: center;
+            flex-wrap: wrap;
+            background-color: #f8fafc;
+        }
+
+        .transform-base {
+            width: 100px;
+            height: 100px;
+            background-color: #6366f1;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: transform 0.4s ease-in-out;
+            cursor: pointer;
+        }
+
+        /* --- EXAMPLES --- */
+
+        /*
+            WHAT: CSS Transforms
+            WHY: To modify the coordinate space of an element, allowing you to move, rotate, scale, and skew it without affecting the document flow. Great for UI effects and animations.
+            HOW: The `transform` property applies a 2D or 3D transformation. Multiple transforms can be chained together.
+        */
+
+        /* Example 1: 2D Translate (Move) */
+        .transform-translate:hover {
+            /* Moves 20px right and 10px down */
+            transform: translate(20px, 10px);
+        }
+
+        /* Example 2: 2D Rotate */
+        .transform-rotate:hover {
+            /* Rotates 45 degrees clockwise */
+            transform: rotate(45deg);
+        }
+
+        /* Example 3: 2D Scale (Resize) */
+        .transform-scale:hover {
+            /* Scales up to 1.5x its size */
+            transform: scale(1.5);
+        }
+
+        /* Example 4: 2D Skew (Distort) */
+        .transform-skew:hover {
+            /* Skews 10deg along X-axis and 20deg along Y-axis */
+            transform: skew(10deg, 20deg);
+        }
+
+        /* Example 5: Chaining Multiple 2D Transforms */
+        .transform-chain:hover {
+            /* Order matters! */
+            transform: translateX(50px) rotate(-25deg) scale(1.2);
+        }
+
+        /* Example 6: 3D Rotate on Y-axis (Card Flip) */
+        /* The parent needs perspective to create the 3D space */
+        .perspective-container {
+            perspective: 800px;
+        }
+        .transform-3d-rotateY:hover {
+            /* Flips the card around the Y-axis */
+            transform: rotateY(180deg);
+        }
+
+        /* Example 7: 3D Rotate on X-axis */
+        .transform-3d-rotateX:hover {
+            /* Flips the card around the X-axis */
+            transform: rotateX(180deg);
+        }
+
+        /* Example 8: 3D TranslateZ (Push/Pull) */
+        .transform-3d-translateZ:hover {
+            /* Moves the element 100px "closer" to the viewer */
+            transform: translateZ(100px);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>2D & 3D CSS Transforms</h1>
+        <p>Explore how to move, rotate, scale, and skew elements.</p>
+    </header>
+
+    <div class="container">
+        <h2>WHAT/WHY/HOW</h2>
+        <p><strong>WHAT:</strong> CSS Transforms let you modify the visual presentation of an element by moving (<code>translate</code>), rotating (<code>rotate</code>), resizing (<code>scale</code>), and distorting (<code>skew</code>) it.</p>
+        <p><strong>WHY:</strong> They are used to create interesting UI effects and animations without disrupting the normal flow of the document. Unlike changing margin or position, transforms are typically GPU-accelerated, leading to smoother performance.</p>
+        <p><strong>HOW:</strong> Apply the <code>transform</code> property with one or more transform functions. For 3D transforms, a parent element often needs the <code>perspective</code> property to create a sense of depth.</p>
+    </div>
+
+    <div class="container">
+        <h2>1. 2D Translate (Move)</h2>
+        <p>Hover to move the box 20px to the right and 10px down.</p>
+        <div class="example-box">
+            <div class="transform-base transform-translate">Move</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>2. 2D Rotate</h2>
+        <p>Hover to rotate the box 45 degrees clockwise.</p>
+        <div class="example-box">
+            <div class="transform-base transform-rotate">Rotate</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>3. 2D Scale (Resize)</h2>
+        <p>Hover to make the box 50% larger. It grows from its center.</p>
+        <div class="example-box">
+            <div class="transform-base transform-scale">Scale</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>4. 2D Skew (Distort)</h2>
+        <p>Hover to skew the box, distorting its shape.</p>
+        <div class="example-box">
+            <div class="transform-base transform-skew">Skew</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>5. Chaining Multiple 2D Transforms</h2>
+        <p>You can apply multiple transforms at once. The order of functions is important!</p>
+        <div class="example-box">
+            <div class="transform-base transform-chain">Chain</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>6. 3D Rotate Y (Card Flip Effect)</h2>
+        <p>Hover to flip the box on its Y-axis. The parent container has <code>perspective</code> to create the 3D effect.</p>
+        <div class="example-box perspective-container">
+            <div class="transform-base transform-3d-rotateY">Flip Y</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>7. 3D Rotate X</h2>
+        <p>Hover to flip the box on its X-axis.</p>
+        <div class="example-box perspective-container">
+            <div class="transform-base transform-3d-rotateX">Flip X</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>8. 3D Translate Z (Push/Pull)</h2>
+        <p>Hover to move the box "closer" to you along the Z-axis. It will appear larger.</p>
+        <div class="example-box perspective-container">
+            <div class="transform-base transform-3d-translateZ">Push</div>
+        </div>
+    </div>
+
+</body>
+</html>
+

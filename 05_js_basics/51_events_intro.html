@@ -1,0 +1,201 @@
+﻿<!--
+    FILE: 51_events_intro.html
+    PROJECT: Web Dev Course
+    AUTHOR: GitHub Copilot
+    DATE: 2026-04-19
+    DESCRIPTION: An introduction to JavaScript DOM events, including mouse, keyboard, and focus events.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Events Intro</title>
+    <style>
+        /* CSS SECTION */
+        /* WHAT: Styling for the events tutorial. */
+        /* WHY: To provide clear visual feedback for different user interactions like hovering, clicking, and typing. */
+        /* HOW: A consistent theme with specific styles for interactive zones like the hover box and input fields. */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #333;
+            border-bottom: 2px solid #ec4899;
+            padding-bottom: 10px;
+        }
+        code {
+            background-color: #e2e2e2;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+        .output {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #f0f0f0;
+            border-left: 5px solid #ec4899;
+            min-height: 24px;
+            font-family: "Courier New", Courier, monospace;
+        }
+        .interactive-section {
+            background: #fdf2f8;
+            border: 1px solid #fbcfe8;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        input[type="text"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 95%;
+            transition: all 0.3s;
+        }
+        /* Style for the focus event demo */
+        input:focus {
+            background-color: #fbcfe8;
+            border-color: #ec4899;
+            outline: none;
+        }
+        #hover-box {
+            width: 100%;
+            height: 100px;
+            background-color: #f472b6;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-align: center;
+        }
+        #coords-box {
+            padding: 10px;
+            border: 2px dashed #ccc;
+            margin-top: 1rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>51: Introduction to Events</h1>
+        <p>Events are actions that happen in the browser, like a user clicking a button, moving the mouse, or pressing a key. We can "listen" for these events and run code in response.</p>
+
+        <div class="interactive-section">
+            <h2>Mouse Events</h2>
+            <p>These events fire in response to mouse actions.</p>
+            <div id="hover-box">Hover over me or click me!</div>
+            <div id="coords-box">Mouse Coordinates: X=???, Y=???</div>
+            <div class="output" id="mouse-output">Mouse event info will appear here.</div>
+        </div>
+
+        <div class="interactive-section">
+            <h2>Keyboard Events</h2>
+            <p>These events fire when the user interacts with the keyboard. Type in the box below.</p>
+            <input type="text" id="key-input" placeholder="Type here...">
+            <div class="output" id="key-output">Key info will appear here.</div>
+        </div>
+
+        <div class="interactive-section">
+            <h2>Focus Events</h2>
+            <p>These events fire when an element gains or loses focus (e.g., by clicking in or out of a form field).</p>
+            <input type="text" id="focus-input" placeholder="Click in and out of this field">
+            <div class="output" id="focus-output">Focus status will appear here.</div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT SECTION -->
+    <script>
+        // WHAT: Script to demonstrate fundamental DOM events.
+        // WHY: To show how to make a page react to user input.
+        // HOW: By attaching event listeners for mouse, keyboard, and focus events to various elements.
+
+        // --- 1. Mouse Events ---
+        const hoverBox = document.getElementById('hover-box');
+        const coordsBox = document.getElementById('coords-box');
+        const mouseOutput = document.getElementById('mouse-output');
+
+        // `click` event
+        hoverBox.addEventListener('click', function(event) {
+            // The `event` object contains information about the event.
+            mouseOutput.textContent = `Element was clicked! Tag: ${event.target.tagName}.`;
+            console.log('Click Event Object:', event);
+        });
+
+        // `mouseover` event
+        hoverBox.addEventListener('mouseover', function() {
+            hoverBox.style.backgroundColor = '#db2777';
+            hoverBox.textContent = 'You are hovering!';
+        });
+
+        // `mouseout` event
+        hoverBox.addEventListener('mouseout', function() {
+            hoverBox.style.backgroundColor = '#f472b6';
+            hoverBox.textContent = 'Hover over me or click me!';
+        });
+        
+        // `mousemove` event on the whole window
+        window.addEventListener('mousemove', function(event) {
+            // `event.clientX` and `event.clientY` give the mouse position relative to the viewport.
+            coordsBox.textContent = `Mouse Coordinates: X=${event.clientX}, Y=${event.clientY}`;
+        });
+
+        // --- 2. Keyboard Events ---
+        const keyInput = document.getElementById('key-input');
+        const keyOutput = document.getElementById('key-output');
+
+        // `keydown` event fires when a key is pressed down.
+        keyInput.addEventListener('keydown', function(event) {
+            // `event.key` is the character pressed (e.g., 'a', 'Shift').
+            // `event.code` is the physical key on the keyboard (e.g., 'KeyA', 'ShiftLeft').
+            keyOutput.innerHTML = `Key Down: <code>event.key</code> = ${event.key}<br>
+                                   <code>event.code</code> = ${event.code}`;
+            console.log(`Keydown: ${event.key}`);
+        });
+        
+        // `keyup` event fires when a key is released.
+        keyInput.addEventListener('keyup', function() {
+            console.log('A key was released.');
+        });
+
+        // --- 3. Focus Events ---
+        const focusInput = document.getElementById('focus-input');
+        const focusOutput = document.getElementById('focus-output');
+
+        // `focus` event fires when an element gains focus.
+        focusInput.addEventListener('focus', function() {
+            focusOutput.textContent = 'Input has gained focus. (CSS is also changing the style!)';
+            console.log('Focus gained');
+        });
+
+        // `blur` event fires when an element loses focus.
+        focusInput.addEventListener('blur', function() {
+            focusOutput.textContent = 'Input has lost focus (blurred).';
+            console.log('Focus lost (blur)');
+        });
+
+        console.log("Events Intro script loaded.");
+    </script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,243 @@
+﻿<!--
+╔══════════════════════════════════════════════════════════════╗
+║  FILE    : 24_flexbox.html                                  ║
+║  PHASE   : CSS Layout                                       ║
+║  TOPIC   : Flexbox Layout Patterns                          ║
+║  OPENS   : Open in browser — no server needed               ║
+║  PREREQS : 23_external_stylesheet.html                      ║
+╚══════════════════════════════════════════════════════════════╝
+
+	WHAT YOU WILL LEARN:
+	- Core Flexbox properties for direction, alignment, and spacing
+	- How to build common UI patterns quickly with Flexbox
+	- Why Flexbox is ideal for one-dimensional layouts
+
+	KEY CONCEPT:
+	Flexbox controls layout along one axis at a time: row or column.
+	It is excellent for navigation bars, card rows, centered content, and side-by-side page regions.
+	Parent properties define the layout system, while child properties control item growth and order.
+	Start with simple parent rules, then add item-level rules only when needed.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>24 - Flexbox</title>
+	<style>
+		/* ── CONCEPT: Page styling shell ─────────────── */
+		/* WHY: A calm baseline keeps attention on layout behavior, not decoration. */
+		:root {
+			--bg: #f8fafc;
+			--surface: #ffffff;
+			--ink: #1f2937;
+			--brand: #0ea5e9;
+			--radius: 14px;
+		}
+
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			font-family: "Segoe UI", Tahoma, sans-serif;
+			color: var(--ink);
+			background: linear-gradient(180deg, #eef7ff, var(--bg));
+			line-height: 1.5;
+		}
+
+		main {
+			width: min(100% - 2rem, 1080px);
+			margin: 2rem auto;
+			display: grid;
+			gap: 1.2rem;
+		}
+
+		.example {
+			background: var(--surface);
+			border: 1px solid #dbe5ef;
+			border-radius: var(--radius);
+			padding: 1rem;
+			box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06);
+		}
+
+		.example h2 { margin-top: 0; }
+
+		/* ── CONCEPT: Nav row with flex ─────────────── */
+		/* WHY: Space-between quickly pushes brand left and links right. */
+		.nav-row {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 1rem;
+			padding: 0.75rem 1rem;
+			border-radius: 10px;
+			background: #0f172a;
+			color: #e2e8f0;
+		}
+
+		.nav-links {
+			display: flex;
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			gap: 0.8rem;
+			flex-wrap: wrap;
+		}
+
+		.pill {
+			background: #1e293b;
+			border-radius: 999px;
+			padding: 0.3rem 0.7rem;
+		}
+
+		/* ── CONCEPT: Card row with flex-wrap ─────────────── */
+		/* WHY: Wrapping prevents overflow while keeping equal item behavior. */
+		.card-row {
+			display: flex;
+			gap: 0.9rem;
+			flex-wrap: wrap;
+		}
+
+		.card-row article {
+			flex: 1 1 180px;
+			border: 1px solid #cce3ff;
+			background: #f0f8ff;
+			border-radius: 10px;
+			padding: 0.85rem;
+		}
+
+		/* ── CONCEPT: Centered hero section ─────────────── */
+		/* WHY: Flexbox can center both axes with only a few properties. */
+		.hero-center {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 180px;
+			text-align: center;
+			border-radius: 12px;
+			background: radial-gradient(circle at 30% 30%, #dbeafe, #bfdbfe);
+			border: 1px dashed #60a5fa;
+		}
+
+		.hero-center div {
+			max-width: 35ch;
+			padding: 1rem;
+		}
+
+		/* ── CONCEPT: Holy grail-like structure ─────────────── */
+		/* WHY: Nested flex containers split large page regions cleanly. */
+		.holy {
+			border: 1px solid #cbd5e1;
+			border-radius: 12px;
+			overflow: hidden;
+		}
+
+		.holy header,
+		.holy footer {
+			background: #1e3a8a;
+			color: #eff6ff;
+			padding: 0.7rem 0.9rem;
+		}
+
+		.holy-body {
+			display: flex;
+			min-height: 180px;
+			gap: 0.75rem;
+			padding: 0.75rem;
+			background: #f8fafc;
+		}
+
+		.holy nav,
+		.holy aside {
+			flex: 0 0 160px;
+			background: #e2e8f0;
+			border-radius: 10px;
+			padding: 0.7rem;
+		}
+
+		.holy article {
+			flex: 1 1 auto;
+			background: #ffffff;
+			border: 1px solid #dbe5ef;
+			border-radius: 10px;
+			padding: 0.7rem;
+		}
+
+		@media (max-width: 760px) {
+			.holy-body {
+				flex-direction: column;
+			}
+
+			.holy nav,
+			.holy aside {
+				flex-basis: auto;
+			}
+		}
+	</style>
+</head>
+<body>
+	<!-- ── SECTION: Lesson Intro ──────────────────────── -->
+	<main>
+		<section class="example">
+			<h1>Flexbox by Building Real Patterns</h1>
+			<p>
+				Each example below focuses on one common layout problem and the shortest useful Flexbox solution.
+			</p>
+		</section>
+
+		<!-- ── SECTION: Example 1 ──────────────────────── -->
+		<section class="example">
+			<h2>Example 1: Navigation Row</h2>
+			<p>WHY: Navigation bars are one-dimensional, so Flexbox fits perfectly.</p>
+			<nav class="nav-row" aria-label="Main navigation">
+				<strong>FlexCourse</strong>
+				<ul class="nav-links">
+					<li class="pill">Home</li>
+					<li class="pill">Lessons</li>
+					<li class="pill">Practice</li>
+					<li class="pill">About</li>
+				</ul>
+			</nav>
+		</section>
+
+		<!-- ── SECTION: Example 2 ──────────────────────── -->
+		<section class="example">
+			<h2>Example 2: Responsive Card Row</h2>
+			<p>WHY: flex-wrap keeps cards readable as screen width changes.</p>
+			<div class="card-row">
+				<article><h3>Grow</h3><p>flex-grow lets items share available space.</p></article>
+				<article><h3>Shrink</h3><p>flex-shrink avoids overflow on tight screens.</p></article>
+				<article><h3>Basis</h3><p>flex-basis gives each card a starting width.</p></article>
+				<article><h3>Wrap</h3><p>Cards move to a new row instead of squishing too much.</p></article>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 3 ──────────────────────── -->
+		<section class="example">
+			<h2>Example 3: Perfectly Centered Hero</h2>
+			<p>WHY: align-items + justify-content center both vertical and horizontal axes.</p>
+			<div class="hero-center">
+				<div>
+					<h3>Centered Message</h3>
+					<p>Flexbox makes this alignment easy without position hacks.</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 4 ──────────────────────── -->
+		<section class="example">
+			<h2>Example 4: Holy Grail-like Page Layout</h2>
+			<p>WHY: nested flex containers divide major page regions quickly.</p>
+			<div class="holy">
+				<header>Header</header>
+				<div class="holy-body">
+					<nav>Left Sidebar</nav>
+					<article>Main Content Area</article>
+					<aside>Right Sidebar</aside>
+				</div>
+				<footer>Footer</footer>
+			</div>
+		</section>
+	</main>
+</body>
+</html>
+

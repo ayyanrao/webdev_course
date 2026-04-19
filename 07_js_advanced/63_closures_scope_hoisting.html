@@ -1,0 +1,107 @@
+﻿<!--
+    Author: GitHub Copilot
+    Date: 2026-04-19
+    Description: Advanced JavaScript concepts: Closures, Scope, and Hoisting.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Advanced: Closures, Scope & Hoisting</title>
+    <style>
+        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; line-height: 1.8; color: #333; max-width: 900px; margin: 20px auto; padding: 0 20px; background-color: #fdfdfd; }
+        h1, h2, h3 { color: #1a253c; border-bottom: 2px solid #e0e0e0; padding-bottom: 10px; }
+        pre { background-color: #2d2d2d; color: #f1f1f1; padding: 20px; border-radius: 8px; white-space: pre-wrap; word-wrap: break-word; font-size: 14px; line-height: 1.5; }
+        code { font-family: 'Fira Code', 'Courier New', Courier, monospace; }
+        .interactive-section { background-color: #f8f9fa; border: 1px solid #e9ecef; padding: 25px; border-radius: 8px; margin-top: 25px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        button { background-color: #007bff; color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; transition: background-color 0.3s ease; }
+        button:hover { background-color: #0056b3; }
+        #output, .output-display { margin-top: 15px; font-weight: bold; font-size: 1.1em; background-color: #e9ecef; padding: 10px; border-radius: 5px; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>Closures, Scope, and Hoisting</h1>
+
+    <h2>1. Scope: The Lifecycle of a Variable</h2>
+    <p>Scope is the fundamental concept that governs where variables and functions are accessible in your code. Understanding it is key to avoiding bugs and writing clean, maintainable JavaScript.</p>
+    <ul>
+        <li><strong>Global Scope:</strong> A variable declared outside any function or block. It's the outermost scope, and these variables can be accessed from any other scope. Be cautious with global variables as they can lead to naming conflicts.</li>
+        <li><strong>Function Scope:</strong> Variables declared with `var` inside a function are accessible anywhere within that function, but not outside of it.</li>
+        <li><strong>Block Scope (ES6):</strong> Introduced with `let` and `const`. These variables are only accessible within the block (`{...}`) they are defined in (e.g., inside an `if` statement or a `for` loop). This allows for more granular control and is generally preferred over `var`.</li>
+    </ul>
+
+    <h2>2. Hoisting: Declarations Rise to the Top</h2>
+    <p>Hoisting is JavaScript's behavior of treating declarations as if they were moved to the top of their scope. It's important to remember that only the <em>declarations</em> are hoisted, not the <em>initializations</em> (assignments).</p>
+    <pre><code>
+// 'var' is hoisted and initialized with 'undefined'.
+console.log(hoistedVar); // Outputs: undefined
+var hoistedVar = "I was declared at the bottom, but my declaration was hoisted.";
+console.log(hoistedVar); // Outputs: "I was declared at the bottom..."
+
+// 'let' and 'const' are hoisted but NOT initialized.
+// Accessing them before declaration results in a ReferenceError.
+// This is called the "Temporal Dead Zone" (TDZ).
+// console.log(tdzVar); // ReferenceError: Cannot access 'tdzVar' before initialization
+let tdzVar = "Now it's safe to access me.";
+    </code></pre>
+
+    <h2>3. Closures: Functions Remembering Their Birthplace</h2>
+    <p>A closure is a function bundled with references to its surrounding state (the lexical environment). In simpler terms, a closure gives you access to an outer function’s scope from an inner function, even after the outer function has finished executing.</p>
+    <p>This is incredibly powerful for creating private data, stateful functions, and function factories.</p>
+
+    <div class="interactive-section">
+        <h3>Interactive Demo: A Stateful Counter</h3>
+        <p>The `createCounter` function is a "function factory." It's called once, creating a private `count` variable. The function it returns is a closure that "remembers" its `count`. Each counter you create will have its own independent state.</p>
+        <button id="incrementBtn">Increment Counter A</button>
+        <p id="outputA" class="output-display">Counter A: 0</p>
+        <hr style="margin: 20px 0;">
+        <button id="incrementBtnB">Increment Counter B</button>
+        <p id="outputB" class="output-display">Counter B: 0</p>
+    </div>
+
+    <script>
+        /**
+         * Factory function that demonstrates closures.
+         * It creates a private 'count' variable and returns a function (a closure)
+         * that has persistent access to this variable.
+         * @returns {Function} A new function that increments and returns its own private count.
+         */
+        function createCounter() {
+            let count = 0; // This variable is private to the closure.
+
+            // The returned function is the closure. It "closes over" the 'count' variable.
+            return function() {
+                count++;
+                return count;
+            };
+        }
+
+        // Create two independent counter instances.
+        // Each has its own separate 'count' variable in its closure's environment.
+        const counterA = createCounter();
+        const counterB = createCounter();
+
+        const incrementBtnA = document.getElementById('incrementBtn');
+        const outputDivA = document.getElementById('outputA');
+        const incrementBtnB = document.getElementById('incrementBtnB');
+        const outputDivB = document.getElementById('outputB');
+
+        incrementBtnA.addEventListener('click', () => {
+            const newCount = counterA();
+            outputDivA.textContent = `Counter A: ${newCount}`;
+        });
+
+        incrementBtnB.addEventListener('click', () => {
+            const newCount = counterB();
+            outputDivB.textContent = `Counter B: ${newCount}`;
+        });
+    </script>
+
+</body>
+</html>
+
+

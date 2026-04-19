@@ -1,0 +1,187 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>13 Inline Styles | CSS Introduction</title>
+	<style>
+		/* ── CONCEPT: Page layout for easy reading ─────────────── */
+		/* WHY: A clean layout helps beginners focus on one idea at a time. */
+		:root {
+			--page-bg: #f8f6f2;
+			--card-bg: #ffffff;
+			--ink: #1f2a37;
+			--muted: #516070;
+			--accent: #0f766e;
+			--line: #d7dee7;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: "Segoe UI", Tahoma, sans-serif;
+			background: var(--page-bg);
+			color: var(--ink);
+			line-height: 1.55;
+		}
+
+		main {
+			max-width: 980px;
+			margin: 0 auto;
+			padding: 1.2rem;
+		}
+
+		section {
+			background: var(--card-bg);
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			padding: 1rem;
+			margin-bottom: 1rem;
+		}
+
+		h1,
+		h2 {
+			margin-top: 0;
+		}
+
+		.example-row {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.75rem;
+			margin-top: 0.7rem;
+		}
+
+		.chip {
+			border: 1px solid #bfd1e4;
+			border-radius: 999px;
+			padding: 0.35rem 0.75rem;
+			background: #eef5ff;
+		}
+
+		/* ── CONCEPT: Reusable class styles are easier to maintain ─────────────── */
+		/* WHY: If you change one class rule, every matching element updates. */
+		.badge {
+			display: inline-block;
+			padding: 0.4rem 0.8rem;
+			border-radius: 999px;
+			background: #0f766e;
+			color: #ffffff;
+			font-weight: 700;
+			letter-spacing: 0.03em;
+		}
+
+		code {
+			background: #f1f5f9;
+			border: 1px solid #dbe4ef;
+			border-radius: 6px;
+			padding: 0.1rem 0.35rem;
+		}
+	</style>
+</head>
+<body>
+	<!--
+	╔══════════════════════════════════════════════════════════════╗
+	║  FILE    : 13_inline_styles.html                             ║
+	║  PHASE   : CSS Introduction                                  ║
+	║  TOPIC   : Inline Style Attribute                            ║
+	║  OPENS   : Open in browser — no server needed                ║
+	║  PREREQS : Basic HTML tags and attributes                    ║
+	╚══════════════════════════════════════════════════════════════╝
+
+		WHAT YOU WILL LEARN:
+		- How to style elements directly with the style attribute
+		- When inline styles are useful for quick tests
+		- Why class-based styles are easier to maintain
+
+		KEY CONCEPT:
+		Inline styles put CSS directly on an element using the style attribute.
+		This is fast for tiny experiments and one-off edits.
+		However, repeating inline styles makes pages harder to update.
+		Reusable classes in a style tag usually scale better as your project grows.
+	-->
+
+	<main>
+		<!-- ── SECTION: Lesson Header ──────────────────────── -->
+		<section>
+			<h1>Lesson 13: Inline Styles</h1>
+			<p>
+				Inline styling uses <code>style="..."</code> directly on HTML elements. It works,
+				but it can become messy when repeated many times.
+			</p>
+		</section>
+
+		<!-- ── SECTION: Example 1 — Quick Text Color ──────────────────────── -->
+		<section>
+			<!-- WHY: Inline style is okay for tiny one-off demonstrations. -->
+			<h2 style="color: #b42318;">Example 1: Inline Color on a Heading</h2>
+			<p>This heading uses color set directly on the tag.</p>
+		</section>
+
+		<!-- ── SECTION: Example 2 — Inline Alert Box ──────────────────────── -->
+		<section>
+			<h2>Example 2: Inline Spacing and Border</h2>
+			<div style="background: #fff4d6; border: 2px solid #f59e0b; padding: 12px; border-radius: 8px;">
+				Your profile is 70% complete.
+			</div>
+			<p>This is useful for quick prototypes when you want immediate visual feedback.</p>
+		</section>
+
+		<!-- ── SECTION: Example 3 — Inline Layout Tweaks ──────────────────────── -->
+		<section>
+			<h2>Example 3: Inline Display and Width</h2>
+			<div class="example-row">
+				<div style="display: inline-block; width: 140px; background: #dbeafe; padding: 8px;">Card A</div>
+				<div style="display: inline-block; width: 180px; background: #bfdbfe; padding: 8px;">Card B</div>
+				<div style="display: inline-block; width: 120px; background: #93c5fd; padding: 8px;">Card C</div>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 4 — Inline Button Variants ──────────────────────── -->
+		<section>
+			<h2>Example 4: Different Inline Buttons</h2>
+			<div class="example-row">
+				<button type="button" style="background:#0ea5e9;color:white;border:none;padding:10px 14px;border-radius:8px;">Primary</button>
+				<button type="button" style="background:#f8fafc;color:#0f172a;border:1px solid #94a3b8;padding:10px 14px;border-radius:8px;">Secondary</button>
+				<button type="button" style="background:#fee2e2;color:#991b1b;border:1px solid #fecaca;padding:10px 14px;border-radius:8px;">Danger</button>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 5 — Maintainability Comparison ──────────────────────── -->
+		<section>
+			<h2>Example 5: Inline vs Class (Maintainability)</h2>
+			<p><strong>Inline repeated style:</strong></p>
+			<div class="example-row">
+				<span style="display:inline-block;padding:0.4rem 0.8rem;border-radius:999px;background:#0f766e;color:#fff;font-weight:700;">SALE</span>
+				<span style="display:inline-block;padding:0.4rem 0.8rem;border-radius:999px;background:#0f766e;color:#fff;font-weight:700;">SALE</span>
+				<span style="display:inline-block;padding:0.4rem 0.8rem;border-radius:999px;background:#0f766e;color:#fff;font-weight:700;">SALE</span>
+			</div>
+
+			<p><strong>Class-based style:</strong></p>
+			<div class="example-row">
+				<span class="badge">SALE</span>
+				<span class="badge">SALE</span>
+				<span class="badge">SALE</span>
+			</div>
+
+			<!-- WHY: This sentence states the practical reason for classes. -->
+			<p>
+				With classes, one CSS rule controls every badge. That makes future updates faster and less error-prone.
+			</p>
+		</section>
+
+		<!-- ── SECTION: Quick Recap ──────────────────────── -->
+		<section>
+			<h2>Recap</h2>
+			<div class="example-row">
+				<span class="chip">Inline styles are immediate</span>
+				<span class="chip">Best for small one-off cases</span>
+				<span class="chip">Classes are better for repeated design</span>
+			</div>
+		</section>
+	</main>
+</body>
+</html>
+

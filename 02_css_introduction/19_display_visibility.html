@@ -1,0 +1,272 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>19 Display and Visibility | CSS Introduction</title>
+	<style>
+		/* ── CONCEPT: Base lesson styling ─────────────── */
+		:root {
+			--bg: #f8fafc;
+			--paper: #ffffff;
+			--ink: #1f2937;
+			--line: #d5dee9;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: "Segoe UI", sans-serif;
+			color: var(--ink);
+			background: linear-gradient(180deg, #eff5fb, #f8fafc);
+			line-height: 1.5;
+		}
+
+		main {
+			max-width: 1040px;
+			margin: 0 auto;
+			padding: 1rem;
+		}
+
+		section {
+			background: var(--paper);
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			padding: 1rem;
+			margin-bottom: 1rem;
+		}
+
+		.row {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.6rem;
+			align-items: center;
+		}
+
+		.pill {
+			border: 1px solid #b6c7db;
+			padding: 0.45rem 0.7rem;
+			border-radius: 8px;
+			background: #f8fbff;
+		}
+
+		/* ── CONCEPT: display values ─────────────── */
+		.d-block {
+			display: block;
+			background: #dbeafe;
+		}
+
+		.d-inline {
+			display: inline;
+			background: #fde68a;
+		}
+
+		.d-inline-block {
+			display: inline-block;
+			width: 140px;
+			background: #bbf7d0;
+		}
+
+		/* ── CONCEPT: Toggle display and visibility with :checked ─────────────── */
+		/* WHY: Pure CSS toggles are handy for demos and tiny interactions. */
+		#toggle-display:not(:checked) ~ .display-target {
+			display: none;
+		}
+
+		#toggle-visibility:not(:checked) ~ .visibility-row .ghost {
+			visibility: hidden;
+		}
+
+		.visibility-row {
+			display: flex;
+			gap: 0.45rem;
+		}
+
+		.box {
+			width: 90px;
+			height: 42px;
+			border: 1px solid #94a3b8;
+			border-radius: 6px;
+			display: grid;
+			place-items: center;
+			background: #f1f5f9;
+		}
+
+		.overflow-box {
+			max-width: 300px;
+			max-height: 80px;
+			overflow: auto;
+			border: 1px solid #c4d6ea;
+			border-radius: 8px;
+			padding: 0.5rem;
+			background: #f8fbff;
+		}
+
+		.op-25 {
+			opacity: 0.25;
+		}
+
+		.op-60 {
+			opacity: 0.6;
+		}
+
+		.cursor-help {
+			cursor: help;
+		}
+
+		.cursor-pointer {
+			cursor: pointer;
+		}
+
+		.cursor-wait {
+			cursor: wait;
+		}
+
+		.pointer-wrap {
+			position: relative;
+			width: 280px;
+			height: 100px;
+			border: 1px solid #a5b4fc;
+			border-radius: 10px;
+			display: grid;
+			place-items: center;
+			overflow: hidden;
+			background: #eef2ff;
+		}
+
+		.target-link {
+			display: inline-block;
+			background: #2563eb;
+			color: #ffffff;
+			text-decoration: none;
+			padding: 0.45rem 0.7rem;
+			border-radius: 8px;
+		}
+
+		.overlay {
+			position: absolute;
+			inset: 0;
+			display: grid;
+			place-items: center;
+			background: rgba(239, 68, 68, 0.45);
+			font-weight: 700;
+			color: #7f1d1d;
+		}
+
+		#allow-clicks:checked ~ .pointer-wrap .overlay {
+			pointer-events: none;
+			opacity: 0.2;
+		}
+	</style>
+</head>
+<body>
+	<!--
+	╔══════════════════════════════════════════════════════════════╗
+	║  FILE    : 19_display_visibility.html                        ║
+	║  PHASE   : CSS Introduction                                  ║
+	║  TOPIC   : Display, Visibility, Overflow, Opacity            ║
+	║  OPENS   : Open in browser — no server needed                ║
+	║  PREREQS : Box model and typography basics                   ║
+	╚══════════════════════════════════════════════════════════════╝
+
+		WHAT YOU WILL LEARN:
+		- How display and visibility affect layout differently
+		- How overflow and opacity change visual behavior
+		- How cursor and pointer-events affect interaction
+
+		KEY CONCEPT:
+		display controls whether an element takes layout space at all.
+		visibility can hide an element but still reserve its space.
+		overflow decides what happens when content is too large for a box.
+		pointer-events can block or allow clicks on layered elements.
+	-->
+
+	<main>
+		<!-- ── SECTION: Lesson Header ──────────────────────── -->
+		<section>
+			<h1>Lesson 19: Display and Visibility</h1>
+			<p>Use the checkboxes below to trigger pure CSS toggles with no JavaScript.</p>
+		</section>
+
+		<!-- ── SECTION: Example 1 — Display Values ──────────────────────── -->
+		<section>
+			<h2>Example 1: block, inline, inline-block</h2>
+			<div class="row">
+				<span class="pill d-block">display: block</span>
+				<span class="pill d-inline">display: inline</span>
+				<span class="pill d-inline-block">display: inline-block</span>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 2 — :checked toggles display ──────────────────────── -->
+		<section>
+			<h2>Example 2: Toggle display with :checked</h2>
+			<input id="toggle-display" type="checkbox" checked />
+			<label for="toggle-display">Show announcement box</label>
+			<div class="display-target" style="margin-top:0.6rem;border:1px solid #86efac;background:#f0fdf4;padding:0.6rem;border-radius:8px;">
+				This box disappears from layout when the checkbox is unchecked.
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 3 — :checked toggles visibility ──────────────────────── -->
+		<section>
+			<h2>Example 3: Toggle visibility with :checked</h2>
+			<input id="toggle-visibility" type="checkbox" checked />
+			<label for="toggle-visibility">Show middle box (space stays when hidden)</label>
+			<div class="visibility-row" style="margin-top:0.6rem;">
+				<div class="box">A</div>
+				<div class="box ghost">B</div>
+				<div class="box">C</div>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 4 — Overflow ──────────────────────── -->
+		<section>
+			<h2>Example 4: overflow: auto</h2>
+			<div class="overflow-box">
+				Long text inside a fixed-height area can scroll without stretching the whole page.
+				This is useful for chat logs, notes, sidebars, and code snippets.
+				Keep content readable by using enough line-height and padding.
+				If there is not enough room, the browser adds a scrollbar automatically.
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 5 — Opacity ──────────────────────── -->
+		<section>
+			<h2>Example 5: Opacity levels</h2>
+			<div class="row">
+				<div class="pill">opacity: 1</div>
+				<div class="pill op-60">opacity: 0.6</div>
+				<div class="pill op-25">opacity: 0.25</div>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 6 — Cursor ──────────────────────── -->
+		<section>
+			<h2>Example 6: Cursor styles</h2>
+			<div class="row">
+				<button type="button" class="cursor-help">Help cursor</button>
+				<button type="button" class="cursor-pointer">Pointer cursor</button>
+				<button type="button" class="cursor-wait">Wait cursor</button>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 7 — Pointer Events ──────────────────────── -->
+		<section>
+			<h2>Example 7: pointer-events with overlay</h2>
+			<!-- WHY: pointer-events: none lets clicks pass through decorative layers. -->
+			<input id="allow-clicks" type="checkbox" />
+			<label for="allow-clicks">Allow clicking through overlay</label>
+			<div class="pointer-wrap" style="margin-top:0.7rem;">
+				<a class="target-link" href="#result">Try this link</a>
+				<div class="overlay">Overlay blocks clicks</div>
+			</div>
+			<p id="result">If link clicks work, the page jumps to this sentence.</p>
+		</section>
+	</main>
+</body>
+</html>
+

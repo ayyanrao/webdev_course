@@ -1,0 +1,189 @@
+﻿<!--
+╔══════════════════════════════════════════════════════════════╗
+║  FILE    : 25_css_grid.html                                 ║
+║  PHASE   : CSS Layout                                       ║
+║  TOPIC   : CSS Grid Basics + Template Areas                 ║
+║  OPENS   : Open in browser — no server needed               ║
+║  PREREQS : 24_flexbox.html                                  ║
+╚══════════════════════════════════════════════════════════════╝
+
+	WHAT YOU WILL LEARN:
+	- How to define rows and columns with CSS Grid
+	- How named grid areas improve page readability
+	- The difference between auto-fit and auto-fill
+
+	KEY CONCEPT:
+	Grid is a two-dimensional layout system, meaning it controls rows and columns together.
+	You can place items by line numbers or by named template areas.
+	Auto-fit and auto-fill both repeat tracks responsively, but they treat empty tracks differently.
+	Grid is ideal for dashboards, galleries, magazine layouts, and card systems.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>25 - CSS Grid</title>
+	<style>
+		/* ── CONCEPT: Shared page scaffold ─────────────── */
+		/* WHY: Neutral framing helps learners see only the layout change per example. */
+		:root {
+			--bg: #f7f8fc;
+			--surface: #ffffff;
+			--ink: #1f2937;
+			--line: #d7e0ec;
+			--accent: #2563eb;
+		}
+
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			font-family: "Segoe UI", sans-serif;
+			color: var(--ink);
+			background: linear-gradient(180deg, #ecf4ff, var(--bg));
+			line-height: 1.5;
+		}
+
+		main {
+			width: min(100% - 2rem, 1080px);
+			margin: 2rem auto;
+			display: grid;
+			gap: 1rem;
+		}
+
+		.example {
+			background: var(--surface);
+			border: 1px solid var(--line);
+			border-radius: 14px;
+			padding: 1rem;
+		}
+
+		.example h2 { margin-top: 0; }
+
+		.box {
+			background: #dbeafe;
+			border: 1px solid #93c5fd;
+			border-radius: 10px;
+			padding: 0.75rem;
+			text-align: center;
+		}
+
+		/* ── CONCEPT: Basic explicit grid ─────────────── */
+		/* WHY: Start with fixed tracks to understand how grid cells are formed. */
+		.basic-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr 1fr;
+			gap: 0.7rem;
+		}
+
+		/* ── CONCEPT: Named template areas ─────────────── */
+		/* WHY: Area names make complex layout easier to read than raw line numbers. */
+		.areas-grid {
+			display: grid;
+			grid-template-columns: 200px 1fr;
+			grid-template-areas:
+				"header header"
+				"sidebar main"
+				"footer footer";
+			gap: 0.7rem;
+		}
+
+		.a-header { grid-area: header; }
+		.a-sidebar { grid-area: sidebar; }
+		.a-main { grid-area: main; }
+		.a-footer { grid-area: footer; }
+
+		/* ── CONCEPT: Auto-fit card layout ─────────────── */
+		/* WHY: auto-fit collapses empty tracks so cards stretch naturally. */
+		.auto-fit-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+			gap: 0.7rem;
+		}
+
+		/* ── CONCEPT: Auto-fill magazine layout ─────────────── */
+		/* WHY: auto-fill keeps empty tracks, useful when preserving column rhythm matters. */
+		.magazine-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+			grid-auto-rows: 100px;
+			gap: 0.7rem;
+		}
+
+		.magazine-grid article {
+			background: #e0f2fe;
+			border: 1px solid #7dd3fc;
+			border-radius: 10px;
+			padding: 0.6rem;
+		}
+
+		.span-2x { grid-column: span 2; }
+		.span-2y { grid-row: span 2; }
+	</style>
+</head>
+<body>
+	<!-- ── SECTION: Lesson Intro ──────────────────────── -->
+	<main>
+		<section class="example">
+			<h1>CSS Grid in Practical Steps</h1>
+			<p>
+				These examples move from simple columns to real-world patterns like page areas and magazine blocks.
+			</p>
+		</section>
+
+		<!-- ── SECTION: Example 1 ──────────────────────── -->
+		<section class="example">
+			<h2>Example 1: Three Equal Columns</h2>
+			<p>WHY: this is the fastest way to see rows and columns working together.</p>
+			<div class="basic-grid">
+				<div class="box">1</div>
+				<div class="box">2</div>
+				<div class="box">3</div>
+				<div class="box">4</div>
+				<div class="box">5</div>
+				<div class="box">6</div>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 2 ──────────────────────── -->
+		<section class="example">
+			<h2>Example 2: Named Template Areas</h2>
+			<p>WHY: named areas reduce layout confusion when sections grow in complexity.</p>
+			<div class="areas-grid">
+				<div class="box a-header">Header</div>
+				<div class="box a-sidebar">Sidebar</div>
+				<div class="box a-main">Main Content</div>
+				<div class="box a-footer">Footer</div>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 3 ──────────────────────── -->
+		<section class="example">
+			<h2>Example 3: Auto-fit Product Cards</h2>
+			<p>WHY: auto-fit expands filled columns and keeps cards wide enough to read.</p>
+			<div class="auto-fit-grid">
+				<div class="box">Card A</div>
+				<div class="box">Card B</div>
+				<div class="box">Card C</div>
+				<div class="box">Card D</div>
+				<div class="box">Card E</div>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 4 ──────────────────────── -->
+		<section class="example">
+			<h2>Example 4: Auto-fill Magazine Rhythm</h2>
+			<p>WHY: auto-fill keeps the column pattern, which can help magazine-like composition.</p>
+			<div class="magazine-grid">
+				<article class="span-2x">Wide Story</article>
+				<article>Short Note</article>
+				<article class="span-2y">Tall Feature</article>
+				<article>Interview</article>
+				<article>Review</article>
+				<article>Opinion</article>
+			</div>
+		</section>
+	</main>
+</body>
+</html>
+

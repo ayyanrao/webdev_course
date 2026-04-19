@@ -1,0 +1,98 @@
+﻿<!--
+FILE: 08_semantic_html5.html
+PHASE: 01_html_basics
+TOPIC: Semantic HTML5 Landmarks
+OPENS: Browser as a semantic structure demonstration
+PREREQS: 01_bare_minimum.html through 07_forms_basic.html
+
+WHAT YOU WILL LEARN:
+- Why semantic elements communicate meaning beyond appearance.
+- How to use header, nav, main, section, article, aside, and footer.
+- How landmarks improve keyboard and assistive navigation.
+- How to combine semantic structure with clear content hierarchy.
+
+KEY CONCEPT:
+Semantic HTML describes intent. When structure matches meaning, pages become easier
+to navigate, maintain, and interpret by both users and machines.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- ── SECTION: core metadata ──────────────────────── -->
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>HTML Basics 08 - Semantic HTML5</title>
+</head>
+<body>
+	<!-- ── SECTION: example 1 semantic header and nav ──────────────────────── -->
+	<!-- WHAT: header introduces the page and nav provides major links. -->
+	<!-- WHY: Landmarks help users orient themselves quickly. -->
+	<!-- HOW: Keep global navigation links grouped inside nav. -->
+	<header>
+		<h1>Lesson 08: Semantic HTML5</h1>
+		<p>This page demonstrates semantic structure using practical examples.</p>
+		<nav aria-label="Primary navigation">
+			<ul>
+				<li><a href="#example-article">Article</a></li>
+				<li><a href="#example-section">Section</a></li>
+				<li><a href="#example-aside">Aside</a></li>
+				<li><a href="#example-footer">Footer</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<!-- ── SECTION: main landmark with semantic examples ──────────────────────── -->
+	<main>
+		<section id="example-article">
+			<h2>Example 2: Article element</h2>
+			<article>
+				<h3>Independent article content</h3>
+				<p>This article could stand alone if shared outside this page.</p>
+				<p>It has its own heading and complete, self-contained context.</p>
+			</article>
+		</section>
+
+		<section id="example-section">
+			<h2>Example 3: Section grouping</h2>
+			<p>A section groups related content under one thematic heading.</p>
+			<p>Use sections when content belongs together but is not a standalone article.</p>
+		</section>
+
+		<section>
+			<h2>Example 4: Time and address in context</h2>
+			<p>Next live session starts at <time datetime="2026-04-10T18:00">6:00 PM on April 10, 2026</time>.</p>
+			<address>
+				HTML Learning Center<br>
+				123 Semantic Street<br>
+				Webtown
+			</address>
+		</section>
+
+		<aside id="example-aside">
+			<h2>Example 5: Aside content</h2>
+			<p>This aside contains supporting notes that are related but not central.</p>
+			<p>Asides often hold tips, glossary terms, or related links.</p>
+		</aside>
+
+		<section>
+			<h2>Example 6: Combining multiple semantic elements</h2>
+			<article>
+				<header>
+					<h3>Mini Post Header</h3>
+					<p>Published by Course Team</p>
+				</header>
+				<p>Semantic nesting works when each element keeps its intended meaning.</p>
+				<footer>
+					<p>Article footer note: reviewed for accessibility.</p>
+				</footer>
+			</article>
+		</section>
+	</main>
+
+	<!-- ── SECTION: example 7 page footer ──────────────────────── -->
+	<footer id="example-footer">
+		<p>End of semantic HTML lesson. Landmarks now describe this whole page clearly.</p>
+	</footer>
+</body>
+</html>
+

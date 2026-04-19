@@ -1,0 +1,300 @@
+﻿<!doctype html>
+<html lang="en" id="top">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>20 Positioning | CSS Introduction</title>
+	<style>
+		/* ── CONCEPT: Base page styles ─────────────── */
+		:root {
+			--bg: #f4f8ff;
+			--paper: #ffffff;
+			--ink: #1f2937;
+			--line: #d0dbeb;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: "Segoe UI", sans-serif;
+			background: linear-gradient(180deg, #eef4fd, #f8fbff);
+			color: var(--ink);
+			line-height: 1.5;
+		}
+
+		main {
+			max-width: 1020px;
+			margin: 0 auto;
+			padding: 1rem;
+		}
+
+		section {
+			background: var(--paper);
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			padding: 1rem;
+			margin-bottom: 1rem;
+		}
+
+		.demo {
+			border: 1px dashed #b9cadf;
+			border-radius: 10px;
+			padding: 0.8rem;
+			background: #fbfdff;
+		}
+
+		/* ── CONCEPT: static, relative, absolute ─────────────── */
+		.static-box {
+			position: static;
+			background: #e2e8f0;
+			padding: 0.5rem;
+			border-radius: 8px;
+		}
+
+		.relative-box {
+			position: relative;
+			top: 10px;
+			left: 16px;
+			background: #dbeafe;
+			padding: 0.5rem;
+			border-radius: 8px;
+			width: 220px;
+		}
+
+		.anchor {
+			position: relative;
+			height: 120px;
+			background: #fef9c3;
+			border: 1px solid #fde047;
+			border-radius: 8px;
+		}
+
+		.abs-badge {
+			position: absolute;
+			top: 8px;
+			right: 8px;
+			background: #b91c1c;
+			color: #fff;
+			padding: 0.25rem 0.5rem;
+			border-radius: 999px;
+			font-size: 0.8rem;
+		}
+
+		/* ── CONCEPT: fixed and sticky ─────────────── */
+		.fixed-note {
+			position: fixed;
+			top: 10px;
+			right: 10px;
+			background: #0f766e;
+			color: #ffffff;
+			padding: 0.45rem 0.65rem;
+			border-radius: 8px;
+			border: 1px solid #0d5f59;
+			font-size: 0.85rem;
+			z-index: 1000;
+		}
+
+		.sticky-wrap {
+			border: 1px solid #c7d8ea;
+			border-radius: 8px;
+			max-height: 170px;
+			overflow: auto;
+			padding: 0.5rem;
+			background: #f8fbff;
+		}
+
+		.sticky-head {
+			position: sticky;
+			top: 0;
+			background: #bfdbfe;
+			padding: 0.35rem;
+			border-radius: 6px;
+			border: 1px solid #93c5fd;
+		}
+
+		/* ── CONCEPT: z-index layering ─────────────── */
+		.stack {
+			position: relative;
+			height: 140px;
+		}
+
+		.layer {
+			position: absolute;
+			width: 160px;
+			height: 90px;
+			border-radius: 10px;
+			display: grid;
+			place-items: center;
+			color: #fff;
+			font-weight: 700;
+		}
+
+		.layer-a {
+			left: 10px;
+			top: 16px;
+			background: #0284c7;
+			z-index: 1;
+		}
+
+		.layer-b {
+			left: 70px;
+			top: 34px;
+			background: #7c3aed;
+			z-index: 3;
+		}
+
+		.layer-c {
+			left: 130px;
+			top: 50px;
+			background: #f97316;
+			z-index: 2;
+		}
+
+		/* ── CONCEPT: Tooltip with absolute positioning ─────────────── */
+		.tip-btn {
+			position: relative;
+			display: inline-block;
+			border: 1px solid #94a3b8;
+			background: #fff;
+			padding: 0.45rem 0.75rem;
+			border-radius: 8px;
+			cursor: help;
+		}
+
+		.tip-text {
+			position: absolute;
+			left: 50%;
+			bottom: calc(100% + 8px);
+			transform: translateX(-50%);
+			width: 210px;
+			background: #0f172a;
+			color: #fff;
+			padding: 0.45rem;
+			border-radius: 8px;
+			opacity: 0;
+			pointer-events: none;
+		}
+
+		.tip-btn:hover .tip-text {
+			opacity: 1;
+		}
+
+		.back-top {
+			position: fixed;
+			bottom: 12px;
+			right: 12px;
+			text-decoration: none;
+			background: #111827;
+			color: #fff;
+			padding: 0.55rem 0.7rem;
+			border-radius: 999px;
+			border: 1px solid #1f2937;
+			z-index: 1001;
+		}
+	</style>
+</head>
+<body>
+	<!--
+	╔══════════════════════════════════════════════════════════════╗
+	║  FILE    : 20_positioning.html                               ║
+	║  PHASE   : CSS Introduction                                  ║
+	║  TOPIC   : Positioning and Stacking                          ║
+	║  OPENS   : Open in browser — no server needed                ║
+	║  PREREQS : Display and box model basics                      ║
+	╚══════════════════════════════════════════════════════════════╝
+
+		WHAT YOU WILL LEARN:
+		- How static, relative, absolute, fixed, and sticky behave
+		- How z-index controls overlap order
+		- How common UI pieces like tooltips and back-to-top buttons are positioned
+
+		KEY CONCEPT:
+		Positioning changes where elements are placed and how they interact with layout flow.
+		relative keeps an element in flow but allows visual offset.
+		absolute and fixed remove elements from normal flow.
+		sticky behaves like relative until a scroll threshold is reached.
+	-->
+
+	<div class="fixed-note">Fixed note: I stay in the corner while scrolling.</div>
+
+	<main>
+		<!-- ── SECTION: Lesson Header ──────────────────────── -->
+		<section>
+			<h1>Lesson 20: Positioning</h1>
+			<p>Scroll this page to observe fixed and sticky elements in action.</p>
+		</section>
+
+		<!-- ── SECTION: Example 1 — Static ──────────────────────── -->
+		<section>
+			<h2>Example 1: position: static</h2>
+			<div class="demo">
+				<div class="static-box">Static is the default position mode.</div>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 2 — Relative ──────────────────────── -->
+		<section>
+			<h2>Example 2: position: relative</h2>
+			<div class="demo">
+				<div class="relative-box">This box is offset with top/left but keeps its original space.</div>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 3 — Absolute inside Relative ──────────────────────── -->
+		<section>
+			<h2>Example 3: position: absolute inside a relative container</h2>
+			<div class="anchor">
+				<span class="abs-badge">ABS</span>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 4 — Sticky ──────────────────────── -->
+		<section>
+			<h2>Example 4: position: sticky</h2>
+			<div class="sticky-wrap">
+				<h3 class="sticky-head">Sticky heading in this scroll area</h3>
+				<p>Scroll inside this box: the heading sticks to the top edge.</p>
+				<p>Sticky is useful for section labels, table headers, and local navigation.</p>
+				<p>It behaves like normal flow content until it reaches the top threshold.</p>
+				<p>Then it stays pinned until the container is done scrolling.</p>
+				<p>This keeps context visible while reading long content.</p>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 5 — Z-Index and Stacking ──────────────────────── -->
+		<section>
+			<h2>Example 5: z-index order</h2>
+			<div class="stack">
+				<div class="layer layer-a">z-index 1</div>
+				<div class="layer layer-b">z-index 3</div>
+				<div class="layer layer-c">z-index 2</div>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 6 — Tooltip ──────────────────────── -->
+		<section>
+			<!-- WHY: Tooltips often use absolute positioning anchored to a trigger. -->
+			<h2>Example 6: CSS Tooltip</h2>
+			<button type="button" class="tip-btn">
+				Hover for tip
+				<span class="tip-text">A tooltip is absolutely positioned relative to the button.</span>
+			</button>
+		</section>
+
+		<!-- ── SECTION: Example 7 — Scroll Space for Fixed/Back-to-Top ──────────────────────── -->
+		<section>
+			<h2>Example 7: Extra content to test scrolling</h2>
+			<p>This section adds vertical space so you can test fixed and back-to-top controls.</p>
+			<p>Keep scrolling a bit, then use the floating Top button in the lower-right corner.</p>
+			<p>Positioning techniques become easier to understand when you see them during real scroll behavior.</p>
+			<p>Try resizing the browser to see how positioned elements react.</p>
+		</section>
+	</main>
+
+	<a class="back-top" href="#top">Top</a>
+</body>
+</html>
+

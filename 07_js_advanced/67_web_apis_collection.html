@@ -1,0 +1,158 @@
+﻿<!--
+    Author: GitHub Copilot
+    Date: 2026-04-19
+    Description: Advanced JavaScript concepts: A collection of modern Web APIs.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Advanced: Web APIs Collection</title>
+    <style>
+        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; line-height: 1.8; color: #333; max-width: 900px; margin: 20px auto; padding: 0 20px; background-color: #fdfdfd; }
+        h1, h2 { color: #1a253c; border-bottom: 2px solid #e0e0e0; padding-bottom: 10px; }
+        .api-section { background-color: #f8f9fa; border: 1px solid #e9ecef; padding: 25px; border-radius: 8px; margin-top: 25px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        button { background-color: #007bff; color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; transition: background-color 0.3s ease; margin-right: 10px; }
+        button:hover { background-color: #0056b3; }
+        .output { margin-top: 15px; font-family: 'Fira Code', monospace; background-color: #e9ecef; padding: 15px; border-radius: 5px; white-space: pre-wrap; word-wrap: break-word; }
+        #intersection-observer-demo { padding-top: 100vh; padding-bottom: 100vh; text-align: center; } /* For scrolling */
+        #observer-box { width: 200px; height: 200px; background-color: #dc3545; color: white; display: flex; justify-content: center; align-items: center; font-size: 1.2em; margin: 0 auto; transition: background-color 0.5s, transform 0.5s; }
+        #observer-box.is-intersecting { background-color: #28a745; transform: scale(1.1) rotate(5deg); }
+    </style>
+</head>
+<body>
+
+    <h1>A Collection of Modern Web APIs</h1>
+    <p>Browsers provide a rich set of APIs that allow web pages to interact with the underlying system, hardware, and other browser features.</p>
+
+    <!-- Geolocation API -->
+    <section class="api-section">
+        <h2>1. Geolocation API</h2>
+        <p>Accesses the user's geographical position. The user must grant permission for this to work.</p>
+        <button id="getLocationBtn">Get My Location</button>
+        <div id="locationOutput" class="output">Location data will appear here...</div>
+    </section>
+
+    <!-- Clipboard API -->
+    <section class="api-section">
+        <h2>2. Clipboard API</h2>
+        <p>Provides an easy, asynchronous way to read from and write to the system clipboard. It's more secure and powerful than the old `document.execCommand()`.</p>
+        <button id="copyTextBtn">Copy "Hello, Clipboard!"</button>
+        <button id="pasteTextBtn">Paste from Clipboard</button>
+        <div id="clipboardOutput" class="output">Clipboard actions will be reflected here...</div>
+    </section>
+
+    <!-- Fetch API (already covered, but good to mention) -->
+    <section class="api-section">
+        <h2>3. Fetch API</h2>
+        <p>The modern standard for making network requests. It's promise-based, flexible, and replaces `XMLHttpRequest`.</p>
+        <button id="fetchDataBtn">Fetch Random User</button>
+        <div id="fetchOutput" class="output">Fetched data will appear here...</div>
+    </section>
+
+    <!-- Intersection Observer API -->
+    <section class="api-section">
+        <h2>4. Intersection Observer API</h2>
+        <p>Efficiently detects when an element enters or exits the viewport. Perfect for lazy loading images, infinite scrolling, and triggering animations.</p>
+        <p style="text-align: center; font-weight: bold;">Scroll down to see it in action!</p>
+        <div id="intersection-observer-demo">
+            <div id="observer-box">
+                <span>I'm being observed!</span>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // --- 1. GEOLOCATION API ---
+        const getLocationBtn = document.getElementById('getLocationBtn');
+        const locationOutput = document.getElementById('locationOutput');
+
+        getLocationBtn.addEventListener('click', () => {
+            if ('geolocation' in navigator) {
+                locationOutput.textContent = 'Requesting location...';
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const { latitude, longitude } = position.coords;
+                        locationOutput.textContent = `Latitude: ${latitude.toFixed(4)}\nLongitude: ${longitude.toFixed(4)}`;
+                    },
+                    (error) => {
+                        locationOutput.textContent = `Error: ${error.message}`;
+                    }
+                );
+            } else {
+                locationOutput.textContent = 'Geolocation is not supported by your browser.';
+            }
+        });
+
+        // --- 2. CLIPBOARD API ---
+        const copyTextBtn = document.getElementById('copyTextBtn');
+        const pasteTextBtn = document.getElementById('pasteTextBtn');
+        const clipboardOutput = document.getElementById('clipboardOutput');
+
+        copyTextBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText('Hello, Clipboard!');
+                clipboardOutput.textContent = 'Copied "Hello, Clipboard!" to clipboard.';
+            } catch (err) {
+                clipboardOutput.textContent = `Failed to copy: ${err}`;
+            }
+        });
+
+        pasteTextBtn.addEventListener('click', async () => {
+            try {
+                const text = await navigator.clipboard.readText();
+                clipboardOutput.textContent = `Pasted from clipboard:\n\n"${text}"`;
+            } catch (err) {
+                clipboardOutput.textContent = `Failed to paste: ${err}`;
+            }
+        });
+
+        // --- 3. FETCH API ---
+        const fetchDataBtn = document.getElementById('fetchDataBtn');
+        const fetchOutput = document.getElementById('fetchOutput');
+
+        fetchDataBtn.addEventListener('click', async () => {
+            fetchOutput.textContent = 'Fetching...';
+            try {
+                const response = await fetch('https://randomuser.me/api/');
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const data = await response.json();
+                const user = data.results[0];
+                fetchOutput.textContent = `Fetched User:\nName: ${user.name.first} ${user.name.last}\nEmail: ${user.email}`;
+            } catch (e) {
+                fetchOutput.textContent = `Fetch error: ${e.message}`;
+            }
+        });
+
+        // --- 4. INTERSECTION OBSERVER API ---
+        const observerBox = document.getElementById('observer-box');
+
+        const options = {
+            root: null, // null means the viewport
+            threshold: 0.5, // 0.5 means 50% of the element must be visible
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Element is in view
+                    observerBox.classList.add('is-intersecting');
+                    observerBox.querySelector('span').textContent = 'I am in view!';
+                } else {
+                    // Element is out of view
+                    observerBox.classList.remove('is-intersecting');
+                    observerBox.querySelector('span').textContent = 'I am out of view!';
+                }
+            });
+        }, options);
+
+        // Start observing the target element
+        observer.observe(observerBox);
+    </script>
+
+</body>
+</html>
+
+

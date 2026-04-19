@@ -1,0 +1,148 @@
+﻿<!--
+FILE: 07_forms_basic.html
+PHASE: 01_html_basics
+TOPIC: Basic HTML Forms
+OPENS: Browser as an input controls practice page
+PREREQS: 01_bare_minimum.html, 05_lists_ordered_unordered.html
+
+WHAT YOU WILL LEARN:
+- How form, label, and input work together.
+- Why id and for links improve accessibility.
+- How to use common controls: text, email, select, textarea, and buttons.
+- How fieldset and legend group related form fields.
+
+KEY CONCEPT:
+Forms collect user input. Clear labels, meaningful names, and logical grouping
+make forms easier to complete and easier to process on the server side.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- ── SECTION: core metadata ──────────────────────── -->
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>HTML Basics 07 - Basic Forms</title>
+</head>
+<body>
+	<!-- ── SECTION: lesson intro ──────────────────────── -->
+	<header>
+		<h1>Lesson 07: Basic Forms</h1>
+		<p>Try each form example to understand how different controls behave.</p>
+	</header>
+
+	<!-- ── SECTION: example 1 text input pair ──────────────────────── -->
+	<!-- WHAT: label for links visible text to an input id. -->
+	<!-- WHY: Clicking the label focuses the field and helps accessibility. -->
+	<!-- HOW: Match label for="name" with input id="name" exactly. -->
+	<section>
+		<h2>Example 1: Name form</h2>
+		<form action="#" method="post">
+			<p>
+				<label for="full-name">Full Name</label>
+				<input id="full-name" name="fullName" type="text" required="required">
+			</p>
+			<p>
+				<button type="submit">Submit Name</button>
+			</p>
+		</form>
+	</section>
+
+	<!-- ── SECTION: example 2 email and password fields ──────────────────────── -->
+	<section>
+		<h2>Example 2: Login form</h2>
+		<form action="#" method="post">
+			<p>
+				<label for="login-email">Email</label>
+				<input id="login-email" name="email" type="email" placeholder="you@example.com" required="required">
+			</p>
+			<p>
+				<label for="login-password">Password</label>
+				<input id="login-password" name="password" type="password" minlength="8" required="required">
+			</p>
+			<p>
+				<button type="submit">Log In</button>
+			</p>
+		</form>
+	</section>
+
+	<!-- ── SECTION: example 3 select and option ──────────────────────── -->
+	<section>
+		<h2>Example 3: Select dropdown</h2>
+		<form action="#" method="get">
+			<p>
+				<label for="course-level">Choose your level</label>
+				<select id="course-level" name="level">
+					<option value="beginner">Beginner</option>
+					<option value="intermediate">Intermediate</option>
+					<option value="advanced">Advanced</option>
+				</select>
+			</p>
+			<p>
+				<button type="submit">Save Level</button>
+			</p>
+		</form>
+	</section>
+
+	<!-- ── SECTION: example 4 radio button group ──────────────────────── -->
+	<section>
+		<h2>Example 4: Radio options</h2>
+		<form action="#" method="post">
+			<fieldset>
+				<legend>Preferred class time</legend>
+				<p>
+					<input id="time-morning" name="classTime" type="radio" value="morning">
+					<label for="time-morning">Morning</label>
+				</p>
+				<p>
+					<input id="time-evening" name="classTime" type="radio" value="evening">
+					<label for="time-evening">Evening</label>
+				</p>
+			</fieldset>
+			<p>
+				<button type="submit">Choose Time</button>
+			</p>
+		</form>
+	</section>
+
+	<!-- ── SECTION: example 5 checkboxes and textarea ──────────────────────── -->
+	<section>
+		<h2>Example 5: Interests and feedback</h2>
+		<form action="#" method="post">
+			<p>
+				<input id="interest-html" name="interestHtml" type="checkbox" value="yes">
+				<label for="interest-html">I want more HTML exercises</label>
+			</p>
+			<p>
+				<input id="interest-projects" name="interestProjects" type="checkbox" value="yes">
+				<label for="interest-projects">I want mini projects</label>
+			</p>
+			<p>
+				<label for="feedback-text">Feedback</label><br>
+				<textarea id="feedback-text" name="feedback" rows="4" cols="40" placeholder="Share your thoughts"></textarea>
+			</p>
+			<p>
+				<button type="submit">Send Feedback</button>
+			</p>
+		</form>
+	</section>
+
+	<!-- ── SECTION: example 6 date and number fields ──────────────────────── -->
+	<section>
+		<h2>Example 6: Date and quantity inputs</h2>
+		<form action="#" method="post">
+			<p>
+				<label for="start-date">Start Date</label>
+				<input id="start-date" name="startDate" type="date">
+			</p>
+			<p>
+				<label for="seat-count">Seat Count</label>
+				<input id="seat-count" name="seatCount" type="number" min="1" max="30" value="1">
+			</p>
+			<p>
+				<button type="submit">Reserve Seat</button>
+			</p>
+		</form>
+	</section>
+</body>
+</html>
+

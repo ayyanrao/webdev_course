@@ -1,0 +1,247 @@
+﻿<!--
+    FILE: 52_forms_validation_js.html
+    PROJECT: Web Dev Course
+    AUTHOR: GitHub Copilot
+    DATE: 2026-04-19
+    DESCRIPTION: A complete example of client-side form validation using JavaScript.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Form Validation</title>
+    <style>
+        /* CSS SECTION */
+        /* WHAT: Styling for a registration form and its validation states. */
+        /* WHY: To provide clear, immediate visual feedback to the user about input errors or success. */
+        /* HOW: Using classes for error/success states on inputs and messages, and a clean layout for the form. */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+            background-color: #f4f4f9;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .form-container {
+            max-width: 500px;
+            width: 100%;
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #22c55e;
+            padding-bottom: 10px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Important for padding and width */
+        }
+        /* Style for invalid inputs */
+        .form-group input.error {
+            border-color: #ef4444;
+            background-color: #fee2e2;
+        }
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 5px;
+            display: none; /* Hidden by default */
+        }
+        .form-group input.error + .error-message {
+            display: block; /* Shown when input has .error class */
+        }
+        #terms-group {
+            display: flex;
+            align-items: center;
+        }
+        #terms-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+        button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: #fff;
+            background-color: #22c55e;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0 4px #15803d;
+            transition: all 0.2s ease-in-out;
+            margin-top: 1rem;
+        }
+        button[type="submit"]:hover { background-color: #16a34a; }
+        button[type="submit"]:active {
+            box-shadow: 0 2px #15803d;
+            transform: translateY(2px);
+        }
+        #form-summary {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 1rem;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        #form-summary.success { background-color: #dcfce7; color: #16a34a; }
+        #form-summary.error { background-color: #fee2e2; color: #ef4444; }
+    </style>
+</head>
+<body>
+
+    <!-- HTML SECTION -->
+    <div class="form-container">
+        <h1>Create Account</h1>
+        <!-- The `novalidate` attribute prevents default browser validation, so we can control it with JS -->
+        <form id="signup-form" novalidate>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username">
+                <div class="error-message" id="username-error">Username must be at least 3 characters long.</div>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email">
+                <div class="error-message" id="email-error">Please enter a valid email address.</div>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password">
+                <div class="error-message" id="password-error">Password must be at least 8 characters long.</div>
+            </div>
+            <div class="form-group">
+                <label for="password-confirm">Confirm Password</label>
+                <input type="password" id="password-confirm" name="password-confirm">
+                <div class="error-message" id="password-confirm-error">Passwords do not match.</div>
+            </div>
+            <div class="form-group" id="terms-group">
+                <input type="checkbox" id="terms" name="terms">
+                <label for="terms">I agree to the Terms and Conditions</label>
+                <div class="error-message" id="terms-error">You must agree to the terms.</div>
+            </div>
+            <button type="submit">Sign Up</button>
+            <div id="form-summary"></div>
+        </form>
+    </div>
+
+    <!-- JAVASCRIPT SECTION -->
+    <script>
+        // WHAT: Script for client-side form validation.
+        // WHY: To provide immediate feedback to users, improving user experience and data quality before it's sent to a server.
+        // HOW: By listening to the form's 'submit' event, preventing the default submission, and running a series of validation checks.
+
+        const form = document.getElementById('signup-form');
+        const username = document.getElementById('username');
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+        const passwordConfirm = document.getElementById('password-confirm');
+        const terms = document.getElementById('terms');
+        const formSummary = document.getElementById('form-summary');
+
+        // WHAT: Listen for the 'submit' event on the form.
+        form.addEventListener('submit', function(event) {
+            // WHAT: Prevent the default form submission behavior.
+            // WHY: This is CRUCIAL. It stops the browser from reloading the page, allowing our script to take control.
+            event.preventDefault();
+            
+            // Run all validation checks
+            const isUsernameValid = validateUsername();
+            const isEmailValid = validateEmail();
+            const isPasswordValid = validatePassword();
+            const isPasswordConfirmValid = validatePasswordConfirm();
+            const areTermsAccepted = validateTerms();
+
+            // If all checks pass, show success message. Otherwise, show an error.
+            if (isUsernameValid && isEmailValid && isPasswordValid && isPasswordConfirmValid && areTermsAccepted) {
+                formSummary.textContent = 'Success! Your account has been created.';
+                formSummary.className = 'success';
+                console.log('Form Submitted Successfully:', {
+                    username: username.value,
+                    email: email.value
+                });
+                // In a real application, you would now send the data to a server using fetch().
+            } else {
+                formSummary.textContent = 'Please correct the errors above.';
+                formSummary.className = 'error';
+                console.log('Form validation failed.');
+            }
+        });
+
+        // --- Validation Helper Functions ---
+
+        function setError(inputElement, isError) {
+            if (isError) {
+                inputElement.classList.add('error');
+            } else {
+                inputElement.classList.remove('error');
+            }
+        }
+
+        function validateUsername() {
+            const isValid = username.value.trim().length >= 3;
+            setError(username, !isValid);
+            return isValid;
+        }
+
+        function validateEmail() {
+            // A simple regex for email validation.
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const isValid = emailRegex.test(email.value.trim());
+            setError(email, !isValid);
+            return isValid;
+        }
+
+        function validatePassword() {
+            const isValid = password.value.length >= 8;
+            setError(password, !isValid);
+            return isValid;
+        }
+
+        function validatePasswordConfirm() {
+            const isValid = passwordConfirm.value === password.value && passwordConfirm.value.length > 0;
+            setError(passwordConfirm, !isValid);
+            return isValid;
+        }
+        
+        function validateTerms() {
+            const isValid = terms.checked;
+            // A bit different for checkbox, we can show error on the label or a dedicated div
+            document.getElementById('terms-error').style.display = isValid ? 'none' : 'block';
+            return isValid;
+        }
+
+        // Bonus: Real-time validation on input blur (when user clicks away)
+        username.addEventListener('blur', validateUsername);
+        email.addEventListener('blur', validateEmail);
+        password.addEventListener('blur', validatePassword);
+        passwordConfirm.addEventListener('blur', validatePasswordConfirm);
+
+        console.log("Form Validation script loaded.");
+    </script>
+
+</body>
+</html>
+
+

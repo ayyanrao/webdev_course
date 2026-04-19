@@ -1,0 +1,224 @@
+﻿<!--
+FILE: 29_transitions_hover.html
+PHASE: 3
+TOPIC: CSS Transitions & Hover Effects
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Transitions and Hover Effects</title>
+    <style>
+        /* WHAT: Basic styles for the page */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            color: #0056b3;
+            margin: 0;
+        }
+
+        h2 {
+            color: #0056b3;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-top: 2rem;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .example-box {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            min-height: 120px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .transition-base {
+            width: 100px;
+            height: 100px;
+            background-color: #007bff;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* --- EXAMPLES --- */
+
+        /*
+            WHAT: CSS Transitions
+            WHY: To create smooth, gradual animations between an element's different states (e.g., default and :hover). This makes UI changes feel more natural and less abrupt.
+            HOW: The `transition` property is a shorthand for `transition-property`, `transition-duration`, `transition-timing-function`, and `transition-delay`.
+        */
+
+        /* Example 1: Simple Background Color Transition */
+        .transition-color {
+            /* Shorthand: property duration */
+            transition: background-color 0.4s;
+        }
+
+        .transition-color:hover {
+            background-color: #ff4136; /* Red */
+        }
+
+        /* Example 2: Width and Easing Function */
+        .transition-width {
+            /* Shorthand: property duration timing-function */
+            transition: width 0.5s ease-in-out;
+        }
+
+        .transition-width:hover {
+            width: 200px;
+        }
+
+        /* Example 3: Multiple Properties and Delay */
+        .transition-multiple {
+            /* property1 duration1, property2 duration2 */
+            transition: background-color 0.3s, transform 0.5s, border-radius 0.8s;
+        }
+
+        .transition-multiple:hover {
+            background-color: #2ecc40; /* Green */
+            transform: rotate(45deg);
+            border-radius: 50%;
+        }
+
+        /* Example 4: Using 'all' and a Delay */
+        .transition-all-delay {
+            background-color: #ff851b; /* Orange */
+            /* property duration timing-function delay */
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s;
+        }
+
+        .transition-all-delay:hover {
+            background-color: #b10dc9; /* Purple */
+            transform: scale(1.2);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Example 5: Opacity Transition for Fade Effect */
+        .transition-opacity {
+            background-color: #001f3f; /* Navy */
+            transition: opacity 0.7s;
+        }
+
+        .transition-opacity:hover {
+            opacity: 0.3;
+        }
+
+        /* Example 6: Button with Combined Effects */
+        .pretty-button {
+            width: 150px;
+            height: 50px;
+            border: none;
+            background-color: #39cccc; /* Teal */
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .pretty-button:hover {
+            background-color: #3d9970; /* Olive */
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>CSS Transitions & Hover Effects</h1>
+        <p>Learn how to create smooth animations on state changes like hovering.</p>
+    </header>
+
+    <div class="container">
+        <h2>WHAT/WHY/HOW</h2>
+        <p><strong>WHAT:</strong> CSS Transitions allow property changes in CSS values to occur smoothly over a specified duration.</p>
+        <p><strong>WHY:</strong> They provide a way to animate changes, making user interactions feel more dynamic and polished without JavaScript. Sudden changes can be jarring; transitions make them feel natural.</p>
+        <p><strong>HOW:</strong> Use the <code>transition</code> property on an element to specify which CSS properties should be animated, for how long, with what timing function, and after what delay. The transition is triggered when the property's value changes (e.g., on <code>:hover</code>).</p>
+    </div>
+
+    <div class="container">
+        <h2>1. Simple Background Color Transition</h2>
+        <p>The most basic transition. Hover over the box to see its color change smoothly over 0.4 seconds.</p>
+        <div class="example-box">
+            <div class="transition-base transition-color">Color</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>2. Width Transition with Easing</h2>
+        <p>This box's width will expand on hover. The <code>ease-in-out</code> timing function makes the animation start and end slowly.</p>
+        <div class="example-box">
+            <div class="transition-base transition-width">Width</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>3. Transitioning Multiple Properties</h2>
+        <p>You can transition multiple properties at once, each with its own duration. Here, color, rotation, and border-radius all animate differently.</p>
+        <div class="example-box">
+            <div class="transition-base transition-multiple">Multi</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>4. Using 'all' with a Delay and Custom Timing</h2>
+        <p>The <code>all</code> keyword applies the transition to any property that changes. This example also includes a 0.2s delay before starting and a "bouncy" <code>cubic-bezier</code> timing function.</p>
+        <div class="example-box">
+            <div class="transition-base transition-all-delay">All</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>5. Opacity Fade Effect</h2>
+        <p>Transitions are great for fading elements in or out. Here, the box becomes semi-transparent on hover.</p>
+        <div class="example-box">
+            <div class="transition-base transition-opacity">Opacity</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>6. Polished Button Example</h2>
+        <p>Combining transitions for background color, transform (to lift it up), and box-shadow creates a professional-looking button effect.</p>
+        <div class="example-box">
+            <button class="pretty-button">Hover Me</button>
+        </div>
+    </div>
+
+</body>
+</html>
+

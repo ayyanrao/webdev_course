@@ -1,0 +1,249 @@
+﻿<!--
+╔══════════════════════════════════════════════════════════════╗
+║  FILE    : 27_pseudo_classes.html                           ║
+║  PHASE   : CSS Layout                                       ║
+║  TOPIC   : Pseudo-classes (:hover, :focus, :checked, :has)  ║
+║  OPENS   : Open in browser — no server needed               ║
+║  PREREQS : 26_responsive_media_queries.html                 ║
+╚══════════════════════════════════════════════════════════════╝
+
+	WHAT YOU WILL LEARN:
+	- How pseudo-classes style states without JavaScript
+	- How to build an accordion using :checked
+	- How :has can style a parent based on child state
+
+	KEY CONCEPT:
+	Pseudo-classes target a temporary state such as hover, focus, checked, invalid, or first-child.
+	They are powerful for interaction and validation behavior with pure CSS.
+	The :has selector lets a parent react to what is inside it.
+	This improves expressive styling while keeping HTML and CSS readable.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>27 - Pseudo-classes</title>
+	<style>
+		/* ── CONCEPT: Core page shell ─────────────── */
+		/* WHY: Strong defaults make state changes easier to notice. */
+		:root {
+			--bg: #f8fafc;
+			--surface: #ffffff;
+			--ink: #1f2937;
+			--line: #d7deea;
+			--accent: #2563eb;
+		}
+
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			font-family: "Segoe UI", sans-serif;
+			color: var(--ink);
+			background: linear-gradient(180deg, #eef2ff, var(--bg));
+			line-height: 1.5;
+		}
+
+		main {
+			width: min(100% - 2rem, 1000px);
+			margin: 2rem auto;
+			display: grid;
+			gap: 1rem;
+		}
+
+		.example {
+			background: var(--surface);
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			padding: 1rem;
+		}
+
+		/* ── CONCEPT: Link/button states ─────────────── */
+		/* WHY: Users need visual feedback for hover, focus, and active states. */
+		.state-link {
+			display: inline-block;
+			text-decoration: none;
+			color: #1d4ed8;
+			border: 1px solid #bfdbfe;
+			border-radius: 999px;
+			padding: 0.45rem 0.8rem;
+			transition: 0.2s ease;
+		}
+
+		.state-link:hover { background: #dbeafe; }
+		.state-link:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+		.state-link:active { transform: translateY(1px); }
+
+		/* ── CONCEPT: Structural pseudo-classes ─────────────── */
+		/* WHY: nth-child lets lists gain rhythm without extra classes. */
+		.zebra {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+
+		.zebra li {
+			padding: 0.45rem 0.6rem;
+			border-radius: 8px;
+			margin-bottom: 0.35rem;
+		}
+
+		.zebra li:nth-child(odd) { background: #e0f2fe; }
+		.zebra li:nth-child(even) { background: #dbeafe; }
+		.zebra li:first-child { font-weight: 700; }
+
+		/* ── CONCEPT: Pure CSS accordion with :checked ─────────────── */
+		/* WHY: Checkbox state can open or close content without scripts. */
+		.accordion-item {
+			border: 1px solid #c7d2fe;
+			border-radius: 10px;
+			margin-bottom: 0.6rem;
+			overflow: hidden;
+		}
+
+		.accordion-item input {
+			position: absolute;
+			opacity: 0;
+		}
+
+		.accordion-item label {
+			display: block;
+			padding: 0.7rem;
+			background: #eef2ff;
+			cursor: pointer;
+			font-weight: 600;
+		}
+
+		.accordion-content {
+			max-height: 0;
+			overflow: hidden;
+			padding: 0 0.7rem;
+			transition: max-height 0.3s ease;
+		}
+
+		.accordion-item input:checked ~ .accordion-content {
+			max-height: 120px;
+			padding: 0.7rem;
+		}
+
+		/* ── CONCEPT: Styled checkbox and radio states ─────────────── */
+		/* WHY: :checked can drive visual state while preserving native input behavior. */
+		.choice-group {
+			display: flex;
+			gap: 0.6rem;
+			flex-wrap: wrap;
+		}
+
+		.choice {
+			border: 1px solid #cbd5e1;
+			border-radius: 999px;
+			padding: 0.45rem 0.8rem;
+			display: inline-flex;
+			align-items: center;
+			gap: 0.4rem;
+			background: #f8fafc;
+		}
+
+		.choice:has(input:checked) {
+			background: #dbeafe;
+			border-color: #60a5fa;
+			color: #1d4ed8;
+		}
+
+		/* ── CONCEPT: Parent awareness with :has ─────────────── */
+		/* WHY: Parent container can react when child input is invalid or selected. */
+		.field {
+			border: 1px solid #cbd5e1;
+			border-radius: 10px;
+			padding: 0.6rem;
+			background: #f8fafc;
+		}
+
+		.field input {
+			width: 100%;
+			padding: 0.45rem;
+			border: 1px solid #cbd5e1;
+			border-radius: 8px;
+		}
+
+		.field:has(input:invalid) {
+			border-color: #ef4444;
+			background: #fef2f2;
+		}
+
+		.field:has(input:valid) {
+			border-color: #10b981;
+			background: #ecfdf5;
+		}
+	</style>
+</head>
+<body>
+	<!-- ── SECTION: Lesson Intro ──────────────────────── -->
+	<main>
+		<section class="example">
+			<h1>Pseudo-classes: State-based Styling</h1>
+			<p>
+				Try hovering, focusing with keyboard, checking options, and typing into the email field.
+			</p>
+		</section>
+
+		<!-- ── SECTION: Example 1 ──────────────────────── -->
+		<section class="example">
+			<h2>Example 1: :hover, :focus-visible, :active</h2>
+			<p>WHY: state feedback improves accessibility and confidence.</p>
+			<a class="state-link" href="#">Interactive Link Button</a>
+		</section>
+
+		<!-- ── SECTION: Example 2 ──────────────────────── -->
+		<section class="example">
+			<h2>Example 2: Structural selectors</h2>
+			<p>WHY: :nth-child and :first-child add pattern without extra HTML classes.</p>
+			<ul class="zebra">
+				<li>Module 1</li>
+				<li>Module 2</li>
+				<li>Module 3</li>
+				<li>Module 4</li>
+			</ul>
+		</section>
+
+		<!-- ── SECTION: Example 3 ──────────────────────── -->
+		<section class="example">
+			<h2>Example 3: Pure CSS Accordion</h2>
+			<p>WHY: :checked can reveal content in a controlled way, no JavaScript required.</p>
+			<div class="accordion-item">
+				<input id="acc-one" type="checkbox">
+				<label for="acc-one">What is a pseudo-class?</label>
+				<div class="accordion-content">It targets an element when it enters a specific state.</div>
+			</div>
+			<div class="accordion-item">
+				<input id="acc-two" type="checkbox">
+				<label for="acc-two">When should I use :has?</label>
+				<div class="accordion-content">Use it when parent styling depends on child state.</div>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 4 ──────────────────────── -->
+		<section class="example">
+			<h2>Example 4: Styled Checkbox and Radio</h2>
+			<p>WHY: labels can visually react to checked state while inputs remain semantic.</p>
+			<div class="choice-group">
+				<label class="choice"><input type="checkbox"> Email Alerts</label>
+				<label class="choice"><input type="checkbox"> Weekly Summary</label>
+				<label class="choice"><input type="radio" name="level"> Beginner</label>
+				<label class="choice"><input type="radio" name="level"> Intermediate</label>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 5 ──────────────────────── -->
+		<section class="example">
+			<h2>Example 5: Parent Styling with :has + Validation</h2>
+			<p>WHY: container feedback helps users notice form validity immediately.</p>
+			<div class="field">
+				<label for="email">Email (required)</label>
+				<input id="email" type="email" placeholder="name@example.com" required>
+			</div>
+		</section>
+	</main>
+</body>
+</html>
+

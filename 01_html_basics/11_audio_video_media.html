@@ -1,0 +1,100 @@
+﻿<!--
+FILE: 11_audio_video_media.html
+PHASE: 01_html_basics
+TOPIC: Audio, Video, and Embedded Media
+OPENS: Browser as a media element behavior demo
+PREREQS: 04_images_figures.html, 08_semantic_html5.html
+
+WHAT YOU WILL LEARN:
+- How to embed audio and video with native HTML elements.
+- Why controls and fallback text are important.
+- How source elements provide format alternatives.
+- How poster and track can improve video context.
+
+KEY CONCEPT:
+HTML media elements provide built-in playback without JavaScript. Accessible labels,
+fallback content, and multiple sources improve compatibility and user experience.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- ── SECTION: core metadata ──────────────────────── -->
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>HTML Basics 11 - Audio Video Media</title>
+</head>
+<body>
+	<!-- ── SECTION: lesson intro ──────────────────────── -->
+	<header>
+		<h1>Lesson 11: Audio, Video, and Media</h1>
+		<p>Interact with each player below to learn native media markup.</p>
+	</header>
+
+	<!-- ── SECTION: example 1 basic audio element ──────────────────────── -->
+	<!-- WHAT: audio embeds sound playback in the page. -->
+	<!-- WHY: Native controls work across modern browsers without custom scripts. -->
+	<!-- HOW: Add controls so users can play, pause, and seek manually. -->
+	<section>
+		<h2>Example 1: Basic audio</h2>
+		<audio controls="controls" src="https://www.w3schools.com/html/horse.mp3">
+			Your browser does not support the audio element.
+		</audio>
+	</section>
+
+	<!-- ── SECTION: example 2 audio with multiple sources ──────────────────────── -->
+	<section>
+		<h2>Example 2: Audio with source alternatives</h2>
+		<audio controls="controls">
+			<source src="https://www.w3schools.com/html/horse.ogg" type="audio/ogg">
+			<source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+			Your browser cannot play this audio file.
+		</audio>
+	</section>
+
+	<!-- ── SECTION: example 3 basic video element ──────────────────────── -->
+	<section>
+		<h2>Example 3: Basic video playback</h2>
+		<video controls="controls" width="480" height="270" poster="https://picsum.photos/seed/video-poster-1/480/270">
+			<source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+			Your browser does not support the video tag.
+		</video>
+	</section>
+
+	<!-- ── SECTION: example 4 video with multiple sources and captions track ──────────────────────── -->
+	<section>
+		<h2>Example 4: Video with alternate format and captions track</h2>
+		<video controls="controls" width="480" height="270" poster="https://picsum.photos/seed/video-poster-2/480/270">
+			<source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+			<source src="https://www.w3schools.com/html/mov_bbb.ogg" type="video/ogg">
+			<track src="media/sample-captions.vtt" kind="captions" srclang="en" label="English captions">
+			Video playback is not supported in your browser.
+		</video>
+	</section>
+
+	<!-- ── SECTION: example 5 embedded external media with iframe ──────────────────────── -->
+	<section>
+		<h2>Example 5: Embedded media iframe</h2>
+		<iframe
+			width="480"
+			height="270"
+			src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+			title="Embedded media example"
+			allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+			allowfullscreen="allowfullscreen">
+		</iframe>
+	</section>
+
+	<!-- ── SECTION: example 6 media inside figure ──────────────────────── -->
+	<section>
+		<h2>Example 6: Media with descriptive caption</h2>
+		<figure>
+			<audio controls="controls">
+				<source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+				Audio playback is unavailable.
+			</audio>
+			<figcaption>Figure caption: Short sample audio for testing controls.</figcaption>
+		</figure>
+	</section>
+</body>
+</html>
+

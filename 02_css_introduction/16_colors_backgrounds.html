@@ -1,0 +1,174 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>16 Colors and Backgrounds | CSS Introduction</title>
+	<style>
+		/* ── CONCEPT: Core page setup ─────────────── */
+		:root {
+			--ink: #1f2937;
+			--line: #d8e1ec;
+			--paper: #ffffff;
+			--pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%23f9f2e8'/%3E%3Ccircle cx='20' cy='20' r='9' fill='%23d8b88b'/%3E%3Ccircle cx='60' cy='60' r='9' fill='%23d8b88b'/%3E%3C/svg%3E");
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: "Segoe UI", Tahoma, sans-serif;
+			color: var(--ink);
+			background: linear-gradient(180deg, #eef4fa, #f6fbff);
+		}
+
+		main {
+			max-width: 1040px;
+			margin: 0 auto;
+			padding: 1rem;
+		}
+
+		section {
+			background: var(--paper);
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			padding: 1rem;
+			margin-bottom: 1rem;
+		}
+
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+			gap: 0.75rem;
+		}
+
+		.swatch,
+		.bg-card {
+			border-radius: 10px;
+			min-height: 110px;
+			border: 1px solid #cfd8e3;
+			padding: 0.65rem;
+			color: #0f172a;
+			font-weight: 600;
+		}
+
+		/* ── CONCEPT: Color formats ─────────────── */
+		.named {
+			background: tomato;
+		}
+
+		.hex {
+			background: #60a5fa;
+		}
+
+		.rgb {
+			background: rgb(250, 204, 21);
+		}
+
+		.hsl {
+			background: hsl(158, 58%, 45%);
+			color: #ffffff;
+		}
+
+		.rgba {
+			background: rgba(239, 68, 68, 0.35);
+		}
+
+		.hsla {
+			background: hsla(266, 80%, 55%, 0.25);
+		}
+
+		/* ── CONCEPT: Background image controls ─────────────── */
+		/* WHY: Background properties help you place visual texture without extra HTML. */
+		.bg-repeat {
+			background-image: var(--pattern);
+			background-repeat: repeat;
+		}
+
+		.bg-size {
+			background-image: var(--pattern);
+			background-repeat: no-repeat;
+			background-size: 190px 190px;
+			background-color: #f8fafc;
+		}
+
+		.bg-position {
+			background-image: var(--pattern);
+			background-repeat: no-repeat;
+			background-size: 120px 120px;
+			background-position: right bottom;
+			background-color: #fff7ed;
+		}
+
+		.bg-shorthand {
+			background: #0f172a var(--pattern) no-repeat center/130px 130px;
+			color: #f8fafc;
+		}
+	</style>
+</head>
+<body>
+	<!--
+	╔══════════════════════════════════════════════════════════════╗
+	║  FILE    : 16_colors_backgrounds.html                        ║
+	║  PHASE   : CSS Introduction                                  ║
+	║  TOPIC   : Colors and Backgrounds                            ║
+	║  OPENS   : Open in browser — no server needed                ║
+	║  PREREQS : CSS selectors and style tag basics                ║
+	╚══════════════════════════════════════════════════════════════╝
+
+		WHAT YOU WILL LEARN:
+		- Common CSS color formats: named, hex, rgb, hsl, rgba, hsla
+		- How background-image, repeat, size, and position work
+		- How background shorthand combines multiple properties
+
+		KEY CONCEPT:
+		CSS gives multiple ways to describe color for different needs.
+		Alpha versions like rgba and hsla add transparency.
+		Background properties control how decorative images tile and fit.
+		Shorthand syntax is compact once you understand each background part.
+	-->
+
+	<main>
+		<!-- ── SECTION: Lesson Header ──────────────────────── -->
+		<section>
+			<h1>Lesson 16: Colors and Backgrounds</h1>
+			<p>Each block below is a live example. Resize the window and inspect styles in dev tools.</p>
+		</section>
+
+		<!-- ── SECTION: Examples 1-6 — Color Formats ──────────────────────── -->
+		<section>
+			<h2>Examples 1-6: Color Value Types</h2>
+			<div class="grid">
+				<article class="swatch named">Named color: tomato</article>
+				<article class="swatch hex">Hex color: #60a5fa</article>
+				<article class="swatch rgb">RGB color: rgb(250, 204, 21)</article>
+				<article class="swatch hsl">HSL color: hsl(158, 58%, 45%)</article>
+				<article class="swatch rgba">RGBA color with alpha 0.35</article>
+				<article class="swatch hsla">HSLA color with alpha 0.25</article>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 7 — Background Image Controls ──────────────────────── -->
+		<section>
+			<h2>Example 7: Background Repeat, Size, and Position</h2>
+			<div class="grid">
+				<article class="bg-card bg-repeat">background-repeat: repeat</article>
+				<article class="bg-card bg-size">background-size: 190px 190px</article>
+				<article class="bg-card bg-position">background-position: right bottom</article>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 8 — Background Shorthand ──────────────────────── -->
+		<section>
+			<!-- WHY: Shorthand reduces repeated lines once you know each piece. -->
+			<h2>Example 8: Background Shorthand</h2>
+			<article class="bg-card bg-shorthand">
+				This card uses one shorthand declaration for color, image, repeat, position, and size.
+			</article>
+		</section>
+	</main>
+</body>
+</html>
+

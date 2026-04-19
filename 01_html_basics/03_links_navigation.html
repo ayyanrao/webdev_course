@@ -1,0 +1,108 @@
+﻿<!--
+FILE: 03_links_navigation.html
+PHASE: 01_html_basics
+TOPIC: Links and Navigation
+OPENS: Browser as a link behavior playground
+PREREQS: 01_bare_minimum.html, 02_headings_paragraphs.html
+
+WHAT YOU WILL LEARN:
+- How to build links with the anchor tag.
+- The difference between absolute, relative, and fragment links.
+- How to create navigation menus with lists.
+- Safe new-tab linking with rel attributes.
+
+KEY CONCEPT:
+Links connect the web. Good navigation is descriptive, accessible, and predictable
+so users always know where a click will take them.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- ── SECTION: core metadata ──────────────────────── -->
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>HTML Basics 03 - Links and Navigation</title>
+</head>
+<body>
+	<!-- ── SECTION: top navigation menu ──────────────────────── -->
+	<!-- WHAT: nav identifies major page navigation links. -->
+	<!-- WHY: Assistive tech can jump directly to navigation landmarks. -->
+	<!-- HOW: Put related links inside a list for clear grouping. -->
+	<header>
+		<h1>Lesson 03: Links and Navigation</h1>
+		<nav aria-label="Lesson sections">
+			<ul>
+				<li><a href="#absolute-links">Example 1</a></li>
+				<li><a href="#relative-links">Example 2</a></li>
+				<li><a href="#fragment-links">Example 3</a></li>
+				<li><a href="#contact-links">Example 4</a></li>
+				<li><a href="#download-link">Example 5</a></li>
+				<li><a href="#menu-pattern">Example 6</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<!-- ── SECTION: example 1 absolute links ──────────────────────── -->
+	<section id="absolute-links">
+		<h2>Example 1: Absolute URL</h2>
+		<p>
+			Visit
+			<a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">
+				MDN Web Docs
+			</a>
+			in a new tab.
+		</p>
+	</section>
+
+	<!-- ── SECTION: example 2 relative links ──────────────────────── -->
+	<section id="relative-links">
+		<h2>Example 2: Relative links to course files</h2>
+		<ul>
+			<li><a href="01_bare_minimum.html">Open Lesson 01</a></li>
+			<li><a href="02_headings_paragraphs.html">Open Lesson 02</a></li>
+		</ul>
+	</section>
+
+	<!-- ── SECTION: example 3 fragment links ──────────────────────── -->
+	<section id="fragment-links">
+		<h2>Example 3: Fragment link in the same page</h2>
+		<p><a href="#bottom-note">Jump to the bottom note</a></p>
+	</section>
+
+	<!-- ── SECTION: example 4 contact links ──────────────────────── -->
+	<!-- WHAT: mailto and tel create direct contact actions. -->
+	<!-- WHY: Users can launch email apps or phone dialers quickly. -->
+	<!-- HOW: Use clear link text describing the action. -->
+	<section id="contact-links">
+		<h2>Example 4: Email and telephone links</h2>
+		<p><a href="mailto:instructor@example.com">Email the instructor</a></p>
+		<p><a href="tel:+15551234567">Call support: +1 555 123 4567</a></p>
+	</section>
+
+	<!-- ── SECTION: example 5 download link ──────────────────────── -->
+	<section id="download-link">
+		<h2>Example 5: Download attribute</h2>
+		<p>
+			<a href="01_bare_minimum.html" download="lesson01_template.html">
+				Download Lesson 01 as a template file
+			</a>
+		</p>
+	</section>
+
+	<!-- ── SECTION: example 6 menu pattern ──────────────────────── -->
+	<section id="menu-pattern">
+		<h2>Example 6: Simple site menu pattern</h2>
+		<ul>
+			<li><a href="https://www.w3.org/" target="_blank" rel="noopener noreferrer">W3C</a></li>
+			<li><a href="https://html.spec.whatwg.org/" target="_blank" rel="noopener noreferrer">HTML Standard</a></li>
+			<li><a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">Markup Validator</a></li>
+		</ul>
+	</section>
+
+	<!-- ── SECTION: bottom note target ──────────────────────── -->
+	<footer id="bottom-note">
+		<p>You reached the fragment target. Use the browser Back button to return.</p>
+	</footer>
+</body>
+</html>
+

@@ -1,0 +1,86 @@
+﻿<!--
+FILE: 04_images_figures.html
+PHASE: 01_html_basics
+TOPIC: Images, Figures, and Responsive Picture
+OPENS: Browser as an image semantics and attributes demo
+PREREQS: 01_bare_minimum.html, 03_links_navigation.html
+
+WHAT YOU WILL LEARN:
+- How to use img with required alt, width, and height attributes.
+- When to use figure and figcaption for self-contained visuals.
+- How picture and source support responsive image choices.
+- How loading="lazy" helps page performance.
+
+KEY CONCEPT:
+Images are not only visual assets. In HTML they also carry meaning, accessibility
+context, and performance behavior through proper tags and attributes.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- ── SECTION: core metadata ──────────────────────── -->
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>HTML Basics 04 - Images and Figures</title>
+</head>
+<body>
+	<!-- ── SECTION: lesson intro ──────────────────────── -->
+	<header>
+		<h1>Lesson 04: Images and Figures</h1>
+		<p>Each example focuses on image semantics, accessibility, and loading behavior.</p>
+	</header>
+
+	<!-- ── SECTION: example 1 basic image tag ──────────────────────── -->
+	<!-- WHAT: img embeds an image in the document flow. -->
+	<!-- WHY: alt text describes the image when it cannot be seen or loaded. -->
+	<!-- HOW: Always include src, alt, width, and height. -->
+	<section>
+		<h2>Example 1: Basic img with required attributes</h2>
+		<img src="https://picsum.photos/seed/html-basics-1/420/260" alt="Notebook and pencil on a desk beside a laptop" width="420" height="260">
+	</section>
+
+	<!-- ── SECTION: example 2 figure and figcaption ──────────────────────── -->
+	<section>
+		<h2>Example 2: figure with figcaption</h2>
+		<figure>
+			<img src="https://picsum.photos/seed/html-basics-2/420/260" alt="Student taking web development notes in a classroom" width="420" height="260">
+			<figcaption>Figure caption: A study scene that supports the nearby lesson text.</figcaption>
+		</figure>
+	</section>
+
+	<!-- ── SECTION: example 3 responsive picture source srcset ──────────────────────── -->
+	<!-- WHAT: picture contains multiple source candidates. -->
+	<!-- WHY: Different screen widths can receive different image files. -->
+	<!-- HOW: Add source tags first, then a fallback img tag last. -->
+	<section>
+		<h2>Example 3: Responsive picture element</h2>
+		<picture>
+			<source media="(min-width: 1000px)" srcset="https://picsum.photos/seed/html-large/900/320">
+			<source media="(min-width: 640px)" srcset="https://picsum.photos/seed/html-medium/640/300">
+			<img src="https://picsum.photos/seed/html-small/420/260" alt="Coffee shop interior with tables and warm lighting" width="420" height="260">
+		</picture>
+	</section>
+
+	<!-- ── SECTION: example 4 lazy loading ──────────────────────── -->
+	<section>
+		<h2>Example 4: Lazy-loaded image</h2>
+		<p>The browser delays loading this image until it is near the viewport.</p>
+		<img src="https://picsum.photos/seed/html-lazy/420/260" alt="Close-up of a keyboard with highlighted enter key" width="420" height="260" loading="lazy">
+	</section>
+
+	<!-- ── SECTION: example 5 decorative image alt empty ──────────────────────── -->
+	<section>
+		<h2>Example 5: Decorative image with empty alt</h2>
+		<p>This image is decorative, so an empty alt avoids redundant screen reader noise.</p>
+		<img src="https://picsum.photos/seed/html-decoration/420/120" alt="" width="420" height="120">
+	</section>
+
+	<!-- ── SECTION: example 6 broken image fallback behavior ──────────────────────── -->
+	<section>
+		<h2>Example 6: Broken image fallback example</h2>
+		<p>This intentionally broken source shows why meaningful alt text matters.</p>
+		<img src="images/this-file-does-not-exist.jpg" alt="Fallback description: a missing projector photo for class notes" width="420" height="260">
+	</section>
+</body>
+</html>
+

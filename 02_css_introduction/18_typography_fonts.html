@@ -1,0 +1,213 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>18 Typography and Fonts | CSS Introduction</title>
+	<style>
+		@import url("https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600&family=Merriweather:wght@400;700&display=swap");
+
+		/* ── CONCEPT: Typography base setup ─────────────── */
+		/* WHY: Better typography improves readability immediately. */
+		:root {
+			--bg: #f4f7fb;
+			--paper: #ffffff;
+			--ink: #1f2937;
+			--line: #d1dbe7;
+			font-size: 16px;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			background: var(--bg);
+			color: var(--ink);
+			font-family: "Fira Sans", Arial, sans-serif;
+			line-height: 1.6;
+		}
+
+		main {
+			max-width: 1020px;
+			margin: 0 auto;
+			padding: 1rem;
+		}
+
+		section {
+			background: var(--paper);
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			padding: 1rem;
+			margin-bottom: 1rem;
+		}
+
+		h1,
+		h2,
+		h3 {
+			font-family: "Merriweather", Georgia, serif;
+			margin-top: 0;
+		}
+
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+			gap: 0.7rem;
+		}
+
+		.tile {
+			border: 1px solid #c6d6e9;
+			border-radius: 8px;
+			padding: 0.65rem;
+			background: #f8fbff;
+		}
+
+		/* ── CONCEPT: Font-size units ─────────────── */
+		.size-px {
+			font-size: 24px;
+		}
+
+		.size-em-parent {
+			font-size: 18px;
+		}
+
+		.size-em-parent .size-em-child {
+			font-size: 1.5em;
+		}
+
+		.size-rem {
+			font-size: 1.5rem;
+		}
+
+		.size-percent-parent {
+			font-size: 20px;
+		}
+
+		.size-percent-child {
+			font-size: 120%;
+		}
+
+		/* ── CONCEPT: Spacing and flow ─────────────── */
+		.tight {
+			letter-spacing: 0;
+			word-spacing: 0;
+		}
+
+		.spaced {
+			letter-spacing: 0.08em;
+			word-spacing: 0.22em;
+			line-height: 1.95;
+		}
+
+		.nowrap {
+			width: 260px;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			border: 1px solid #93c5fd;
+			padding: 0.45rem;
+			background: #eff6ff;
+		}
+
+		.prewrap {
+			width: 260px;
+			white-space: pre-wrap;
+			border: 1px solid #86efac;
+			background: #f0fdf4;
+			padding: 0.45rem;
+		}
+
+		.overflow-box {
+			width: 280px;
+			max-height: 90px;
+			overflow: auto;
+			border: 1px solid #fca5a5;
+			background: #fff1f2;
+			padding: 0.45rem;
+		}
+	</style>
+</head>
+<body>
+	<!--
+	╔══════════════════════════════════════════════════════════════╗
+	║  FILE    : 18_typography_fonts.html                          ║
+	║  PHASE   : CSS Introduction                                  ║
+	║  TOPIC   : Typography and Fonts                              ║
+	║  OPENS   : Open in browser — no server needed                ║
+	║  PREREQS : Box model and text basics                         ║
+	╚══════════════════════════════════════════════════════════════╝
+
+		WHAT YOU WILL LEARN:
+		- How to load fonts with @import in CSS
+		- How px, em, rem, and percent font sizes differ
+		- How spacing, white-space, and overflow affect readability
+
+		KEY CONCEPT:
+		Typography is more than font choice; size and spacing shape readability.
+		Different units scale text in different ways.
+		em and percent depend on parent size, while rem depends on root size.
+		White-space and overflow settings control how long text behaves in narrow boxes.
+	-->
+
+	<main>
+		<!-- ── SECTION: Lesson Header ──────────────────────── -->
+		<section>
+			<h1>Lesson 18: Typography and Fonts</h1>
+			<p>This page uses Google Fonts through <strong>@import</strong> and demonstrates practical text styling.</p>
+		</section>
+
+		<!-- ── SECTION: Example 1 — Font Families ──────────────────────── -->
+		<section>
+			<h2>Example 1: Imported Heading Font + Body Font</h2>
+			<p>
+				Headings use Merriweather (serif), while body text uses Fira Sans (sans-serif).
+				Mixing fonts with purpose builds hierarchy.
+			</p>
+		</section>
+
+		<!-- ── SECTION: Example 2 — Font Size Units ──────────────────────── -->
+		<section>
+			<h2>Example 2: px, em, rem, and %</h2>
+			<div class="grid">
+				<article class="tile size-px">24px text size</article>
+				<article class="tile size-em-parent">Parent 18px, <span class="size-em-child">child 1.5em</span></article>
+				<article class="tile size-rem">1.5rem (relative to root size)</article>
+				<article class="tile size-percent-parent">Parent 20px, <span class="size-percent-child">child 120%</span></article>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 3 — Letter, Word, Line Spacing ──────────────────────── -->
+		<section>
+			<h2>Example 3: Spacing Controls</h2>
+			<p class="tight">Default spacing: quick notes improve with clear rhythm.</p>
+			<p class="spaced">Adjusted spacing: quick notes improve with clear rhythm.</p>
+		</section>
+
+		<!-- ── SECTION: Example 4 — white-space and text-overflow ──────────────────────── -->
+		<section>
+			<h2>Example 4: white-space and text-overflow</h2>
+			<!-- WHY: Preventing ugly wrapping can keep UI labels clean. -->
+			<div class="grid">
+				<div class="nowrap">This sentence is intentionally long so it clips and shows an ellipsis when space runs out.</div>
+				<div class="prewrap">Line one
+Line two keeps line breaks
+and wraps long words naturally.</div>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 5 — Overflow Scrolling ──────────────────────── -->
+		<section>
+			<h2>Example 5: overflow: auto</h2>
+			<div class="overflow-box">
+				This box gets a scrollbar when content exceeds the max height.
+				Typography settings still apply inside scrollable containers.
+				Long reading text can stay usable without breaking the layout.
+				Keep line-height comfortable when users need to scan quickly.
+				If content grows, the box remains fixed and scrolls internally.
+			</div>
+		</section>
+	</main>
+</body>
+</html>
+

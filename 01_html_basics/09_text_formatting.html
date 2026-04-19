@@ -1,0 +1,98 @@
+﻿<!--
+FILE: 09_text_formatting.html
+PHASE: 01_html_basics
+TOPIC: Text Formatting and Meaning
+OPENS: Browser as a text-level semantics reference page
+PREREQS: 02_headings_paragraphs.html, 08_semantic_html5.html
+
+WHAT YOU WILL LEARN:
+- The difference between visual emphasis and semantic emphasis.
+- How strong, em, mark, small, del, and ins are used.
+- How to write technical snippets with code, kbd, samp, and pre.
+- How sub, sup, quote, and abbreviation tags communicate detail.
+
+KEY CONCEPT:
+Text-level elements should communicate meaning, not just style. Choosing the right
+tag makes content clearer for readers, tools, and assistive technologies.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- ── SECTION: core metadata ──────────────────────── -->
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>HTML Basics 09 - Text Formatting</title>
+</head>
+<body>
+	<!-- ── SECTION: lesson intro ──────────────────────── -->
+	<header>
+		<h1>Lesson 09: Text Formatting</h1>
+		<p>These examples show semantic text tags and how they affect meaning.</p>
+	</header>
+
+	<!-- ── SECTION: example 1 strong versus b ──────────────────────── -->
+	<!-- WHAT: strong carries importance, b is stylistic emphasis without extra importance. -->
+	<!-- WHY: Semantic importance helps assistive technologies communicate priority. -->
+	<!-- HOW: Use strong for warnings or critical instructions. -->
+	<section>
+		<h2>Example 1: strong and b</h2>
+		<p><strong>Important:</strong> Save your file before closing the editor.</p>
+		<p><b>Label:</b> Beginner Track</p>
+	</section>
+
+	<!-- ── SECTION: example 2 em versus i ──────────────────────── -->
+	<section>
+		<h2>Example 2: em and i</h2>
+		<p>I said <em>now</em>, not later.</p>
+		<p>The species name is <i>Homo sapiens</i>.</p>
+	</section>
+
+	<!-- ── SECTION: example 3 mark and small ──────────────────────── -->
+	<section>
+		<h2>Example 3: mark and small</h2>
+		<p>Exam topic for Friday: <mark>forms and validation basics</mark>.</p>
+		<p><small>Note: Schedule may change based on classroom availability.</small></p>
+	</section>
+
+	<!-- ── SECTION: example 4 del and ins ──────────────────────── -->
+	<section>
+		<h2>Example 4: del and ins for revisions</h2>
+		<p>Workshop time: <del>2:00 PM</del> <ins>3:30 PM</ins></p>
+	</section>
+
+	<!-- ── SECTION: example 5 sub and sup ──────────────────────── -->
+	<section>
+		<h2>Example 5: subscript and superscript</h2>
+		<p>Water formula: H<sub>2</sub>O</p>
+		<p>Math expression: x<sup>2</sup> + y<sup>2</sup> = z<sup>2</sup></p>
+	</section>
+
+	<!-- ── SECTION: example 6 abbreviation and citation ──────────────────────── -->
+	<section>
+		<h2>Example 6: abbr and cite</h2>
+		<p><abbr title="HyperText Markup Language">HTML</abbr> is the structure layer of the web.</p>
+		<p>Reference: <cite>HTML Living Standard</cite></p>
+	</section>
+
+	<!-- ── SECTION: example 7 technical text tags ──────────────────────── -->
+	<section>
+		<h2>Example 7: code, kbd, and samp</h2>
+		<p>Inline code: <code>&lt;h1&gt;Hello&lt;/h1&gt;</code></p>
+		<p>Keyboard shortcut: <kbd>Ctrl</kbd> + <kbd>S</kbd></p>
+		<p>Program output: <samp>File saved successfully.</samp></p>
+	</section>
+
+	<!-- ── SECTION: example 8 preformatted and quotes ──────────────────────── -->
+	<section>
+		<h2>Example 8: pre, q, and blockquote</h2>
+		<pre>Line 1 stays aligned.
+Line 2 keeps spaces.
+Line 3 remains preformatted.</pre>
+		<p>Inline quote example: <q>Write semantic HTML first.</q></p>
+		<blockquote cite="https://www.w3.org/">
+			The web is for everyone, and semantics help keep it understandable.
+		</blockquote>
+	</section>
+</body>
+</html>
+

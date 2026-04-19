@@ -1,0 +1,233 @@
+﻿<!--
+FILE: 40_css_art_pure.html
+PHASE: 4
+TOPIC: Pure CSS Art
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pure CSS Art - Sunset Landscape</title>
+    <style>
+        /*
+            WHAT: Pure CSS Art
+            WHY: To push the limits of CSS and demonstrate mastery of positioning, pseudo-elements, transforms, gradients, and shadows. It's a creative exercise that forces you to think about building complex visuals from simple geometric shapes.
+            HOW: By using `div` elements and pseudo-elements (`::before`, `::after`) as building blocks. Each element is styled and positioned to create a piece of a larger image. `border-radius`, `transform`, `box-shadow`, and complex `background` gradients are the primary tools.
+        */
+
+        body {
+            /* We use the body as the canvas */
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #100c27; /* Deep night sky */
+        }
+
+        .canvas {
+            position: relative;
+            width: 600px;
+            height: 400px;
+            background: linear-gradient(to bottom, #ff7e5f, #feb47b); /* Sunset sky gradient */
+            border-radius: 15px;
+            overflow: hidden; /* Keep all elements inside the frame */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3),
+                        inset 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        /* The Sun */
+        .sun {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100px;
+            background: #fff56d;
+            border-radius: 50%;
+            box-shadow: 0 0 50px #fff56d, 0 0 80px #ff7e5f;
+        }
+
+        /* The Mountains - created with divs and pseudo-elements */
+        .mountain {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 250px;
+        }
+
+        /* Furthest mountain range (darkest) */
+        .mountain-1 {
+            background: #2c3e50;
+            height: 200px;
+            /* Create peaks with clip-path */
+            clip-path: polygon(0% 100%, 0% 60%, 15% 40%, 30% 65%, 50% 30%, 65% 55%, 80% 25%, 100% 70%, 100% 100%);
+            z-index: 1;
+        }
+
+        /* Middle mountain range */
+        .mountain-2 {
+            background: #34495e;
+            height: 250px;
+            clip-path: polygon(0% 100%, 0% 70%, 20% 50%, 40% 75%, 55% 45%, 70% 65%, 85% 40%, 100% 80%, 100% 100%);
+            z-index: 2;
+        }
+
+        /* Closest mountain range (lightest) */
+        .mountain-3 {
+            background: #4a637b;
+            height: 300px;
+            clip-path: polygon(0% 100%, 0% 80%, 25% 60%, 45% 85%, 60% 55%, 75% 75%, 90% 60%, 100% 85%, 100% 100%);
+            z-index: 3;
+        }
+
+        /* The ground/foreground */
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 50px;
+            background: #212f3c;
+            z-index: 4;
+        }
+
+        /* Trees - using pseudo-elements on a single div */
+        .tree {
+            position: absolute;
+            bottom: 50px; /* On top of the ground */
+            z-index: 5;
+        }
+
+        .tree-1 {
+            left: 100px;
+            width: 10px;
+            height: 60px;
+            background: #1a252f; /* Trunk */
+        }
+        .tree-1::before {
+            content: '';
+            position: absolute;
+            bottom: 40px; /* Start of foliage */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            /* Create triangle for foliage */
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+            border-bottom: 60px solid #2c5d63;
+        }
+
+        .tree-2 {
+            right: 150px;
+            width: 15px;
+            height: 90px;
+            background: #1a252f;
+        }
+        .tree-2::before {
+            content: '';
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 45px solid transparent;
+            border-right: 45px solid transparent;
+            border-bottom: 90px solid #2c5d63;
+        }
+        .tree-2::after {
+            /* Add another layer to the tree */
+            content: '';
+            position: absolute;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 35px solid transparent;
+            border-right: 35px solid transparent;
+            border-bottom: 70px solid #337a74;
+        }
+
+        /* Shooting Stars - using animation */
+        .shooting-star {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 5px #fff, 0 0 10px #fff;
+            animation: shoot 3s linear infinite;
+        }
+        .shooting-star:nth-child(2) {
+            top: 20%;
+            left: 20%;
+            animation-delay: 1.5s;
+            animation-duration: 2.5s;
+        }
+        .shooting-star:nth-child(3) {
+            top: 80%;
+            left: 80%;
+            animation-delay: 0.5s;
+            animation-duration: 4s;
+        }
+
+        @keyframes shoot {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-200px, 200px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Info box */
+        .info {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            z-index: 10;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- The main container for the artwork -->
+    <div class="canvas">
+        <!-- Each element is a piece of the drawing -->
+        <div class="sun"></div>
+
+        <div class="mountain mountain-1"></div>
+        <div class="mountain mountain-2"></div>
+        <div class="mountain mountain-3"></div>
+
+        <div class="ground"></div>
+
+        <div class="tree tree-1"></div>
+        <div class="tree tree-2"></div>
+
+        <!-- These divs are just single pixels that get animated -->
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+
+        <div class="info">Pure CSS Art by GitHub Copilot</div>
+    </div>
+
+</body>
+</html>
+

@@ -1,0 +1,199 @@
+﻿<!--
+    Author: GitHub Copilot
+    Date: 2026-04-19
+    Description: Advanced JavaScript concepts: The Canvas API for 2D Drawing.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Advanced: Functional Drawing App with Canvas API</title>
+    <style>
+        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 20px auto; padding: 0 20px; background-color: #fdfdfd; text-align: center; }
+        h1 { color: #1a253c; }
+        #drawingCanvas {
+            border: 3px solid #333;
+            cursor: crosshair;
+            touch-action: none; /* Prevents scrolling on touch devices */
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .controls {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .control-group { display: flex; align-items: center; gap: 8px; }
+        label { font-weight: bold; }
+        input[type="color"], input[type="range"] {
+            vertical-align: middle;
+        }
+        button {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        button:hover { background-color: #c82333; }
+    </style>
+</head>
+<body>
+
+    <h1>Functional Drawing App with Canvas API</h1>
+    <p>The Canvas API provides a powerful way to draw graphics, animations, and games directly in the browser using JavaScript.</p>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="colorPicker">Brush Color:</label>
+            <input type="color" id="colorPicker" value="#000000">
+        </div>
+        <div class="control-group">
+            <label for="brushSize">Brush Size:</label>
+            <input type="range" id="brushSize" min="1" max="100" value="5">
+            <span id="brushSizeValue">5</span>
+        </div>
+        <button id="clearCanvasBtn">Clear Canvas</button>
+    </div>
+
+    <canvas id="drawingCanvas" width="800" height="500"></canvas>
+
+    <script>
+        // --- CANVAS DRAWING APP SCRIPT ---
+
+        const canvas = document.getElementById('drawingCanvas');
+        // The getContext('2d') method returns an object with the drawing API.
+        const ctx = canvas.getContext('2d');
+
+        const colorPicker = document.getElementById('colorPicker');
+        const brushSizeSlider = document.getElementById('brushSize');
+        const brushSizeValue = document.getElementById('brushSizeValue');
+        const clearCanvasBtn = document.getElementById('clearCanvasBtn');
+
+        // State variables
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        // Set initial canvas size
+        // Using canvas.width/height is better than CSS for resolution.
+        canvas.width = Math.min(window.innerWidth - 40, 800);
+        canvas.height = 500;
+
+        // Set initial context properties
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.lineWidth = brushSizeSlider.value;
+        ctx.strokeStyle = colorPicker.value;
+
+        /**
+         * Draws a line from (lastX, lastY) to the new coordinates (x, y).
+         * @param {number} x - The ending x-coordinate.
+         * @param {number} y - The ending y-coordinate.
+         */
+        function draw(x, y) {
+            if (!isDrawing) return; // Stop if mouse is not down
+
+            ctx.beginPath();
+            // Start from the last known position
+            ctx.moveTo(lastX, lastY);
+            // Draw a line to the new position
+            ctx.lineTo(x, y);
+            ctx.stroke(); // Actually draw the line on the canvas
+
+            // Update the last position for the next segment
+            [lastX, lastY] = [x, y];
+        }
+
+        /**
+         * Gets the mouse/touch coordinates relative to the canvas.
+         * @param {MouseEvent|TouchEvent} e - The event object.
+         * @returns {{x: number, y: number}} The coordinates.
+         */
+        function getCoordinates(e) {
+            // For touch events, get the first touch point
+            if (e.touches && e.touches.length > 0) {
+                e.preventDefault(); // Prevent page scrolling
+                return {
+                    x: e.touches[0].clientX - canvas.offsetLeft,
+                    y: e.touches[0].clientY - canvas.offsetTop
+                };
+            }
+            // For mouse events
+            return {
+                x: e.offsetX,
+                y: e.offsetY
+            };
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            const { x, y } = getCoordinates(e);
+            [lastX, lastY] = [x, y];
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+        }
+
+        function handleDraw(e) {
+            const { x, y } = getCoordinates(e);
+            draw(x, y);
+        }
+        
+        // Event Listeners for Mouse
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', handleDraw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseout', stopDrawing); // Stop if mouse leaves canvas
+
+        // Event Listeners for Touch
+        canvas.addEventListener('touchstart', startDrawing);
+        canvas.addEventListener('touchmove', handleDraw);
+        canvas.addEventListener('touchend', stopDrawing);
+
+        // Control Listeners
+        colorPicker.addEventListener('change', (e) => {
+            ctx.strokeStyle = e.target.value;
+        });
+
+        brushSizeSlider.addEventListener('input', (e) => {
+            const size = e.target.value;
+            ctx.lineWidth = size;
+            brushSizeValue.textContent = size;
+        });
+
+        clearCanvasBtn.addEventListener('click', () => {
+            // Clear the entire canvas rectangle
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        });
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            // A more advanced implementation would save the canvas state and redraw it.
+            // For simplicity, we'll just resize it. Note this clears the drawing.
+            canvas.width = Math.min(window.innerWidth - 40, 800);
+            // Re-apply settings after resize, as context is reset
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            ctx.lineWidth = brushSizeSlider.value;
+            ctx.strokeStyle = colorPicker.value;
+        });
+
+    </script>
+
+</body>
+</html>
+
+

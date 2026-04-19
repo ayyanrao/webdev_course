@@ -1,0 +1,240 @@
+﻿<!--
+FILE: 39_bem_architecture.html
+PHASE: 4
+TOPIC: BEM Naming Convention
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEM Naming Convention</title>
+    <style>
+        /*
+            WHAT: BEM (Block, Element, Modifier)
+            WHY: To create a clear, strict, and descriptive naming system for CSS classes. This makes CSS more readable, maintainable, and scalable, especially in large projects or teams. It helps avoid style conflicts and makes the relationship between HTML and CSS explicit.
+            HOW:
+            - Block: A standalone, reusable component. (e.g., `card`, `menu`, `search-form`)
+              - Class name: `.block`
+            - Element: A part of a block that has no meaning on its own. (e.g., `card__title`, `menu__item`)
+              - Class name: `.block__element` (two underscores)
+            - Modifier: A flag on a block or element that changes its appearance or state. (e.g., `card--featured`, `menu__item--active`)
+              - Class name: `.block--modifier` or `.block__element--modifier` (two hyphens)
+        */
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f4f5f7;
+            color: #172b4d;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        header, .info-container {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 3px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        h1, h2 {
+            color: #0052cc;
+        }
+
+        code {
+            background-color: #dfe1e6;
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        }
+
+        /* --- BEM EXAMPLES --- */
+
+        /* Example 1: A 'card' component */
+
+        /* Block */
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #c1c7d0;
+            border-radius: 3px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            max-width: 350px;
+            margin: 1rem;
+        }
+
+        /* Element: Image container within the card */
+        .card__image-container {
+            width: 100%;
+            height: 200px;
+            background-color: #f4f5f7;
+        }
+        .card__image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Element: Content wrapper within the card */
+        .card__content {
+            padding: 1.5rem;
+        }
+
+        /* Element: Title within the card */
+        .card__title {
+            font-size: 1.5rem;
+            margin: 0 0 0.5rem 0;
+            color: #172b4d;
+        }
+
+        /* Element: Text within the card */
+        .card__text {
+            margin: 0 0 1.5rem 0;
+        }
+
+        /* Element: Button within the card */
+        .card__button {
+            display: inline-block;
+            background-color: #0052cc;
+            color: #ffffff;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 3px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        .card__button:hover {
+            background-color: #0065ff;
+        }
+
+        /* Modifier: A 'featured' card has a different style */
+        .card--featured {
+            border-color: #ffab00;
+            border-width: 2px;
+            box-shadow: 0 4px 10px rgba(255, 171, 0, 0.3);
+        }
+
+        /* Modifier: A 'disabled' button has a different style */
+        .card__button--disabled {
+            background-color: #a5adba;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .card__button--disabled:hover {
+            background-color: #a5adba;
+        }
+
+        /* Example 2: A 'menu' component */
+        .menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            background-color: #f4f5f7;
+            border-radius: 3px;
+        }
+        .menu__item {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            position: relative;
+        }
+        .menu__item:hover {
+            background-color: #ebecf0;
+        }
+        /* Modifier for the active item */
+        .menu__item--active {
+            color: #0052cc;
+            font-weight: bold;
+        }
+        .menu__item--active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #0052cc;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BEM: Block, Element, Modifier</h1>
+        <p>A CSS naming convention for creating scalable and maintainable stylesheets.</p>
+    </header>
+
+    <div class="info-container">
+        <h2>WHAT/WHY/HOW</h2>
+        <p><strong>WHAT:</strong> BEM is a methodology for naming CSS classes. It stands for Block, Element, and Modifier. It's not a framework, but a set of rules for how you write your class names.</p>
+        <p><strong>WHY:</strong> It solves many problems in CSS development. It makes your code more <strong>explicit</strong> (you can tell what a class does and where it belongs just by its name), more <strong>reusable</strong> (components are self-contained), and it prevents <strong>style conflicts</strong> by avoiding generic names and deep nesting.</p>
+        <p><strong>HOW:</strong>
+            <ul>
+                <li>A <strong>Block</strong> is a standalone component, like <code>.card</code>.</li>
+                <li>An <strong>Element</strong> is part of a block, denoted by two underscores, like <code>.card__title</code>.</li>
+                <li>A <strong>Modifier</strong> is a variation of a block or element, denoted by two hyphens, like <code>.card--featured</code> or <code>.card__button--disabled</code>.</li>
+            </ul>
+        </p>
+    </div>
+
+    <div class="info-container">
+        <h2>Example 1: The Card Component</h2>
+        <p>Below are three cards built with BEM. Notice how all classes start with <code>.card</code>. This immediately tells you they belong to the card component.</p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center;">
+
+            <!-- Standard Card -->
+            <div class="card">
+                <div class="card__image-container">
+                    <img class="card__image" src="https://images.unsplash.com/photo-1611079839873-c6a42f926a6f?q=80&w=400" alt="Mountain">
+                </div>
+                <div class="card__content">
+                    <h3 class="card__title">Standard Card</h3>
+                    <p class="card__text">This is a basic card component. It has a title, text, and a button.</p>
+                    <a href="#" class="card__button">Learn More</a>
+                </div>
+            </div>
+
+            <!-- Featured Card (uses a Block Modifier) -->
+            <div class="card card--featured">
+                <div class="card__image-container">
+                    <img class="card__image" src="https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?q=80&w=400" alt="Forest">
+                </div>
+                <div class="card__content">
+                    <h3 class="card__title">Featured Card</h3>
+                    <p class="card__text">This card has the <code>.card--featured</code> modifier class, giving it a special border.</p>
+                    <a href="#" class="card__button">Get Started</a>
+                </div>
+            </div>
+
+            <!-- Card with a Disabled Button (uses an Element Modifier) -->
+            <div class="card">
+                <div class="card__image-container">
+                    <img class="card__image" src="https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=400" alt="Valley">
+                </div>
+                <div class="card__content">
+                    <h3 class="card__title">Card with Action</h3>
+                    <p class="card__text">This card's button has the <code>.card__button--disabled</code> modifier class.</p>
+                    <a href="#" class="card__button card__button--disabled">Unavailable</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="info-container">
+        <h2>Example 2: The Menu Component</h2>
+        <p>A navigation menu is another perfect use case for BEM.</p>
+        <ul class="menu">
+            <li class="menu__item">Home</li>
+            <li class="menu__item menu__item--active">Products</li>
+            <li class="menu__item">About Us</li>
+            <li class="menu__item">Contact</li>
+        </ul>
+    </div>
+
+</body>
+</html>
+

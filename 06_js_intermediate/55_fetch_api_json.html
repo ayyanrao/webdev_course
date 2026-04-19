@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Intermediate - Fetch API and JSON</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f0f2f5;
+            color: #1c1e21;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #0056b3;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+        .status.loading {
+            background-color: #e9ecef;
+            color: #495057;
+        }
+        .status.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        #user-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+        #user-list li {
+            background: #f8f9fa;
+            padding: 15px;
+            border: 1px solid #dee2e6;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        #user-list li strong {
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Fetch API: Getting Data from a Server</h1>
+        <p>The Fetch API provides a modern way to make network requests. Here, we'll fetch a list of users from JSONPlaceholder, a free public API for testing.</p>
+        
+        <button id="fetch-users-btn">Fetch Users</button>
+
+        <div id="status-container"></div>
+        
+        <ul id="user-list"></ul>
+    </div>
+
+    <script>
+        // --- DOM Element Selections ---
+        const fetchBtn = document.getElementById('fetch-users-btn');
+        const userList = document.getElementById('user-list');
+        const statusContainer = document.getElementById('status-container');
+
+        // --- API Endpoint ---
+        const API_URL = 'https://jsonplaceholder.typicode.com/users';
+
+        // --- Functions to update the UI ---
+
+        /**
+         * Displays a loading message in the UI.
+         */
+        function showLoadingState() {
+            statusContainer.innerHTML = `<div class="status loading">⏳ Loading data...</div>`;
+            userList.innerHTML = ''; // Clear previous results
+        }
+
+        /**
+         * Displays an error message in the UI.
+         * @param {string} message - The error message to display.
+         */
+        function showErrorState(message) {
+            statusContainer.innerHTML = `<div class="status error">❌ Error: ${message}</div>`;
+        }
+
+        /**
+         * Clears any status messages.
+         */
+        function clearStatus() {
+            statusContainer.innerHTML = '';
+        }
+
+        /**
+         * Renders the fetched user data into the list.
+         * @param {Array} users - An array of user objects.
+         */
+        function renderUsers(users) {
+            userList.innerHTML = ''; // Clear list before rendering
+            users.forEach(user => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <strong>${user.name}</strong> (@${user.username})<br>
+                    Email: ${user.email}<br>
+                    Website: <a href="http://${user.website}" target="_blank">${user.website}</a>
+                `;
+                userList.appendChild(li);
+            });
+        }
+
+        // --- Fetch Logic ---
+        fetchBtn.addEventListener('click', () => {
+            showLoadingState();
+
+            // fetch() returns a Promise.
+            fetch(API_URL)
+                .then(response => {
+                    // The first .then() handles the initial response from the server.
+                    // We need to check if the request was successful (status code 200-299).
+                    if (!response.ok) {
+                        // If not, we throw an error to be caught by the .catch() block.
+                        throw new Error(`Network response was not ok. Status: ${response.status}`);
+                    }
+                    // response.json() is another asynchronous operation that parses the response body as JSON.
+                    // It also returns a Promise.
+                    return response.json();
+                })
+                .then(data => {
+                    // This .then() receives the parsed JSON data.
+                    console.log('Successfully fetched data:', data);
+                    clearStatus();
+                    renderUsers(data);
+                })
+                .catch(error => {
+                    // The .catch() block will execute if any part of the Promise chain fails.
+                    // This includes network errors or the error we threw manually.
+                    console.error('Fetch error:', error);
+                    showErrorState(error.message);
+                });
+        });
+
+        /*
+        KEY CONCEPTS:
+        1.  fetch(): A global function that starts the process of fetching a resource from the network. It returns a Promise.
+        2.  Promise: An object representing the eventual completion (or failure) of an asynchronous operation. It allows you to associate handlers with an async action's eventual success value or failure reason.
+        3.  .then(onFulfilled, onRejected): Schedules functions to be called when the Promise is fulfilled (succeeds) or rejected (fails). We often chain .then() calls.
+        4.  .catch(onRejected): A shorthand for .then(null, onRejected). It's used for error handling in the promise chain.
+        5.  Response Object: The initial object returned by a successful fetch(). It doesn't contain the data directly, but it has methods like .json(), .text(), etc., to parse the body of the response. These methods are also asynchronous.
+        6.  JSON (JavaScript Object Notation): A lightweight data-interchange format that is easy for humans to read and write and easy for machines to parse and generate. It's the standard for APIs on the web.
+        */
+    </script>
+
+</body>
+</html>
+
+

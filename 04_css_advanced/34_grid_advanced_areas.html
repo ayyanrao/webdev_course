@@ -1,0 +1,210 @@
+﻿<!--
+FILE: 34_grid_advanced_areas.html
+PHASE: 4
+TOPIC: Advanced CSS Grid & grid-template-areas
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced CSS Grid & grid-template-areas</title>
+    <style>
+        /* WHAT: Basic styles for the page */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef1f5;
+            color: #334155;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            color: #4338ca;
+            margin: 0;
+        }
+
+        h2 {
+            color: #4338ca;
+            border-bottom: 2px solid #a5b4fc;
+            padding-bottom: 10px;
+            margin-top: 2rem;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .grid-item {
+            background-color: #a5b4fc;
+            color: #1e1b4b;
+            padding: 1rem;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: 2px solid #6366f1;
+        }
+
+        /* --- EXAMPLES --- */
+
+        /*
+            WHAT: grid-template-areas
+            WHY: To create complex, responsive layouts in a highly readable and intuitive way. It allows you to visualize the layout directly in your CSS, making it easier to understand and modify than using line numbers.
+            HOW:
+            1. Name your grid items using the `grid-area` property.
+            2. On the grid container, use `grid-template-areas` to define the layout. Each string represents a row, and the names you use correspond to the `grid-area` of the items.
+            3. Use a period (`.`) to signify an empty cell.
+            4. Use media queries to redefine `grid-template-areas` for different screen sizes, completely changing the layout.
+        */
+
+        /* Example 1: Classic Holy Grail Layout */
+        .holy-grail-container {
+            display: grid;
+            gap: 1rem;
+            /* Define the layout for larger screens */
+            grid-template-areas:
+                "header header header"
+                "nav    main   aside"
+                "footer footer footer";
+            grid-template-columns: 1fr 3fr 1fr;
+            grid-template-rows: auto 1fr auto;
+            min-height: 400px;
+        }
+
+        /* Assign grid items to their named areas */
+        .hg-header { grid-area: header; background-color: #c7d2fe; }
+        .hg-nav    { grid-area: nav;    background-color: #e0e7ff; }
+        .hg-main   { grid-area: main;   background-color: #eef2ff; }
+        .hg-aside  { grid-area: aside;  background-color: #e0e7ff; }
+        .hg-footer { grid-area: footer; background-color: #c7d2fe; }
+
+        /* On smaller screens, stack the layout */
+        @media (max-width: 768px) {
+            .holy-grail-container {
+                grid-template-areas:
+                    "header"
+                    "nav"
+                    "main"
+                    "aside"
+                    "footer";
+                grid-template-columns: 1fr; /* Single column */
+                grid-template-rows: auto;
+            }
+        }
+
+        /* Example 2: Dashboard Layout */
+        .dashboard-container {
+            display: grid;
+            gap: 1rem;
+            height: 500px;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: 100px auto 150px;
+            grid-template-areas:
+                "title  stat1  stat2  stat3"
+                "main   main   chart1 chart1"
+                "main   main   chart2 chart2";
+        }
+        .dash-title  { grid-area: title;  background-color: #fecdd3; }
+        .dash-stat1  { grid-area: stat1;  background-color: #fde68a; }
+        .dash-stat2  { grid-area: stat2;  background-color: #bbf7d0; }
+        .dash-stat3  { grid-area: stat3;  background-color: #bfdbfe; }
+        .dash-main   { grid-area: main;   background-color: #ddd6fe; }
+        .dash-chart1 { grid-area: chart1; background-color: #e9d5ff; }
+        .dash-chart2 { grid-area: chart2; background-color: #fbcfe8; }
+
+        /* Example 3: Overlapping Items with z-index */
+        .overlap-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 100px);
+            gap: 10px;
+            /* We can define areas even if we don't use grid-template-areas
+               to make placing items easier */
+        }
+        .overlap-bg {
+            /* Spans from column line 1 to 4, and row line 1 to 4 */
+            grid-column: 1 / 4;
+            grid-row: 1 / 4;
+            background-color: #f1f5f9;
+            z-index: 1;
+        }
+        .overlap-fg {
+            /* Spans from column line 2 to 3, and row line 2 to 3 */
+            grid-column: 2 / 3;
+            grid-row: 2 / 3;
+            background-color: #be185d;
+            color: white;
+            z-index: 2; /* Higher z-index appears on top */
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Advanced CSS Grid & <code>grid-template-areas</code></h1>
+        <p>Design complex and responsive layouts with intuitive, visual CSS.</p>
+    </header>
+
+    <div class="container">
+        <h2>WHAT/WHY/HOW</h2>
+        <p><strong>WHAT:</strong> <code>grid-template-areas</code> is a CSS Grid property that allows you to define a grid layout by naming grid areas and arranging them in a visual format.</p>
+        <p><strong>WHY:</strong> It makes your layout code incredibly readable and maintainable. Instead of counting grid lines, you assign meaningful names to sections (like 'header', 'sidebar', 'content') and then draw your layout. It's also fantastic for responsive design, as you can completely rearrange the "drawing" inside a media query.</p>
+        <p><strong>HOW:</strong> Give each grid item a name with <code>grid-area: my-area-name;</code>. On the grid container, use <code>grid-template-areas</code> and write out your rows as strings. Use the names you defined, and use a period <code>.</code> for empty cells.</p>
+    </div>
+
+    <div class="container">
+        <h2>1. The "Holy Grail" Layout</h2>
+        <p>A classic web layout with a header, footer, main content, and side navigation. With <code>grid-template-areas</code>, it's easy to define and then stack on smaller screens. <strong>Resize your browser to see it change!</strong></p>
+        <div class="holy-grail-container">
+            <div class="grid-item hg-header">Header</div>
+            <div class="grid-item hg-nav">Nav</div>
+            <div class="grid-item hg-main">Main Content</div>
+            <div class="grid-item hg-aside">Aside</div>
+            <div class="grid-item hg-footer">Footer</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>2. Dashboard Layout</h2>
+        <p>This property is perfect for complex, non-uniform layouts like dashboards. Notice how 'main' spans multiple rows and columns seamlessly.</p>
+        <div class="dashboard-container">
+            <div class="grid-item dash-title">Title</div>
+            <div class="grid-item dash-stat1">Stat 1</div>
+            <div class="grid-item dash-stat2">Stat 2</div>
+            <div class="grid-item dash-stat3">Stat 3</div>
+            <div class="grid-item dash-main">Main Panel</div>
+            <div class="grid-item dash-chart1">Chart 1</div>
+            <div class="grid-item dash-chart2">Chart 2</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>3. Advanced: Overlapping Items</h2>
+        <p>Grid also allows items to overlap. By explicitly setting the start and end grid lines with <code>grid-column</code> and <code>grid-row</code>, and using <code>z-index</code>, you can layer elements on top of each other.</p>
+        <div class="overlap-container">
+            <div class="grid-item overlap-bg">Background</div>
+            <div class="grid-item overlap-fg">Foreground</div>
+        </div>
+    </div>
+
+</body>
+</html>
+

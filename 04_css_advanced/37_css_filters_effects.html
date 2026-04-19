@@ -1,0 +1,225 @@
+﻿<!--
+FILE: 37_css_filters_effects.html
+PHASE: 4
+TOPIC: CSS Filters & Effects
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Filters & Effects</title>
+    <style>
+        /* WHAT: Basic styles for the page */
+        body {
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            color: #d81b60;
+            margin: 0;
+        }
+
+        h2 {
+            color: #d81b60;
+            border-bottom: 2px solid #f48fb1;
+            padding-bottom: 10px;
+            margin-top: 2rem;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .example-box {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filtered-item {
+            width: 150px;
+            height: 150px;
+            transition: filter 0.4s ease, transform 0.4s ease;
+            cursor: pointer;
+        }
+
+        .filtered-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* --- EXAMPLES --- */
+
+        /*
+            WHAT: CSS Filters
+            WHY: To apply graphical effects like blur, brightness, contrast, and color shifting directly to elements (especially images) in the browser. This allows for dynamic, interactive visual effects without needing image editing software.
+            HOW: Use the `filter` property with one or more filter functions, like `blur()`, `brightness()`, `saturate()`, etc. You can chain multiple filters together.
+        */
+
+        /* Example 1: Blur Filter */
+        .filter-blur:hover {
+            filter: blur(5px);
+        }
+
+        /* Example 2: Grayscale Filter */
+        .filter-grayscale {
+            filter: grayscale(100%);
+        }
+        .filter-grayscale:hover {
+            filter: grayscale(0%);
+        }
+
+        /* Example 3: Brightness & Contrast */
+        .filter-brightness-contrast:hover {
+            filter: brightness(1.5) contrast(1.2);
+        }
+
+        /* Example 4: Sepia Filter */
+        .filter-sepia {
+            filter: sepia(80%);
+        }
+        .filter-sepia:hover {
+            filter: sepia(0%);
+        }
+
+        /* Example 5: Hue-Rotate Filter */
+        .filter-hue-rotate:hover {
+            filter: hue-rotate(180deg); /* Shift colors by 180 degrees on the color wheel */
+        }
+
+        /* Example 6: Invert Filter */
+        .filter-invert:hover {
+            filter: invert(100%);
+        }
+
+        /* Example 7: Saturate Filter */
+        .filter-saturate {
+            filter: saturate(0.2); /* Desaturated initially */
+        }
+        .filter-saturate:hover {
+            filter: saturate(2.5); /* Super-saturated on hover */
+        }
+
+        /* Example 8: Chaining Multiple Filters for a "Vintage" Look */
+        .filter-vintage {
+            filter: sepia(0.5) contrast(1.1) brightness(0.9) saturate(0.8);
+        }
+        .filter-vintage:hover {
+            filter: none; /* Remove all filters on hover */
+            transform: scale(1.05);
+        }
+
+        /* backdrop-filter example */
+        .backdrop-container {
+            position: relative;
+            height: 250px;
+            background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .frosted-glass {
+            width: 70%;
+            height: 60%;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            /* This is the key property! It filters what's BEHIND the element. */
+            backdrop-filter: blur(10px) saturate(150%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>CSS Filters & Effects</h1>
+        <p>Apply Instagram-like visual effects to elements directly in the browser.</p>
+    </header>
+
+    <div class="container">
+        <h2>WHAT/WHY/HOW</h2>
+        <p><strong>WHAT:</strong> The <code>filter</code> property applies graphical effects like blur, saturation, or color shifting to an element. The <code>backdrop-filter</code> property applies filters to the area <em>behind</em> an element.</p>
+        <p><strong>WHY:</strong> Filters allow for rich, dynamic visual treatments of images and other content without needing to create multiple image assets. They are perfect for hover effects, creating disabled states, or advanced UI designs like "frosted glass".</p>
+        <p><strong>HOW:</strong> Apply <code>filter: function(value);</code> to an element. You can chain multiple functions together, separated by spaces. For example: <code>filter: blur(5px) brightness(1.2);</code>.</p>
+    </div>
+
+    <div class="container">
+        <h2><code>filter</code> Examples (Hover to see the effect)</h2>
+        <div class="example-box">
+            <div class="filtered-item filter-blur" title="blur(5px)">
+                <img src="https://images.unsplash.com/photo-1559181567-c3190ca9959b?q=80&w=400" alt="Fruit">
+            </div>
+            <div class="filtered-item filter-grayscale" title="grayscale(100%)">
+                <img src="https://images.unsplash.com/photo-1528825871115-3581a5387919?q=80&w=400" alt="Bananas">
+            </div>
+            <div class="filtered-item filter-brightness-contrast" title="brightness(1.5) contrast(1.2)">
+                <img src="https://images.unsplash.com/photo-1587132137056-bfbf0166836e?q=80&w=400" alt="Strawberry">
+            </div>
+            <div class="filtered-item filter-sepia" title="sepia(80%)">
+                <img src="https://images.unsplash.com/photo-1571771894824-265181114973?q=80&w=400" alt="Pineapple">
+            </div>
+            <div class="filtered-item filter-hue-rotate" title="hue-rotate(180deg)">
+                <img src="https://images.unsplash.com/photo-1481349518771-20055b2a7b24?q=80&w=400" alt="Single Banana">
+            </div>
+            <div class="filtered-item filter-invert" title="invert(100%)">
+                <img src="https://images.unsplash.com/photo-1543158262-a3247a3a40f7?q=80&w=400" alt="Grapes">
+            </div>
+            <div class="filtered-item filter-saturate" title="saturate(2.5)">
+                <img src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?q=80&w=400" alt="Pineapple Slice">
+            </div>
+            <div class="filtered-item filter-vintage" title="Multiple Filters">
+                <img src="https://images.unsplash.com/photo-1521997888-58ce0c63512d?q=80&w=400" alt="Watermelon">
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2><code>backdrop-filter</code> Example: Frosted Glass</h2>
+        <p>The <code>backdrop-filter</code> property lets us create effects like the "frosted glass" popular in modern UIs. The text panel below is semi-transparent, but it also blurs the portion of the background image that is <em>behind</em> it.</p>
+        <div class="backdrop-container">
+            <div class="frosted-glass">
+                Frosted Glass Effect
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+

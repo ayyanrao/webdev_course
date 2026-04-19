@@ -1,0 +1,124 @@
+﻿<!--
+    Author: GitHub Copilot
+    Date: 2026-04-19
+    Description: Advanced JavaScript concepts: The Prototype Chain and Prototypal Inheritance.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Advanced: The Prototype Chain</title>
+    <style>
+        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; line-height: 1.8; color: #333; max-width: 900px; margin: 20px auto; padding: 0 20px; background-color: #fdfdfd; }
+        h1, h2, h3 { color: #1a253c; border-bottom: 2px solid #e0e0e0; padding-bottom: 10px; }
+        pre { background-color: #2d2d2d; color: #f1f1f1; padding: 20px; border-radius: 8px; white-space: pre-wrap; word-wrap: break-word; font-size: 14px; line-height: 1.5; }
+        code { font-family: 'Fira Code', 'Courier New', Courier, monospace; }
+        .interactive-section { background-color: #f8f9fa; border: 1px solid #e9ecef; padding: 25px; border-radius: 8px; margin-top: 25px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .output-display { margin-top: 15px; font-family: 'Fira Code', monospace; background-color: #e9ecef; padding: 15px; border-radius: 5px; white-space: pre-wrap; }
+        button { background-color: #28a745; color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; transition: background-color 0.3s ease; }
+        button:hover { background-color: #218838; }
+    </style>
+</head>
+<body>
+
+    <h1>The Prototype Chain and Prototypal Inheritance</h1>
+
+    <h2>1. What is a Prototype?</h2>
+    <p>In JavaScript, almost everything is an object. Every object has a private property which holds a link to another object called its <strong>prototype</strong>. That prototype object has a prototype of its own, and so on, until an object is reached with `null` as its prototype. By definition, `null` has no prototype and acts as the final link in this <strong>prototype chain</strong>.</p>
+    <p>This chain is the mechanism through which JavaScript implements inheritance.</p>
+
+    <h2>2. How the Prototype Chain Works</h2>
+    <p>When you try to access a property on an object, JavaScript first checks if the property exists on the object itself. If not, it looks at the object's prototype. If it's still not found, it checks the prototype's prototype, and so on, all the way up the chain until it either finds the property or reaches the end (`null`).</p>
+
+    <pre><code>
+// Let's create a basic object.
+const animal = {
+  isAlive: true,
+  breathe: function() {
+    return "Inhale, Exhale.";
+  }
+};
+
+// We can use Object.create() to set an object's prototype.
+const dog = Object.create(animal);
+dog.bark = function() {
+  return "Woof!";
+};
+
+// 'bark' is on the dog object itself.
+console.log(dog.bark()); // "Woof!"
+
+// 'breathe' is not on dog, so JS looks up the chain to 'animal'.
+console.log(dog.breathe()); // "Inhale, Exhale."
+
+// 'toString' is not on dog or animal, so JS looks further up
+// the chain to Object.prototype.
+console.log(dog.toString()); // "[object Object]"
+    </code></pre>
+
+    <h2>3. Constructor Functions and `prototype`</h2>
+    <p>Before ES6 classes, constructor functions were the primary way to create objects of a similar type. Every function in JavaScript has a special `prototype` property. When you create an object using `new`, the new object's internal prototype is set to the constructor function's `prototype` property.</p>
+    <p>This is efficient because all instances share the same methods from the prototype, saving memory.</p>
+
+    <div class="interactive-section">
+        <h3>Interactive Demo: Building a 'Creature'</h3>
+        <p>Here we define a `Creature` constructor and add a shared method to its prototype. Then we create an instance. Click the button to see how the instance can access properties from itself and its prototype.</p>
+        <button id="inspectBtn">Inspect 'goblin'</button>
+        <div id="output" class="output-display">Click the button to inspect the object.</div>
+    </div>
+
+    <script>
+        // --- INTERACTIVE PROTOTYPE DEMO SCRIPT ---
+
+        /**
+         * A constructor function for creating Creature objects.
+         * @param {string} name - The name of the creature.
+         * @param {number} hp - The creature's hit points.
+         */
+        function Creature(name, hp) {
+            // These are "own properties" - they exist directly on each instance.
+            this.name = name;
+            this.hp = hp;
+        }
+
+        // This method is added to the prototype.
+        // It will be shared by ALL instances of Creature, saving memory.
+        Creature.prototype.greet = function() {
+            return `${this.name} says hello!`;
+        };
+
+        // Create an instance of Creature.
+        // The 'goblin' object's internal prototype now points to Creature.prototype.
+        const goblin = new Creature('Grizelda the Goblin', 50);
+
+        // Add a property directly to the instance.
+        goblin.weapon = 'Rusty Dagger';
+
+        document.getElementById('inspectBtn').addEventListener('click', () => {
+            const output = document.getElementById('output');
+            let inspectionResult = `--- Inspecting 'goblin' ---\n\n`;
+
+            // hasOwnProperty checks for properties on the object itself, not the prototype chain.
+            inspectionResult += `Own property 'name'? ${goblin.hasOwnProperty('name')}\n`;
+            inspectionResult += `Value: ${goblin.name}\n\n`;
+
+            inspectionResult += `Own property 'weapon'? ${goblin.hasOwnProperty('weapon')}\n`;
+            inspectionResult += `Value: ${goblin.weapon}\n\n`;
+
+            // 'greet' is not an "own" property. It's on the prototype.
+            inspectionResult += `Own property 'greet'? ${goblin.hasOwnProperty('greet')}\n`;
+            inspectionResult += `But we can still call it: ${goblin.greet()}\n\n`;
+
+            // We can inspect the prototype chain directly.
+            const proto = Object.getPrototypeOf(goblin);
+            inspectionResult += `Is goblin's prototype === Creature.prototype? ${proto === Creature.prototype}\n`;
+
+            output.textContent = inspectionResult;
+        });
+    </script>
+
+</body>
+</html>
+
+

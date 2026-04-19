@@ -1,0 +1,237 @@
+﻿<!--
+╔══════════════════════════════════════════════════════════════╗
+║  FILE    : 26_responsive_media_queries.html                 ║
+║  PHASE   : CSS Layout                                       ║
+║  TOPIC   : Responsive Media Queries                         ║
+║  OPENS   : Open in browser — no server needed               ║
+║  PREREQS : 25_css_grid.html                                 ║
+╚══════════════════════════════════════════════════════════════╝
+
+	WHAT YOU WILL LEARN:
+	- How min-width and max-width queries target different screen ranges
+	- How orientation and color scheme queries adapt UI contextually
+	- How to build mobile-first navigation and card grids
+
+	KEY CONCEPT:
+	Media queries let CSS respond to device conditions without JavaScript.
+	A mobile-first approach starts with small-screen defaults, then adds larger-screen rules.
+	Min-width queries scale upward, max-width queries fine-tune smaller limits.
+	You can also adapt for orientation and user theme preferences like dark mode.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>26 - Responsive Media Queries</title>
+	<style>
+		/* ── CONCEPT: Mobile-first base styles (around 320px and up) ─────────────── */
+		/* WHY: Starting small ensures essential content works before enhancements. */
+		:root {
+			--bg: #f8fafc;
+			--surface: #ffffff;
+			--ink: #1f2937;
+			--line: #d8e2ef;
+			--accent: #0284c7;
+			--radius: 12px;
+		}
+
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			font-family: "Segoe UI", sans-serif;
+			color: var(--ink);
+			background: linear-gradient(180deg, #edf8ff, var(--bg));
+			line-height: 1.55;
+		}
+
+		.page {
+			width: min(100% - 1rem, 1120px);
+			margin: 1rem auto 2rem;
+			display: grid;
+			gap: 1rem;
+		}
+
+		.card {
+			background: var(--surface);
+			border: 1px solid var(--line);
+			border-radius: var(--radius);
+			padding: 1rem;
+		}
+
+		/* ── CONCEPT: Mobile-first nav ─────────────── */
+		/* WHY: Vertical stacks are easier on narrow screens. */
+		.nav {
+			display: flex;
+			flex-direction: column;
+			gap: 0.5rem;
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+
+		.nav a {
+			display: block;
+			text-decoration: none;
+			background: #e0f2fe;
+			color: #075985;
+			padding: 0.55rem 0.75rem;
+			border-radius: 999px;
+			border: 1px solid #bae6fd;
+		}
+
+		/* ── CONCEPT: Mobile-first card grid ─────────────── */
+		/* WHY: One column first avoids tiny unreadable cards on narrow devices. */
+		.lesson-grid {
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: 0.7rem;
+		}
+
+		.lesson-grid article {
+			background: #f0f9ff;
+			border: 1px solid #cfe8fb;
+			border-radius: 10px;
+			padding: 0.75rem;
+		}
+
+		.tiny-note {
+			padding: 0.5rem 0.7rem;
+			border-radius: 8px;
+			background: #fff7ed;
+			border: 1px solid #fed7aa;
+			color: #9a3412;
+		}
+
+		.orientation-badge {
+			display: inline-block;
+			padding: 0.25rem 0.7rem;
+			border-radius: 999px;
+			background: #e2e8f0;
+			font-weight: 700;
+			font-size: 0.88rem;
+		}
+
+		/* ── CONCEPT: min-width breakpoint at 768px ─────────────── */
+		/* WHY: Tablet width can support horizontal nav and 2-column cards. */
+		@media (min-width: 768px) {
+			.nav {
+				flex-direction: row;
+				flex-wrap: wrap;
+			}
+
+			.lesson-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+		}
+
+		/* ── CONCEPT: min-width breakpoint at 1200px ─────────────── */
+		/* WHY: Large desktop screens can present more content per row. */
+		@media (min-width: 1200px) {
+			.lesson-grid {
+				grid-template-columns: repeat(4, minmax(0, 1fr));
+			}
+
+			.page {
+				gap: 1.2rem;
+			}
+		}
+
+		/* ── CONCEPT: max-width fine tuning ─────────────── */
+		/* WHY: max-width catches extra-small devices for readability tweaks. */
+		@media (max-width: 360px) {
+			body {
+				font-size: 0.95rem;
+			}
+
+			.nav a {
+				padding-inline: 0.55rem;
+			}
+		}
+
+		/* ── CONCEPT: Orientation query ─────────────── */
+		/* WHY: Landscape often has less vertical space, so compact indicators help. */
+		@media (orientation: landscape) {
+			.orientation-badge {
+				background: #bbf7d0;
+				color: #166534;
+			}
+		}
+
+		/* ── CONCEPT: User color-scheme preference ─────────────── */
+		/* WHY: Respecting preferred dark mode improves comfort for many users. */
+		@media (prefers-color-scheme: dark) {
+			:root {
+				--bg: #0f172a;
+				--surface: #111827;
+				--ink: #e5e7eb;
+				--line: #334155;
+			}
+
+			.nav a {
+				background: #082f49;
+				color: #dbeafe;
+				border-color: #0c4a6e;
+			}
+
+			.lesson-grid article {
+				background: #132238;
+				border-color: #1d4f7a;
+			}
+		}
+	</style>
+</head>
+<body>
+	<!-- ── SECTION: Lesson Intro ──────────────────────── -->
+	<main class="page">
+		<section class="card">
+			<h1>Responsive Media Queries in Practice</h1>
+			<p>
+				Resize your browser to see each query activate. This page demonstrates small-to-large progression.
+			</p>
+			<span class="orientation-badge">Orientation-aware badge</span>
+		</section>
+
+		<!-- ── SECTION: Example 1 ──────────────────────── -->
+		<section class="card">
+			<h2>Example 1: Mobile-first Navigation</h2>
+			<p>WHY: vertical links are easier to tap on 320px screens, then switch to rows on larger widths.</p>
+			<ul class="nav" aria-label="Responsive nav">
+				<li><a href="#">Overview</a></li>
+				<li><a href="#">Lessons</a></li>
+				<li><a href="#">Challenges</a></li>
+				<li><a href="#">Resources</a></li>
+			</ul>
+		</section>
+
+		<!-- ── SECTION: Example 2 ──────────────────────── -->
+		<section class="card">
+			<h2>Example 2: Card Grid at 320 / 768 / 1200</h2>
+			<p>WHY: one column on phones, two on tablets, four on desktops balances density and readability.</p>
+			<div class="lesson-grid">
+				<article><h3>Card 1</h3><p>Base: 1 column</p></article>
+				<article><h3>Card 2</h3><p>At 768px: 2 columns</p></article>
+				<article><h3>Card 3</h3><p>At 1200px: 4 columns</p></article>
+				<article><h3>Card 4</h3><p>Each breakpoint improves scanning speed.</p></article>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 3 ──────────────────────── -->
+		<section class="card">
+			<h2>Example 3: max-width for Very Small Screens</h2>
+			<p class="tiny-note">
+				On extra-small screens, slight font and padding reductions avoid awkward wrapping.
+			</p>
+		</section>
+
+		<!-- ── SECTION: Example 4 ──────────────────────── -->
+		<section class="card">
+			<h2>Example 4: Orientation + Color Scheme Queries</h2>
+			<p>
+				Landscape changes the badge style, and your system dark preference updates colors automatically.
+			</p>
+		</section>
+	</main>
+</body>
+</html>
+

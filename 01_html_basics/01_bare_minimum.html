@@ -1,0 +1,97 @@
+﻿<!--
+FILE: 01_bare_minimum.html
+PHASE: 01_html_basics
+TOPIC: Bare Minimum HTML5 Document
+OPENS: Browser as a valid standalone page
+PREREQS: None
+
+WHAT YOU WILL LEARN:
+- The minimum required parts of a complete HTML5 file.
+- The role of doctype, html, head, and body.
+- Why metadata belongs in head and visible content belongs in body.
+- How to create simple visible examples inside a valid page skeleton.
+
+KEY CONCEPT:
+A browser may attempt to render incomplete snippets, but professional HTML starts with
+a full document structure so behavior stays predictable, accessible, and maintainable.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- ── SECTION: core document metadata ──────────────────────── -->
+	<!-- WHAT: charset tells the browser how text is encoded. -->
+	<!-- WHY: UTF-8 avoids garbled symbols and supports most languages. -->
+	<!-- HOW: Put it near the top of the head. -->
+	<meta charset="UTF-8">
+
+	<!-- WHAT: viewport controls mobile layout scaling behavior. -->
+	<!-- WHY: Without this, mobile pages often render zoomed out and tiny. -->
+	<!-- HOW: Use width=device-width with initial-scale=1.0. -->
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<!-- WHAT: title names the page in browser tabs and bookmarks. -->
+	<!-- WHY: Good titles improve usability and navigation clarity. -->
+	<!-- HOW: Keep it descriptive and lesson-specific. -->
+	<title>HTML Basics 01 - Bare Minimum Document</title>
+</head>
+<body>
+	<!-- ── SECTION: page introduction ──────────────────────── -->
+	<header>
+		<h1>Lesson 01: Bare Minimum HTML5</h1>
+		<p>This page is a complete HTML document with several simple visible examples.</p>
+	</header>
+
+	<!-- ── SECTION: visible examples in the body ──────────────────────── -->
+	<main>
+		<section>
+			<h2>Example 1: A primary heading</h2>
+			<p>The <strong>h1</strong> and <strong>h2</strong> tags make page structure readable.</p>
+		</section>
+
+		<section>
+			<h2>Example 2: A regular paragraph</h2>
+			<p>Paragraphs are the default container for readable blocks of text.</p>
+		</section>
+
+		<section>
+			<h2>Example 3: A horizontal rule</h2>
+			<p>Content can be separated visually with a thematic break.</p>
+			<hr>
+			<p>The line above is created using the <strong>hr</strong> element.</p>
+		</section>
+
+		<section>
+			<h2>Example 4: A short list</h2>
+			<ul>
+				<li>doctype at the top</li>
+				<li>head for metadata</li>
+				<li>body for visible content</li>
+			</ul>
+		</section>
+
+		<section>
+			<h2>Example 5: A block quote</h2>
+			<blockquote cite="https://developer.mozilla.org/">
+				Browsers are forgiving, but authors should still write valid, complete HTML.
+			</blockquote>
+		</section>
+
+		<section>
+			<h2>Example 6: Footer-style contact text</h2>
+			<address>
+				Practice Page Author<br>
+				Beginner Web Dev Course
+			</address>
+		</section>
+	</main>
+
+	<!-- ── SECTION: page closing content ──────────────────────── -->
+	<!-- WHAT: footer wraps closing notes for the whole page. -->
+	<!-- WHY: It signals the end of main content to readers and assistive tech. -->
+	<!-- HOW: Place it as a sibling after main content. -->
+	<footer>
+		<p>End of Lesson 01. You now have a valid HTML5 skeleton.</p>
+	</footer>
+</body>
+</html>
+

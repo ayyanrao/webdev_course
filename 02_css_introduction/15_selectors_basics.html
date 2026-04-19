@@ -1,0 +1,218 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>15 Selectors Basics | CSS Introduction</title>
+	<style>
+		/* ── CONCEPT: Base page style ─────────────── */
+		:root {
+			--bg: #f3f7fb;
+			--card: #ffffff;
+			--ink: #1f2937;
+			--line: #d1dbe7;
+			--accent: #0b7285;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: Arial, Helvetica, sans-serif;
+			background: var(--bg);
+			color: var(--ink);
+			line-height: 1.5;
+		}
+
+		main {
+			max-width: 1020px;
+			margin: 0 auto;
+			padding: 1rem;
+		}
+
+		section {
+			background: var(--card);
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			padding: 1rem;
+			margin-bottom: 1rem;
+		}
+
+		.demo {
+			border: 1px dashed #b6c7da;
+			border-radius: 10px;
+			padding: 0.8rem;
+			margin-top: 0.6rem;
+			background: #fbfdff;
+		}
+
+		/* ── CONCEPT: Universal selector (*) ─────────────── */
+		/* WHY: Useful for quick resets, but do not overuse heavy styling with it. */
+		#universal-demo * {
+			border-left: 4px solid #c7d9ee;
+			padding-left: 0.4rem;
+		}
+
+		/* ── CONCEPT: Type, class, and id selectors ─────────────── */
+		#basic-demo p {
+			color: #0f4c81;
+		}
+
+		#basic-demo .highlight {
+			background: #fff2bf;
+			font-weight: 700;
+		}
+
+		#basic-demo #single-item {
+			border: 2px solid #f59e0b;
+			padding: 0.4rem;
+			border-radius: 6px;
+		}
+
+		/* ── CONCEPT: Group and combinator selectors ─────────────── */
+		#group-demo h3,
+		#group-demo h4 {
+			color: #7c3aed;
+			margin-bottom: 0.2rem;
+		}
+
+		#combo-demo .panel p {
+			color: #166534;
+		}
+
+		#combo-demo .panel > li {
+			color: #334155;
+		}
+
+		#combo-demo h5 + p {
+			background: #dbeafe;
+			padding: 0.3rem;
+		}
+
+		#combo-demo .start ~ p {
+			border-left: 3px solid #0ea5e9;
+			padding-left: 0.5rem;
+		}
+
+		/* ── CONCEPT: Attribute selectors ─────────────── */
+		#attr-demo input[type="email"] {
+			border: 2px solid #0ea5e9;
+			padding: 0.35rem;
+			border-radius: 6px;
+		}
+
+		#attr-demo a[href^="https"] {
+			color: #047857;
+			font-weight: 700;
+		}
+
+		#attr-demo [data-level="vip"] {
+			background: #fee2e2;
+			padding: 0.25rem 0.45rem;
+			border-radius: 4px;
+		}
+
+		#attr-demo [title~="hot"] {
+			text-decoration: underline wavy #dc2626;
+		}
+	</style>
+</head>
+<body>
+	<!--
+	╔══════════════════════════════════════════════════════════════╗
+	║  FILE    : 15_selectors_basics.html                          ║
+	║  PHASE   : CSS Introduction                                  ║
+	║  TOPIC   : Basic CSS Selectors                               ║
+	║  OPENS   : Open in browser — no server needed                ║
+	║  PREREQS : Internal CSS and class/id attributes              ║
+	╚══════════════════════════════════════════════════════════════╝
+
+		WHAT YOU WILL LEARN:
+		- How CSS selectors choose which elements to style
+		- The difference between type, class, id, and combinator selectors
+		- How attribute selectors target elements by attribute values
+
+		KEY CONCEPT:
+		A selector is the "address" CSS uses to find elements.
+		Better selectors make styles easier to understand and maintain.
+		Class selectors are common for reusable UI pieces.
+		Attribute selectors are powerful when you need targeted, precise styling.
+	-->
+
+	<main>
+		<!-- ── SECTION: Lesson Header ──────────────────────── -->
+		<section>
+			<h1>Lesson 15: Selector Basics</h1>
+			<p>Each example below highlights a specific selector type in action.</p>
+		</section>
+
+		<!-- ── SECTION: Example 1 — Universal Selector ──────────────────────── -->
+		<section id="universal-demo">
+			<h2>Example 1: Universal Selector <code>*</code></h2>
+			<div class="demo">
+				<p>Paragraph in universal demo</p>
+				<strong>Strong text</strong>
+				<span>Span text</span>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 2 — Type, Class, ID ──────────────────────── -->
+		<section id="basic-demo">
+			<h2>Example 2: Type, Class, and ID</h2>
+			<div class="demo">
+				<p>Type selector styles all paragraphs here.</p>
+				<p class="highlight">Class selector styles this highlighted paragraph.</p>
+				<p id="single-item">ID selector styles this one unique paragraph.</p>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 3 — Group Selector ──────────────────────── -->
+		<section id="group-demo">
+			<h2>Example 3: Group Selector</h2>
+			<div class="demo">
+				<h3>Grouped heading level 3</h3>
+				<h4>Grouped heading level 4</h4>
+				<p>Both headings share one style rule.</p>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 4 — Descendant, Child, and Siblings ──────────────────────── -->
+		<section id="combo-demo">
+			<h2>Example 4: Combinator Selectors</h2>
+			<div class="demo">
+				<div class="panel">
+					<p>Descendant selector: panel paragraph.</p>
+					<ul>
+						<li>Child selector: direct list item.</li>
+						<li>Child selector: another direct list item.</li>
+					</ul>
+				</div>
+
+				<h5>Adjacent sibling heading</h5>
+				<p>Adjacent sibling paragraph (styled).</p>
+
+				<p class="start">Starter paragraph for general sibling demo.</p>
+				<p>General sibling paragraph 1 (styled).</p>
+				<p>General sibling paragraph 2 (styled).</p>
+			</div>
+		</section>
+
+		<!-- ── SECTION: Example 5 — Attribute Selectors ──────────────────────── -->
+		<section id="attr-demo">
+			<h2>Example 5: Attribute Selectors</h2>
+			<!-- WHY: Attribute selectors are great for forms and links. -->
+			<div class="demo">
+				<p><label for="emailField">Email field:</label></p>
+				<input id="emailField" type="email" placeholder="you@example.com" />
+				<p><a href="https://developer.mozilla.org/">Secure https link</a></p>
+				<p><a href="http://example.com">Normal http link</a></p>
+				<p data-level="vip">Badge with data-level="vip"</p>
+				<p title="very hot item">Text matched by [title~="hot"]</p>
+			</div>
+		</section>
+	</main>
+</body>
+</html>
+

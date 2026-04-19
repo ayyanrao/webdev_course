@@ -1,0 +1,247 @@
+﻿<!--
+    FILE: 48_objects.html
+    PROJECT: Web Dev Course
+    AUTHOR: GitHub Copilot
+    DATE: 2026-04-19
+    DESCRIPTION: An introduction to JavaScript objects, including properties, methods, and the 'this' keyword.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Objects</title>
+    <style>
+        /* CSS SECTION */
+        /* WHAT: Styling for the objects tutorial. */
+        /* WHY: To create a clear visual representation of an object, like a profile card, making the concept more tangible. */
+        /* HOW: A consistent theme with a new accent color, plus specific styles for the card and property access demos. */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #333;
+            border-bottom: 2px solid #0ea5e9;
+            padding-bottom: 10px;
+        }
+        code {
+            background-color: #e2e2e2;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: "Courier New", Courier, monospace;
+        }
+        button {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: #fff;
+            background-color: #0ea5e9;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0 4px #0284c7;
+            transition: all 0.2s ease-in-out;
+            margin: 5px 2px;
+        }
+        button:hover {
+            background-color: #039be5;
+        }
+        button:active {
+            box-shadow: 0 2px #0277bd;
+            transform: translateY(2px);
+        }
+        .output {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #f0f0f0;
+            border-left: 5px solid #0ea5e9;
+            min-height: 24px;
+            font-family: "Courier New", Courier, monospace;
+            white-space: pre-wrap;
+        }
+        .interactive-section {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        input[type="text"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        .profile-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .profile-card p { margin: 5px 0; }
+        .profile-card strong { color: #0ea5e9; }
+    </style>
+</head>
+<body>
+
+    <!-- HTML SECTION -->
+    <div class="container">
+        <h1>48: Objects</h1>
+        <p>Objects are collections of key-value pairs. The "keys" are called properties, which can hold values of any data type, including other objects or functions (which are called methods).</p>
+
+        <!-- WHAT: Interactive Object Properties Demo -->
+        <!-- WHY: To show how an object can represent a real-world thing and how its properties can be updated. -->
+        <!-- HOW: A "profile card" that displays data from a JavaScript object. Inputs allow the user to change the object's data and see the card update. -->
+        <div class="interactive-section">
+            <h2>Object Properties</h2>
+            <p>Let's model a user with an object. You can change their details below.</p>
+            <div class="profile-card">
+                <p>Name: <strong id="userName"></strong></p>
+                <p>Status: <strong id="userStatus"></strong></p>
+                <p>Followers: <strong id="userFollowers"></strong></p>
+            </div>
+            <br>
+            <input type="text" id="statusInput" placeholder="New status...">
+            <button id="updateStatusBtn">Update Status</button>
+            <button id="addFollowerBtn">Add Follower</button>
+        </div>
+
+        <!-- WHAT: Demo for accessing properties -->
+        <!-- WHY: To explain the difference between dot notation and bracket notation. -->
+        <!-- HOW: An input lets the user type a property name, and a button uses bracket notation to retrieve it dynamically. -->
+        <div class="interactive-section">
+            <h2>Accessing Properties: Dot vs. Bracket Notation</h2>
+            <p>Use <code>object.property</code> for direct access. Use <code>object['property']</code> when the property name is in a variable or contains special characters.</p>
+            <label for="propInput">Get property value for:</label>
+            <input type="text" id="propInput" value="status">
+            <button id="getPropertyBtn">Get with Bracket Notation</button>
+            <div class="output" id="propOutput"></div>
+        </div>
+
+        <!-- WHAT: Demo for object methods -->
+        <!-- WHY: To show that functions can be properties on an object and to introduce the `this` keyword. -->
+        <!-- HOW: A `car` object with a method. A button calls the method, which changes the object's state and returns a status message. -->
+        <div class="interactive-section">
+            <h2>Object Methods and <code>this</code></h2>
+            <p>A method is a function that is a property of an object. The <code>this</code> keyword refers to the object the method belongs to.</p>
+            <button id="callMethodBtn">Call car.startEngine()</button>
+            <div class="output" id="methodOutput">Car status will be shown here.</div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT SECTION -->
+    <script>
+        // WHAT: Script to demonstrate JavaScript object concepts.
+        // WHY: To power the interactive examples for properties, access, and methods.
+        // HOW: By defining objects and functions that manipulate and display their data in response to user events.
+
+        // --- 1. Object Properties Example ---
+        // WHAT: A 'user' object literal. This is our data model.
+        let user = {
+            name: 'Alice',
+            status: 'Learning JavaScript!',
+            followers: 150,
+            isOnline: true
+        };
+
+        // WHAT: Element references for the profile card.
+        const userNameEl = document.getElementById('userName');
+        const userStatusEl = document.getElementById('userStatus');
+        const userFollowersEl = document.getElementById('userFollowers');
+        const statusInput = document.getElementById('statusInput');
+
+        // WHAT: A function to render the object's data to the DOM.
+        // WHY: To keep the UI synchronized with the `user` object's state.
+        function renderUser() {
+            userNameEl.textContent = user.name;
+            userStatusEl.textContent = user.status;
+            userFollowersEl.textContent = user.followers;
+            console.log('User object rendered:', user);
+        }
+
+        // Event listeners to modify the object and re-render
+        document.getElementById('updateStatusBtn').addEventListener('click', () => {
+            const newStatus = statusInput.value;
+            if (newStatus) {
+                user.status = newStatus; // Update the 'status' property
+                renderUser();
+                statusInput.value = '';
+            }
+        });
+
+        document.getElementById('addFollowerBtn').addEventListener('click', () => {
+            user.followers = user.followers + 1; // Or user.followers++
+            renderUser();
+        });
+
+        // --- 2. Accessing Properties Example ---
+        const propInput = document.getElementById('propInput');
+        const propOutput = document.getElementById('propOutput');
+
+        document.getElementById('getPropertyBtn').addEventListener('click', () => {
+            const propertyName = propInput.value; // e.g., user types 'status'
+            
+            // WHAT: Bracket notation access.
+            // WHY: It allows us to use a variable (`propertyName`) to decide which property to access. Dot notation `user.propertyName` would look for a property literally named "propertyName".
+            if (propertyName in user) {
+                const value = user[propertyName];
+                propOutput.textContent = `user['${propertyName}'] is: ${value}`;
+            } else {
+                propOutput.textContent = `Property '${propertyName}' does not exist on the user object.`;
+            }
+        });
+
+        // --- 3. Object Methods and `this` Example ---
+        const methodOutput = document.getElementById('methodOutput');
+
+        // WHAT: An object with a method.
+        const car = {
+            brand: 'Tesla',
+            model: 'Model S',
+            isRunning: false,
+            // WHAT: A method is a function stored as a property.
+            startEngine: function() {
+                // WHAT: The `this` keyword.
+                // WHY: It allows the method to access and modify other properties of the SAME object it belongs to.
+                // HOW: `this` refers to `car` in this context.
+                if (this.isRunning) {
+                    return `The ${this.brand} engine is already running.`;
+                } else {
+                    this.isRunning = true;
+                    return `Vroom! The ${this.brand} ${this.model} engine has started.`;
+                }
+            }
+        };
+
+        document.getElementById('callMethodBtn').addEventListener('click', () => {
+            const message = car.startEngine(); // Call the method
+            methodOutput.textContent = message + `\n\nCar object state: \n${JSON.stringify(car, null, 2)}`;
+            console.log(car);
+        });
+
+        // --- Initial Render ---
+        renderUser();
+        // Set initial text for other examples
+        propOutput.textContent = `Type a property name (e.g., name, status, followers) and click the button.`;
+        methodOutput.textContent = `Car status: ${JSON.stringify(car, null, 2)}`;
+
+        console.log("Objects script loaded.");
+    </script>
+
+</body>
+</html>
+
+

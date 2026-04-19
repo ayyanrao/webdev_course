@@ -1,0 +1,242 @@
+﻿<!--
+    FILE: 50_dom_manipulating.html
+    PROJECT: Web Dev Course
+    AUTHOR: GitHub Copilot
+    DATE: 2026-04-19
+    DESCRIPTION: A guide to manipulating DOM elements, including changing content, styles, attributes, and creating/removing elements.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS DOM Manipulating</title>
+    <style>
+        /* CSS SECTION */
+        /* WHAT: Styling for the DOM manipulation tutorial. */
+        /* WHY: To provide clear visual separation and feedback for each type of manipulation. */
+        /* HOW: A consistent theme, plus specific styles for the dynamic list and image manipulation sections. */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #333;
+            border-bottom: 2px solid #6366f1;
+            padding-bottom: 10px;
+        }
+        code {
+            background-color: #e2e2e2;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+        button {
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: #fff;
+            background-color: #6366f1;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0 4px #4338ca;
+            transition: all 0.2s ease-in-out;
+            margin: 5px 2px;
+        }
+        button:hover {
+            background-color: #4f46e5;
+        }
+        button:active {
+            box-shadow: 0 2px #3730a3;
+            transform: translateY(2px);
+        }
+        .output {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #f0f0f0;
+            border-left: 5px solid #6366f1;
+        }
+        .interactive-section {
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        input[type="text"], input[type="color"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        #image-to-change {
+            max-width: 200px;
+            border: 3px solid #ccc;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        #dynamic-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            background: #e0e7ff;
+            margin-bottom: 5px;
+            border-radius: 4px;
+        }
+        .remove-btn {
+            background-color: #ef4444;
+            box-shadow: 0 4px #b91c1c;
+        }
+        .remove-btn:hover { background-color: #dc2626; }
+        .remove-btn:active { box-shadow: 0 2px #991b1b; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>50: Manipulating the DOM</h1>
+        <p>Once you've selected an element, you can change almost anything about it: its content, style, attributes, or even create and remove other elements around it.</p>
+
+        <div class="interactive-section">
+            <h2>Changing Content and Styles</h2>
+            <p>Use <code>.textContent</code> for plain text and <code>.innerHTML</code> to include HTML tags. Use <code>.style</code> to directly modify CSS.</p>
+            <div id="content-box" class="output">This is a box. Its content and style will be changed.</div>
+            <br>
+            <input type="text" id="newContentInput" value="New <strong>bold</strong> text!">
+            <button id="setTextContentBtn">Set .textContent</button>
+            <button id="setInnerHTMLBtn">Set .innerHTML</button>
+            <br>
+            <label for="colorInput">Change background color:</label>
+            <input type="color" id="colorInput" value="#c7d2fe">
+            <button id="changeStyleBtn">Apply Style</button>
+        </div>
+
+        <div class="interactive-section">
+            <h2>Modifying Attributes</h2>
+            <p>Attributes like an image's <code>src</code> or a link's <code>href</code> can be changed dynamically.</p>
+            <img src="https://via.placeholder.com/200x150/6366f1/ffffff?text=Image+1" alt="A placeholder image" id="image-to-change">
+            <br>
+            <button id="changeImageBtn">Change Image Source</button>
+            <button id="getAltTextBtn">Get Alt Text</button>
+            <div class="output" id="attribute-output">Attribute info appears here.</div>
+        </div>
+
+        <div class="interactive-section">
+            <h2>Creating and Removing Elements</h2>
+            <p>You can create new elements from scratch and add them to the DOM, or remove existing ones.</p>
+            <input type="text" id="newItemInput" placeholder="New item text...">
+            <button id="addItemBtn">Add Item to List</button>
+            <ul id="dynamic-list">
+                <li>Initial Item <button class="remove-btn">Remove</button></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT SECTION -->
+    <script>
+        // WHAT: Script to demonstrate DOM manipulation techniques.
+        // WHY: To provide interactive examples for changing content, styles, attributes, and structure.
+        // HOW: By attaching event listeners that modify target elements in various ways.
+
+        // --- 1. Content and Styles ---
+        const contentBox = document.getElementById('content-box');
+        const newContentInput = document.getElementById('newContentInput');
+        const colorInput = document.getElementById('colorInput');
+
+        document.getElementById('setTextContentBtn').addEventListener('click', () => {
+            // .textContent treats all input as plain text. HTML tags are not rendered.
+            contentBox.textContent = newContentInput.value;
+            console.log('Set textContent to:', newContentInput.value);
+        });
+
+        document.getElementById('setInnerHTMLBtn').addEventListener('click', () => {
+            // .innerHTML parses the string as HTML. Be careful with user input here due to security risks (XSS).
+            contentBox.innerHTML = newContentInput.value;
+            console.log('Set innerHTML to:', newContentInput.value);
+        });
+
+        document.getElementById('changeStyleBtn').addEventListener('click', () => {
+            // Access the .style property to change CSS. Note that CSS properties are camelCased (e.g., backgroundColor).
+            contentBox.style.backgroundColor = colorInput.value;
+            contentBox.style.borderLeftColor = colorInput.value; // Sync the border color
+            console.log('Changed background color to:', colorInput.value);
+        });
+
+        // --- 2. Attributes ---
+        const image = document.getElementById('image-to-change');
+        const attributeOutput = document.getElementById('attribute-output');
+        const imageSources = [
+            "https://via.placeholder.com/200x150/f97316/ffffff?text=Image+2",
+            "https://via.placeholder.com/200x150/14b8a6/ffffff?text=Image+3",
+            "https://via.placeholder.com/200x150/6366f1/ffffff?text=Image+1"
+        ];
+        let currentImageIndex = 0;
+
+        document.getElementById('changeImageBtn').addEventListener('click', () => {
+            currentImageIndex = (currentImageIndex + 1) % imageSources.length;
+            const newSrc = imageSources[currentImageIndex];
+            // Use setAttribute to change any attribute of an element.
+            image.setAttribute('src', newSrc);
+            console.log('Set image src to:', newSrc);
+        });
+
+        document.getElementById('getAltTextBtn').addEventListener('click', () => {
+            // Use getAttribute to read the current value of an attribute.
+            const altText = image.getAttribute('alt');
+            attributeOutput.textContent = `The image's alt text is: "${altText}"`;
+            console.log('Got alt attribute:', altText);
+        });
+
+        // --- 3. Creating and Removing Elements ---
+        const newItemInput = document.getElementById('newItemInput');
+        const dynamicList = document.getElementById('dynamic-list');
+
+        document.getElementById('addItemBtn').addEventListener('click', () => {
+            const itemText = newItemInput.value;
+            if (!itemText) return; // Don't add empty items
+
+            // 1. Create a new element in memory
+            const newLi = document.createElement('li');
+
+            // 2. Configure the element (add content and classes)
+            newLi.innerHTML = `${itemText} <button class="remove-btn">Remove</button>`;
+
+            // 3. Add the new element to the DOM
+            dynamicList.appendChild(newLi);
+
+            newItemInput.value = ''; // Clear input
+            console.log('Appended new list item:', itemText);
+        });
+
+        // Event Delegation for Remove buttons
+        // Instead of adding a listener to every 'Remove' button, we add one to the parent `<ul>`.
+        dynamicList.addEventListener('click', function(event) {
+            // Check if the clicked element was a remove button
+            if (event.target.classList.contains('remove-btn')) {
+                // event.target is the button. Its parent is the `<li>`.
+                const listItemToRemove = event.target.parentElement;
+                // Remove the `<li>` from the DOM.
+                listItemToRemove.remove();
+                console.log('Removed list item:', listItemToRemove.textContent.replace(' Remove', ''));
+            }
+        });
+
+        console.log("DOM Manipulating script loaded.");
+    </script>
+
+</body>
+</html>
+
+

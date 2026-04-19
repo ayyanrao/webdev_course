@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Intermediate - Error Handling with try...catch</title>
+    <style>
+        body {
+            font-family: Consolas, 'Courier New', monospace;
+            line-height: 1.7;
+            margin: 20px;
+            background-color: #2b2b2b;
+            color: #a9b7c6;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #3c3f41;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #555;
+        }
+        h1, h2 {
+            color: #ffc66d;
+            border-bottom: 1px solid #555;
+            padding-bottom: 10px;
+        }
+        button {
+            background-color: #4caf50;
+            color: white;
+            border: 2px solid #4caf50;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 16px;
+            margin: 5px;
+            transition: all 0.2s ease-in-out;
+        }
+        button.error-btn {
+            background-color: #f44336;
+            border-color: #f44336;
+        }
+        button:hover {
+            filter: brightness(1.2);
+        }
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background: #2b2b2b;
+            border-radius: 5px;
+            min-height: 100px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .log { padding: 5px 0; }
+        .log-info { color: #6a8759; }
+        .log-success { color: #98c379; }
+        .log-error { color: #e06c75; font-weight: bold; }
+        .log-finally { color: #c678dd; font-style: italic; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Error Handling: try, catch, finally</h1>
+        <p>Graceful error handling prevents your application from crashing and provides a better user experience. The `try...catch...finally` statement is the cornerstone of handling exceptions in JavaScript.</p>
+        
+        <h2>Simulate Operations</h2>
+        <button id="success-btn">Run Successful Operation</button>
+        <button id="fail-btn" class="error-btn">Run Failing Operation</button>
+        <button id="async-fail-btn" class="error-btn">Run Failing Async Operation</button>
+        
+        <div id="output">Logs will appear here...</div>
+    </div>
+
+    <script>
+        // --- DOM Element Selections ---
+        const successBtn = document.getElementById('success-btn');
+        const failBtn = document.getElementById('fail-btn');
+        const asyncFailBtn = document.getElementById('async-fail-btn');
+        const outputDiv = document.getElementById('output');
+
+        // --- Logging Function ---
+        const log = (message, type) => {
+            outputDiv.innerHTML += `<div class="log log-${type}">[${new Date().toLocaleTimeString()}] ${message}</div>`;
+            console.log(message);
+        };
+
+        // --- Synchronous Error Handling ---
+        
+        // This function might throw an error.
+        const riskySynchronousFunction = (shouldThrow) => {
+            log('Executing synchronous function...', 'info');
+            if (shouldThrow) {
+                // We use the 'throw' keyword to create an exception.
+                // We can throw anything, but it's best practice to throw an Error object.
+                throw new Error('This is a custom synchronous error!');
+            }
+            return 'Synchronous operation was successful!';
+        };
+
+        failBtn.addEventListener('click', () => {
+            outputDiv.innerHTML = '';
+            log('Attempting a synchronous operation that will fail...', 'info');
+            
+            try {
+                // The 'try' block contains code that might throw an error.
+                const result = riskySynchronousFunction(true);
+                // This line will not be reached if an error is thrown.
+                log(`Success: ${result}`, 'success');
+            } catch (error) {
+                // The 'catch' block executes if an error is thrown in the 'try' block.
+                // The 'error' object contains details about the error.
+                log(`Caught an error: ${error.name} - ${error.message}`, 'error');
+            } finally {
+                // The 'finally' block ALWAYS executes, whether an error occurred or not.
+                // It's perfect for cleanup code (e.g., closing a file, releasing a resource).
+                log('This is the "finally" block. It always runs.', 'finally');
+            }
+        });
+
+        successBtn.addEventListener('click', () => {
+            outputDiv.innerHTML = '';
+            log('Attempting a synchronous operation that will succeed...', 'info');
+            try {
+                const result = riskySynchronousFunction(false);
+                log(`Success: ${result}`, 'success');
+            } catch (error) {
+                // This block will be skipped.
+                log(`Caught an error: ${error.message}`, 'error');
+            } finally {
+                log('This is the "finally" block. It always runs.', 'finally');
+            }
+        });
+
+        // --- Asynchronous Error Handling (with async/await) ---
+
+        const riskyAsyncFunction = async () => {
+            log('Executing async function...', 'info');
+            // Simulate a failing network request
+            await new Promise(resolve => setTimeout(resolve, 500));
+            throw new Error('This is a custom asynchronous error!');
+        };
+
+        asyncFailBtn.addEventListener('click', async () => {
+            outputDiv.innerHTML = '';
+            log('Attempting an async operation that will fail...', 'info');
+            
+            try {
+                // 'await' inside a 'try' block is the standard way to handle promise rejections.
+                await riskyAsyncFunction();
+            } catch (error) {
+                // If the promise returned by riskyAsyncFunction() is rejected, the catch block is executed.
+                log(`Caught an async error: ${error.message}`, 'error');
+            } finally {
+                log('The async "finally" block runs after try/catch.', 'finally');
+            }
+        });
+
+        /*
+        KEY CONCEPTS:
+        1.  `throw`: Manually creates an exception. You can `throw` any value, but `Error` objects are standard as they capture a "stack trace" which is useful for debugging.
+
+        2.  `try` block: You place the code that you suspect might cause an error inside this block.
+
+        3.  `catch (error)` block: If an exception is thrown in the `try` block, the code inside `catch` is executed. The `error` parameter is an object containing information about the exception.
+
+        4.  `finally` block: This block is optional. Its code runs after the `try` and `catch` blocks, regardless of whether an error was thrown or caught. It's essential for cleanup tasks to ensure they are always executed.
+
+        5.  Error Objects: Standard JavaScript errors (like `SyntaxError`, `ReferenceError`) and custom errors created with `new Error()` have useful properties like:
+            - `name`: The type of error (e.g., "Error", "SyntaxError").
+            - `message`: The string description of the error you provided.
+            - `stack`: A trace of which functions were called, in what order, from where, that led to the error. This is incredibly useful for debugging.
+        */
+    </script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Intermediate - Event Delegation</title>
+    <style>
+        /* Basic styling for clarity */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #0056b3;
+        }
+        #item-list {
+            list-style: none;
+            padding: 0;
+            cursor: pointer;
+        }
+        #item-list li {
+            padding: 15px;
+            margin-bottom: 8px;
+            background: #e9ecef;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        #item-list li:hover {
+            background-color: #ced4da;
+        }
+        #item-list li.completed {
+            background-color: #d4edda;
+            color: #155724;
+            text-decoration: line-through;
+            transform: scale(0.98);
+        }
+        button {
+            display: inline-block;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Event Delegation</h1>
+        <p>Instead of adding an event listener to every single list item, we add just ONE listener to the parent `ul` element. This is more efficient, especially for long lists or dynamically added elements.</p>
+        
+        <h2>Todo List</h2>
+        <p>Click on an item to mark it as completed.</p>
+        
+        <!-- The parent element that will have the single event listener -->
+        <ul id="item-list">
+            <li>Learn about the DOM</li>
+            <li>Understand Event Bubbling</li>
+            <li>Master Event Delegation</li>
+            <li>Build a dynamic UI</li>
+            <li>Practice JavaScript daily</li>
+        </ul>
+
+        <button id="add-item-btn">Add New Item</button>
+    </div>
+
+    <script>
+        // --- DOM Element Selection ---
+        const itemList = document.getElementById('item-list');
+        const addItemBtn = document.getElementById('add-item-btn');
+
+        // --- The Core of Event Delegation ---
+
+        // We add a single click event listener to the parent UL element.
+        itemList.addEventListener('click', function(event) {
+            // 'event.target' is the actual element that was clicked inside the list.
+            // 'event.currentTarget' would be 'itemList' (the element the listener is attached to).
+
+            // We check if the clicked element is an 'LI' tag.
+            // We use .tagName to ensure we're only acting on list items.
+            if (event.target && event.target.tagName === 'LI') {
+                console.log('Clicked on:', event.target.textContent.trim());
+
+                // Toggle a 'completed' class on the clicked list item.
+                // This is the action we want to perform.
+                event.target.classList.toggle('completed');
+            }
+        });
+
+        // --- Dynamically Adding New Elements ---
+        
+        // This function demonstrates why event delegation is so powerful.
+        // New items added to the list will automatically work with the
+        // existing event listener without needing to attach a new one.
+        addItemBtn.addEventListener('click', function() {
+            const newItem = document.createElement('li');
+            const itemCount = itemList.children.length + 1;
+            newItem.textContent = `New Dynamic Task #${itemCount}`;
+            
+            // Append the new item to the list.
+            itemList.appendChild(newItem);
+
+            console.log('Added a new item. No new event listener was attached!');
+        });
+
+        /*
+        EXPLANATION:
+        
+        1.  Event Bubbling: When an event happens on an element (like a click on an `<li>`), it first runs the handlers on it, then on its parent, then all the way up on other ancestors. This "bubbling" up the DOM tree is a key concept.
+
+        2.  How Delegation Works: We leverage event bubbling by placing our listener on a parent element (`<ul>`). When an `<li>` is clicked, the event bubbles up to the `<ul>`.
+
+        3.  Identifying the Target: Inside the event listener function, `event.target` gives us the specific element that triggered the event (the `<li>`). We can then check if it's the type of element we care about and perform our action.
+
+        4.  Benefits:
+            -   Performance: You only have one event handler instead of potentially hundreds or thousands. This saves memory and improves performance.
+            -   Dynamic Elements: Elements added to the DOM after the initial page load will be handled correctly by the parent's listener. You don't need to manually add listeners to new elements.
+        */
+    </script>
+
+</body>
+</html>
+
+
